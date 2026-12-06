@@ -8,7 +8,8 @@ from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests.common import TransactionCase, new_test_user
 from ..services.cloud_api import CloudAPI, CloudError, valid_signature
-from ..services.commerce import product_message, product_list, flow_message, shop_link
+from ..models.whatsapp_message import SEND_SOON_LIMIT, _send_after_commit
+from ..services.commerce import product_message, product_list, flow_message, reply_buttons, shop_link
 
 
 class TestWhatsapp(TransactionCase):
@@ -44,6 +45,26 @@ class TestWhatsapp(TransactionCase):
             send.assert_not_called()
         with self.assertRaises(ValidationError):
             self.Message.with_user(self.operator)._enqueue(self.conversation, 'text', {'body': 'different'}, request_key='request1')
+
+    def test_replies_are_sent_right_after_commit(self):
+        with patch('odoo.addons.qing_whatsapp.services.immediate.enabled', return_value=True):
+            message = self.enqueue()
+        self.assertEqual(self.env.cr.postcommit.data['qing_whatsapp.send_soon'], message.ids)
+        with patch.object(type(self.Message), '_send_queued') as send:
+            _send_after_commit(self.env.registry, self.Message._name, message.ids)
+            send.assert_called_once_with(message.ids)
+            send.reset_mock()
+            _send_after_commit(self.env.registry, self.Message._name, list(range(1, SEND_SOON_LIMIT + 2)))
+            send.assert_not_called()
+
+    def test_new_customer_messages_do_not_wait_for_the_scheduled_action(self):
+        message = self.event('now1')
+        status = self.Event._receive(self.account, 'status', {'id': 'wamid.unknown', 'status': 'delivered',
+                                                               'timestamp': str(int(fields.Datetime.now().timestamp()))})
+        self.Event._process_new_messages((message | status).ids)
+        self.assertEqual(message.state, 'done')
+        self.assertEqual(status.state, 'pending', 'Delivery statuses stay with the scheduled action')
+        self.assertTrue(self.Message.search([('provider_uid', '=', 'now1'), ('direction', '=', 'in')]))
 
     def test_no_window_no_free_text(self):
         self.conversation.last_customer_at = fields.Datetime.now() - timedelta(hours=25)
@@ -124,6 +145,88 @@ class TestWhatsapp(TransactionCase):
             'purpose': 'marketing', 'state': 'granted', 'evidence': 'Customer consent form'})
         message = self.Message.with_user(self.operator)._enqueue(self.conversation, 'template', [], request_key='marketing', template=self.template)
         self.assertEqual(message.purpose, 'marketing')
+
+    def _first_contact_wizard(self, user=None):
+        return self.env['qing.whatsapp.compose'].with_user(user or self.manager).create({
+            'account_id': self.account.id,
+            'number': '+32499123456',
+            'kind': 'template',
+            'template_id': self.template.id,
+        })
+
+    def _open_authorization(self, compose):
+        action = compose.action_open_authorization()
+        return self.env[action['res_model']].with_user(compose.env.user).browse(action['res_id'])
+
+    def test_record_service_authorization_before_first_template(self):
+        compose = self._first_contact_wizard()
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            compose.action_send()
+
+        authorization = self._open_authorization(compose)
+        self.assertEqual(authorization.number, '+32499123456')
+        self.assertEqual(authorization.purpose, 'service')
+        authorization.evidence = '  Customer accepted the contact form on 2026-12-05, record A12  '
+        result = authorization.action_record_authorization()
+        self.assertEqual(result['params']['next']['res_id'], compose.id)
+        authorization.action_record_authorization()
+
+        recipient = self.env['qing.whatsapp.conversation']._find_identity(self.account, '32499123456', False)
+        self.assertFalse(recipient.last_customer_at)
+        self.assertFalse(recipient.whatsapp_message_ids)
+        Consent = self.env['qing.whatsapp.consent']
+        evidence_domain = [('conversation_id', '=', recipient.id), ('purpose', '=', 'service')]
+        consent = Consent.search(evidence_domain)
+        self.assertEqual(consent.state, 'granted')
+        self.assertEqual(consent.evidence, 'Customer accepted the contact form on 2026-12-05, record A12')
+        self.assertEqual(consent.create_uid, self.manager)
+        self.assertEqual(len(consent), 1)
+        duplicate = self._open_authorization(compose)
+        duplicate.evidence = consent.evidence
+        duplicate.action_record_authorization()
+        self.assertEqual(Consent.search(evidence_domain), consent)
+        compose.action_send()
+        self.assertEqual(recipient.whatsapp_message_ids.state, 'queued')
+        self.assertEqual(recipient.whatsapp_message_ids.template_id, self.template)
+
+    def test_authorization_stays_with_recipient_and_requires_evidence(self):
+        compose = self._first_contact_wizard()
+        authorization = self._open_authorization(compose)
+        authorization.evidence = '   '
+        with self.assertRaises(ValidationError):
+            authorization.action_record_authorization()
+        authorization.evidence = 'Customer acceptance A12'
+        compose.number = '+32499123457'
+        with self.assertRaises(ValidationError):
+            authorization.action_record_authorization()
+        self.assertFalse(self.env['qing.whatsapp.conversation']._find_identity(self.account, '32499123456', False))
+        self.assertFalse(self.env['qing.whatsapp.conversation']._find_identity(self.account, '32499123457', False))
+        self.assertEqual(authorization.action_back_to_message()['res_id'], compose.id)
+
+    def test_first_contact_authorization_respects_role_purpose_and_approval(self):
+        compose = self._first_contact_wizard(self.operator)
+        with self.assertRaises(AccessError), self.env.cr.savepoint():
+            compose.action_open_authorization()
+
+        compose = self._first_contact_wizard()
+        self.template.category = 'MARKETING'
+        authorization = self._open_authorization(compose)
+        self.assertEqual(authorization.purpose, 'marketing')
+        authorization.write({'purpose': 'service', 'evidence': 'Customer accepted service notifications'})
+        authorization.action_record_authorization()
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            compose.action_send()
+
+        authorization = self._open_authorization(compose)
+        authorization.evidence = 'Customer separately accepted marketing messages'
+        authorization.action_record_authorization()
+        self.template.status = 'PENDING'
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            compose.action_send()
+        self.template.status = 'APPROVED'
+        compose.action_send()
+        recipient = self.env['qing.whatsapp.conversation']._find_identity(self.account, '32499123456', False)
+        self.assertEqual(recipient.whatsapp_message_ids.purpose, 'marketing')
 
     def test_permission_boundaries(self):
         message = self.enqueue()
@@ -274,8 +377,106 @@ class TestWhatsapp(TransactionCase):
         sent = send.call_args.args[0]
         self.assertEqual(sent['template']['components'][0]['parameters'][0]['document']['id'], 'media1')
 
+    def test_template_title_is_searchable_without_changing_queued_messages(self):
+        template = self.template.with_user(self.manager)
+        self.assertEqual(template.display_name, 'test_order')
+        message = self.Message.with_user(self.operator)._enqueue(
+            self.conversation, 'template', [], request_key='template_title', template=self.template)
+        template.title = '订单确认通知'
+        self.assertEqual(template.display_name, '订单确认通知')
+        self.assertEqual(template.status, 'APPROVED')
+        self.assertEqual(message.template_snapshot['name'], 'test_order')
+        self.assertEqual(template._prepare_payload([])['name'], 'test_order')
+        message._preflight()
+
+        Template = self.env['qing.whatsapp.template'].with_user(self.operator)
+        for query in ('订单确认', 'test_order'):
+            self.assertEqual(Template.name_search(query), [(template.id, '订单确认通知')])
+
+    def test_template_sync_keeps_the_local_title(self):
+        self.template.title = 'Local order notice'
+        Template = self.env['qing.whatsapp.template']
+        item = {'id': '100', 'name': 'test_order', 'language': 'en_US', 'status': 'APPROVED'}
+        self.assertEqual(Template._sync_remote(self.account, item), self.template)
+        self.assertEqual(self.template.title, 'Local order notice')
+        other_language = Template._sync_remote(self.account, dict(item, id='101', language='zh_CN'))
+        self.assertEqual(other_language.display_name, 'test_order')
+        self.assertFalse(other_language.title)
+
     def test_queued_template_definition_is_frozen(self):
         message = self.Message.with_user(self.operator)._enqueue(self.conversation, 'template', [], request_key='frozen', template=self.template)
         self.template.components_json = '[{"type":"BODY","text":"Changed externally"}]'
         with self.assertRaises(UserError):
             message._preflight()
+
+    def _hidden_number_event(self, uid, user_uid, kind='text', content=None, phone=None, **extra):
+        value = {'id': uid, 'from_user_id': user_uid, 'timestamp': str(int(fields.Datetime.now().timestamp())),
+                 'type': kind, kind: content or {'body': 'hi'}, **extra}
+        if phone:
+            value['from'] = phone
+        return self.Event._receive(self.account, 'message', value)
+
+    def test_hidden_number_uses_user_id(self):
+        self._hidden_number_event('bsuid1', 'US.13491208655302741918')._process()
+        conversation = self.env['qing.whatsapp.conversation'].search([
+            ('account_id', '=', self.account.id), ('user_uid', '=', 'US.13491208655302741918')])
+        self.assertEqual(len(conversation), 1)
+        self.assertFalse(conversation.number)
+        self.assertEqual(conversation.name, 'US.13491208655302741918')
+        message = self.Message.with_user(self.operator)._enqueue(conversation, 'text', {'body': 'hi'}, request_key='bsuid-out')
+        self.assertEqual(message.payload['recipient'], 'US.13491208655302741918')
+        self.assertNotIn('to', message.payload)
+        # A later message that shares the number completes the same conversation.
+        self._hidden_number_event('bsuid2', 'US.13491208655302741918', phone='32499000111')._process()
+        self.assertEqual(conversation.number, '32499000111')
+        self.assertEqual(conversation.name, '32499000111')
+        later = self.Message.with_user(self.operator)._enqueue(conversation, 'text', {'body': 'again'}, request_key='bsuid-out2')
+        self.assertEqual(later.payload['to'], '32499000111')
+
+    def test_known_number_gains_user_id(self):
+        self._hidden_number_event('bsuid3', 'US.555000111', phone='32499000000')._process()
+        self.assertEqual(self.conversation.user_uid, 'US.555000111')
+        self.assertEqual(self.env['qing.whatsapp.conversation'].search_count([('account_id', '=', self.account.id)]), 1)
+
+    def test_identity_change_follows_new_user_id(self):
+        self._hidden_number_event('bsuid4', 'US.old0001')._process()
+        conversation = self.env['qing.whatsapp.conversation'].search([('user_uid', '=', 'US.old0001')])
+        self._hidden_number_event('bsuid5', 'US.new0002', kind='system', content={
+            'type': 'user_changed_user_id', 'body': 'User changed from US.old0001 to US.new0002',
+            'user_id': 'US.new0002', 'previous_user_id': 'US.old0001'})._process()
+        self.assertEqual(conversation.user_uid, 'US.new0002')
+        self.assertEqual(self.env['qing.whatsapp.conversation'].search_count([('user_uid', 'in', ['US.old0001', 'US.new0002'])]), 1)
+
+    def test_identity_is_required(self):
+        with self.assertRaises(ValidationError):
+            self.env['qing.whatsapp.conversation']._find_or_create(self.account, False, user_uid='bad uid with spaces')
+
+    def test_inbound_hook_runs_once_per_message(self):
+        Model = self.registry['qing.whatsapp.message']
+        with patch.object(Model, '_handle_inbound', autospec=True) as hook:
+            self.event(uid='hook1')._process()
+        hook.assert_called_once()
+        self.assertEqual(hook.call_args.args[0].provider_uid, 'hook1')
+
+    def test_reply_buttons_and_business_link(self):
+        payload = reply_buttons('Choose', [('a', 'Shop'), ('b', 'Order again')])
+        self.assertEqual(payload['action']['buttons'][1]['reply'], {'id': 'b', 'title': 'Order again'})
+        message = self.conversation.with_user(self.operator)._queue_commerce_message(payload, 'buttons')
+        self.assertEqual(message.payload['interactive']['type'], 'button')
+        self.assertEqual(message.body, 'Choose\n[Shop] [Order again]')
+        link = self.conversation.with_user(self.operator)._queue_commerce_message(
+            shop_link('https://shop.example/b2b/wa/secret', 'Open it', 'Open'), 'link')
+        self.assertNotIn('secret', link.body)
+        tap = self.event(uid='tap1', kind='interactive', content={
+            'type': 'button_reply', 'button_reply': {'id': 'a', 'title': 'Shop'}})
+        tap._process()
+        self.assertEqual(self.Message.search([('provider_uid', '=', 'tap1')]).body, 'Shop')
+        for bad in ([], [('a', 'x')] * 2, [('a', 'x' * 21)], [('a', 'x')] * 4):
+            with self.assertRaises(ValueError):
+                reply_buttons('Choose', bad)
+        with self.assertRaises(ValueError):
+            shop_link('https://shop.example', 'Body', 'x' * 21)
+        with self.assertRaises(ValidationError):
+            self.account._wa_me_url('hello')
+        self.account.display_number = '+34 600 000 001'
+        self.assertEqual(self.account._wa_me_url('Link QB-1'), 'https://wa.me/34600000001?text=Link%20QB-1')

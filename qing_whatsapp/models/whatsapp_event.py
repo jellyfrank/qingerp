@@ -72,7 +72,10 @@ class WhatsappEvent(models.Model):
     def _process_message(self):
         values = self.payload
         Conversation = self.env['qing.whatsapp.conversation'].sudo()
-        conversation = Conversation._find_or_create(self.account_id, values.get('from'))
+        if values.get('type') == 'system':
+            Conversation._apply_identity_change(self.account_id, values.get('system'))
+        conversation = Conversation._find_or_create(
+            self.account_id, values.get('from'), user_uid=values.get('from_user_id'))
         # Serialize a customer's messages so timestamps and consent decisions cannot race.
         self.env.cr.execute('SELECT id FROM qing_whatsapp_conversation WHERE id=%s FOR UPDATE', [conversation.id])
         conversation.invalidate_recordset()
@@ -88,6 +91,11 @@ class WhatsappEvent(models.Model):
         body = values.get('text', {}).get('body', '')
         if kind == 'button':
             body = values.get('button', {}).get('text', '')
+        elif kind == 'system':
+            body = values.get('system', {}).get('body', '')
+        elif kind == 'interactive':
+            reply = values.get('interactive', {})
+            body = (reply.get('button_reply') or reply.get('list_reply') or {}).get('title', '')
         attachment = None
         if kind in {'image', 'document', 'audio', 'video', 'sticker'}:
             media = values.get(kind, {})
@@ -113,12 +121,22 @@ class WhatsappEvent(models.Model):
                 'event_id': self.id, 'conversation_id': conversation.id, 'kind': kind,
                 'payload': values.get(kind, {}), 'message_id': message.id})
             commerce._dispatch_verified_event()
+        message._handle_inbound()
 
     @api.model
     def _cron_process(self):
         domain = [('state', 'in', ['pending', 'retry', 'waiting']), ('next_attempt_at', '<=', fields.Datetime.now())]
-        events = self.sudo().search(domain, order='id', limit=100)
-        for event in events:
+        self.sudo().search(domain, order='id', limit=100)._process_pending()
+
+    @api.model
+    def _process_new_messages(self, event_ids):
+        """Handle customer messages right after the webhook answered Meta, not at the next scheduled run."""
+        events = self.sudo().browse(event_ids).exists().filtered(lambda event: event.kind == 'message')
+        events.sorted('id')._process_pending()
+
+    def _process_pending(self):
+        """Process events that are still due, with the locking and retry rules of the scheduled action."""
+        for event in self:
             self.env.cr.execute("SELECT id FROM qing_whatsapp_event WHERE id=%s AND state IN ('pending','retry','waiting') FOR UPDATE SKIP LOCKED", [event.id])
             if not self.env.cr.fetchone():
                 continue

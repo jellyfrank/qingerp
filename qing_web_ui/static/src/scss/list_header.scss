@@ -103,7 +103,10 @@
     width: 100%; min-width: 0;
     .o_qing_search_contents { display: grid; grid-template-columns: minmax(160px, 1fr) auto; align-items: start; gap: 12px; width: 100%; }
     .o_searchview { min-width: 0; width: 100%; min-height: 38px; border: 1px solid var(--o-qing-border); border-radius: 8px; background: var(--o-qing-surface-weak); padding: 6px 12px; }
-    .o_searchview { flex-wrap: wrap; gap: 4px; }
+    // One row for the magnifier and the field: facets wrap inside their own
+    // container once it is too narrow. Wrapping here instead dropped the whole
+    // field under the magnifier while a facet and the input still fitted.
+    .o_searchview { flex-wrap: nowrap; gap: 4px; }
     .o_searchview_input { min-width: 100px; width: auto; flex: 1 1 120px !important; background: transparent; padding: 0; }
     .o_searchview_facet { max-width: 100%; margin: 0; }
     .o_searchview > .btn { min-height: 0 !important; color: var(--o-qing-text-soft); }

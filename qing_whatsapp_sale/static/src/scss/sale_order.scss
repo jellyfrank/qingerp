@@ -1,0 +1,6 @@
+// In the header the quotation button is a WhatsApp icon. Inside a menu (the
+// "WhatsApp" group or the overflow menu) its items read as words only, like the
+// other entries there.
+.dropdown-menu button[name="action_qing_whatsapp"] > .o_button_icon {
+    display: none;
+}

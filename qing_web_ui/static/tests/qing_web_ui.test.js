@@ -3,8 +3,8 @@
 import { Component, proxy, xml } from "@odoo/owl";
 import { DebugMenu } from "@web/core/debug/debug_menu";
 import { useOwnDebugContext } from "@web/core/debug/debug_context";
-import { animationFrame, expect, test } from "@odoo/hoot";
-import { press, resize } from "@odoo/hoot-dom";
+import { animationFrame, expect, getFixture, mockMatchMedia, test } from "@odoo/hoot";
+import { press, queryOne, resize } from "@odoo/hoot-dom";
 import { defineMailModels } from "@mail/../tests/mail_test_helpers";
 import { registry } from "@web/core/registry";
 import { assignDialogTestEnv, clearRegistry, contains, defineMenus, defineModels, fields, getService, makeTestApp, models, onRpc, mountView, mountWithCleanup, mountWithSearch, patchWithCleanup, serverState } from "@web/../tests/web_test_helpers";
@@ -22,9 +22,10 @@ import { UserMenu } from "@web/webclient/user_menu/user_menu";
 import { SwitchCompanyMenu } from "@web/webclient/switch_company_menu/switch_company_menu";
 import { WebClient } from "@web/webclient/webclient";
 import { QingThemeSettingsDialog } from "@qing_web_ui/js/qing_web_ui_settings";
-import { qingForcesSideChatter } from "@qing_web_ui/js/qing_chatter_position";
+import { qingForcesSideChatter, qingKeepsChatterBelow } from "@qing_web_ui/js/qing_chatter_position";
 import { SIZES } from "@web/core/ui/ui_utils";
 import { menuIconHref } from "@qing_web_ui/js/qing_menu_icons";
+import { foldQingSidebar, qingSidebarSettledWidth } from "@qing_web_ui/js/qing_sidebar_motion";
 
 test("WeCom menus use distinct QingERP and Solutions icons", () => {
     expect(menuIconHref({ xmlid: "qing_wework.menu_qing_wework_root" }).split("#")[1]).toBe("chat");
@@ -37,6 +38,74 @@ test("WeCom menus use distinct QingERP and Solutions icons", () => {
 test("invoice interface menus use dedicated icons", () => {
     expect(menuIconHref({ xmlid: "mommy_fapiao.menu_fapiao_order" }).split("#")[1]).toBe("invoiceClock");
     expect(menuIconHref({ xmlid: "mommy_fapiao.menu_fapiao_provider" }).split("#")[1]).toBe("key");
+});
+
+test("the finance app has its own account-book icon, apart from invoice menus", () => {
+    expect(menuIconHref({ xmlid: "account.menu_finance" })).toBe(
+        "/qing_web_ui/static/src/icons/menu.svg?v=19#finance"
+    );
+    expect(menuIconHref({ xmlid: "account.menu_action_move_out_invoice_type" })).toBe(
+        "/qing_web_ui/static/src/icons/menu.svg?v=19#invoice"
+    );
+});
+
+test("the sales app has its own price-tag icon, apart from sales reporting", () => {
+    expect(menuIconHref({ xmlid: "sale.sale_menu_root" })).toBe(
+        "/qing_web_ui/static/src/icons/menu.svg?v=19#sales"
+    );
+    expect(menuIconHref({ xmlid: "sale.menu_reporting_sales" })).toBe(
+        "/qing_web_ui/static/src/icons/menu.svg?v=19#chart"
+    );
+});
+
+test("WeChat Official Account has its own app icon and distinct sidebar icons", () => {
+    expect(menuIconHref({ xmlid: "qing_wechat.menu_root" })).toBe(
+        "/qing_web_ui/static/src/icons/menu.svg?v=19#wechatOfficial"
+    );
+    const icons = [
+        "qing_wechat.menu_conversations",
+        "qing_wechat.menu_followers",
+        "qing_wechat.menu_messages",
+        "qing_wechat.menu_bindings",
+        "qing_wechat.menu_scenarios",
+        "qing_wechat.menu_configuration",
+        "qing_wechat.menu_reply_rules",
+        "qing_wechat.menu_menus",
+        "qing_wechat.menu_templates",
+        "qing_wechat.menu_paused_wechat_templates",
+        "qing_wechat.menu_accounts",
+        "qing_wechat_pro.menu_tags",
+        "qing_wechat_pro.menu_content",
+        "qing_wechat_pro.menu_drafts",
+        "qing_wechat_pro.menu_broadcasts",
+        "qing_wechat_pro.menu_media",
+    ].map((xmlid) => menuIconHref({ xmlid }).split("#")[1]);
+    expect(icons).toEqual([
+        "chat", "followers", "messageStatus", "link", "scenario", "settings",
+        "autoReply", "phoneMenu", "messageTemplate", "templatePaused", "key",
+        "tags", "folders", "article", "megaphone", "media",
+    ]);
+    expect(new Set(icons).size).toBe(icons.length);
+});
+
+test("WhatsApp sidebar menus use distinct icons", () => {
+    const icons = [
+        "qing_whatsapp.menu_contacts",
+        "qing_whatsapp.menu_conversations",
+        "qing_whatsapp.menu_records",
+        "qing_whatsapp.menu_messages",
+        "qing_whatsapp.menu_commerce",
+        "qing_whatsapp.menu_consents",
+        "qing_whatsapp.menu_configuration",
+        "qing_whatsapp.menu_accounts",
+        "qing_whatsapp.menu_templates",
+        "qing_whatsapp.menu_events",
+    ].map((xmlid) => menuIconHref({ xmlid }).split("#")[1]);
+    expect(icons).toEqual([
+        "contact", "chat", "history", "messageStatus", "shoppingBag",
+        "consent", "settings", "key", "messageTemplate", "inbox",
+    ]);
+    expect(new Set(icons).size).toBe(icons.length);
 });
 
 test("calendar configuration menus use distinct icons", () => {
@@ -375,6 +444,24 @@ test("right chatter widens the side layout to XL only outside dialogs", () => {
         expect(qingForcesSideChatter({ inDialog: true }, SIZES.XL)).toBe(false);
         window.qingWebUi.setPreferences({ chatterPosition: "auto" });
         expect(qingForcesSideChatter({}, SIZES.XL)).toBe(false);
+    } finally {
+        window.qingWebUi.setPreferences(original);
+    }
+});
+
+test("automatic chatter stays below the sheet until the content area has room for both", async () => {
+    const original = window.qingWebUi.getPreferences();
+    try {
+        window.qingWebUi.setPreferences({ chatterPosition: "auto" });
+        await resize({ width: 1300 });
+        expect(qingKeepsChatterBelow({}, SIZES.XXL)).toBe(true);
+        expect(qingKeepsChatterBelow({}, SIZES.XL)).toBe(false);
+        expect(qingKeepsChatterBelow({ inDialog: true }, SIZES.XXL)).toBe(false);
+        await resize({ width: 1600 });
+        expect(qingKeepsChatterBelow({}, SIZES.XXL)).toBe(false);
+        window.qingWebUi.setPreferences({ chatterPosition: "right" });
+        await resize({ width: 1300 });
+        expect(qingKeepsChatterBelow({}, SIZES.XXL)).toBe(false);
     } finally {
         window.qingWebUi.setPreferences(original);
     }
@@ -836,6 +923,150 @@ test("company name folds the sidebar and expands it again", async () => {
         await animationFrame();
         expect(window.qingWebUi.getPreferences().sidebarState).toBe("expanded");
         expect(`${toggle}[aria-expanded="true"]`).toHaveCount(1);
+    } finally {
+        window.qingWebUi.setPreferences(preferences);
+    }
+});
+
+// HOOT switches CSS animations off, so stand in for them: a fold only reads
+// the width its slide is heading to and waits for the `finished` promises.
+function fakeFoldAnimations(aside) {
+    let current;
+    aside.getAnimations = (options) => {
+        const slide = {
+            transitionProperty: "width",
+            effect: { getKeyframes: () => [{ width: "0px" }, { width: current.to }] },
+            finished: current.slide.promise,
+        };
+        const fade = { animationName: "o-qing-sidebar-out", finished: current.fade.promise };
+        return options?.subtree ? [slide, fade] : [slide];
+    };
+    return (to) => (current = { to, fade: Promise.withResolvers(), slide: Promise.withResolvers() });
+}
+
+test("a fold fades the old layout out, draws the new one, then waits for the slide", async () => {
+    const root = document.createElement("div");
+    root.className = "o_qing_web_ui";
+    const aside = document.createElement("aside");
+    root.append(aside);
+    getFixture().append(root);
+    const { fade, slide } = fakeFoldAnimations(aside)("72px");
+    const steps = [];
+    const done = foldQingSidebar(aside, { apply: () => steps.push("apply"), swap: async () => steps.push("swap") });
+    // The page folds at once, and forms already measure the settled width.
+    expect(steps).toEqual(["apply"]);
+    expect(root.dataset.qingSidebarMotion).toBe("out");
+    expect(qingSidebarSettledWidth(aside)).toBe(72);
+    expect(aside.style.getPropertyValue("--qing-sidebar-to")).toBe("72px");
+    fade.resolve();
+    await animationFrame();
+    expect(steps).toEqual(["apply", "swap"]);
+    expect(root.dataset.qingSidebarMotion).toBe("in");
+    slide.resolve();
+    await done;
+    expect(root.dataset.qingSidebarMotion).toBe(undefined);
+    expect(aside.style.getPropertyValue("--qing-sidebar-from")).toBe("");
+    expect(qingSidebarSettledWidth(aside)).toBe(aside.getBoundingClientRect().width);
+});
+
+test("reduced motion, or a sidebar that does not slide, folds without phases", async () => {
+    const root = document.createElement("div");
+    root.className = "o_qing_web_ui o_qing_ui--reduced-motion";
+    const aside = document.createElement("aside");
+    root.append(aside);
+    getFixture().append(root);
+    const arm = fakeFoldAnimations(aside);
+    arm("72px");
+    const steps = [];
+    const seen = [];
+    const fold = () => foldQingSidebar(aside, {
+        apply: () => { steps.push("apply"); seen.push(root.dataset.qingSidebarMotion); },
+        swap: async () => { steps.push("swap"); seen.push(root.dataset.qingSidebarMotion); },
+    });
+    await fold();
+    expect(steps).toEqual(["apply", "swap"]);
+    expect(seen).toEqual([undefined, undefined]);
+    // Motion allowed, but nothing slides (hidden sidebar, or no transition).
+    root.classList.remove("o_qing_ui--reduced-motion");
+    aside.getAnimations = () => [];
+    await fold();
+    expect(steps).toEqual(["apply", "swap", "apply", "swap"]);
+    expect(root.dataset.qingSidebarMotion).toBe(undefined);
+    expect(aside.style.getPropertyValue("--qing-sidebar-from")).toBe("");
+});
+
+test.tags("desktop");
+test("the sidebar shows the fading layout until the swap and keeps a click made meanwhile", async () => {
+    const requests = [];
+    onRpc("res.users.settings", "set_qing_theme_preferences", ({ args }) => {
+        requests.push(args[0].base.sidebarState);
+        return { base: { ...window.qingWebUi.getPreferences(), ...args[0].base } };
+    });
+    const preferences = window.qingWebUi.getPreferences();
+    try {
+        mockMatchMedia({ "prefers-reduced-motion": "no-preference" });
+        window.qingWebUi.setPreferences({ sidebarState: "expanded", reducedMotion: false });
+        const navbar = await mountWithCleanup(NavBar);
+        navbar.qingActionChanged();
+        await animationFrame();
+        const toggle = ".o_qing_sidebar__toggle_company";
+        const arm = fakeFoldAnimations(queryOne(".o_qing_sidebar"));
+        const first = arm("72px");
+        await contains(toggle).click();
+        await animationFrame();
+        // The page folds at once; the sidebar still shows what is fading out.
+        expect(window.qingWebUi.getPreferences().sidebarState).toBe("collapsed");
+        expect(document.body.dataset.qingSidebarMotion).toBe("out");
+        expect(".o_qing_sidebar--collapsed").toHaveCount(0);
+        expect(`${toggle}[aria-expanded="true"]`).toHaveCount(1);
+        // A second click waits for this fold instead of fighting it.
+        await contains(toggle).click();
+        expect(window.qingWebUi.getPreferences().sidebarState).toBe("collapsed");
+        first.fade.resolve();
+        await animationFrame();
+        expect(".o_qing_sidebar--collapsed").toHaveCount(1);
+        expect(`${toggle}[aria-expanded="false"]`).toHaveCount(1);
+        expect(document.body.dataset.qingSidebarMotion).toBe("in");
+        const second = arm("256px");
+        first.slide.resolve();
+        await animationFrame();
+        // The kept click now unfolds it again.
+        expect(window.qingWebUi.getPreferences().sidebarState).toBe("expanded");
+        expect(document.body.dataset.qingSidebarMotion).toBe("out");
+        expect(".o_qing_sidebar--collapsed").toHaveCount(1);
+        second.fade.resolve();
+        await animationFrame();
+        second.slide.resolve();
+        await animationFrame();
+        expect(document.body.dataset.qingSidebarMotion).toBe(undefined);
+        expect(".o_qing_sidebar--collapsed").toHaveCount(0);
+        expect(`${toggle}[aria-expanded="true"]`).toHaveCount(1);
+        expect(requests).toEqual(["collapsed", "expanded"]);
+    } finally {
+        delete document.body.dataset.qingSidebarMotion;
+        mockMatchMedia({ "prefers-reduced-motion": "reduce" });
+        window.qingWebUi.setPreferences(preferences);
+    }
+});
+
+test.tags("desktop");
+test("a failed save puts the sidebar back and says so", async () => {
+    const preferences = window.qingWebUi.getPreferences();
+    try {
+        window.qingWebUi.setPreferences({ sidebarState: "expanded" });
+        const navbar = await mountWithCleanup(NavBar);
+        navbar.qingActionChanged();
+        const notices = [];
+        patchWithCleanup(navbar.qingMenuOrm, { async call() { throw new Error("QA offline"); } });
+        patchWithCleanup(navbar.qingMenuNotification, { add: (message, options) => notices.push([String(message), options.type]) });
+        const toggle = ".o_qing_sidebar__toggle_company";
+        await contains(toggle).click();
+        await animationFrame();
+        await animationFrame();
+        expect(window.qingWebUi.getPreferences().sidebarState).toBe("expanded");
+        expect(`${toggle}[aria-expanded="true"]`).toHaveCount(1);
+        expect(".o_qing_sidebar--collapsed").toHaveCount(0);
+        expect(notices).toEqual([["Could not save theme preferences. Please try again.", "danger"]]);
     } finally {
         window.qingWebUi.setPreferences(preferences);
     }

@@ -5,7 +5,11 @@ import { defineMailModels } from "@mail/../tests/mail_test_helpers";
 import { contains, defineModels, fields, models, mountView, mountViewInDialog, patchWithCleanup } from "@web/../tests/web_test_helpers";
 import { registry } from "@web/core/registry";
 import { statusBarField, StatusBarField } from "@web/views/fields/statusbar/statusbar_field";
-import { qingHeaderActionIcon } from "@qing_web_ui/js/qing_header_action_icons";
+import {
+    qingHeaderActionIcon,
+    qingHeaderActionKeepsLabel,
+    qingIsPrimaryButtonClass,
+} from "@qing_web_ui/js/qing_header_action_icons";
 
 class QingHeaderRecord extends models.Model {
     _name = "qing.header.record";
@@ -39,8 +43,8 @@ test("compact header mounts native workflow once and preserves editing and cance
     expect(".o_qing_form_actions button[name=reserve]").toHaveText("Reserve");
     expect(".o_qing_form_actions button[name=reserve].o_qing_icon_action").toHaveCount(0);
     expect(".o_qing_form_actions button[name=validate]").toHaveText("Validate");
-    expect(".o_qing_form_actions button[name=action_cancel][aria-label='Cancel'] .oi[data-icon='close']").toHaveCount(1);
-    expect(".o_qing_form_actions button[name=action_cancel]").toHaveCount(1);
+    expect(".o_qing_form_actions button[name=action_cancel]").toHaveText("Cancel");
+    expect(".o_qing_form_actions button[name=action_cancel].o_qing_icon_action").toHaveCount(0);
     expect(".o_control_panel_actions button[name=moves]").toHaveCount(1);
     await contains(".o_qing_form_context button[data-value=done]").click();
     expect(".o_qing_form_context button[data-value=done]").toHaveAttribute("aria-checked", "true");
@@ -53,13 +57,41 @@ test("compact header mounts native workflow once and preserves editing and cance
 
 test("generic action labels have distinct icons while business actions retain text", () => {
     expect(qingHeaderActionIcon(" New ")).toBe("add");
-    expect(qingHeaderActionIcon("取消")).toBe("close");
+    expect(qingHeaderActionIcon("取消")).toBe(null);
     expect(qingHeaderActionIcon("Confirm")).toBe("check");
+    expect(qingHeaderActionKeepsLabel("确认")).toBe(true);
+    expect(qingHeaderActionKeepsLabel("Send")).toBe(false);
+    expect(qingHeaderActionKeepsLabel("Send", { primary: true })).toBe(true);
+    expect(qingIsPrimaryButtonClass("btn oe_highlight")).toBe(true);
+    expect(qingIsPrimaryButtonClass("btn-primary-soft")).toBe(false);
     expect(qingHeaderActionIcon("Print")).toBe("print");
     expect(qingHeaderActionIcon("预览")).toBe("visibility");
     expect(qingHeaderActionIcon("Create Invoice")).toBe(null);
     expect(qingHeaderActionIcon("Confirm Order")).toBe(null);
     expect(qingHeaderActionIcon("Send by Email")).toBe(null);
+});
+
+test.tags("desktop");
+test("the highlighted and decisive header actions keep their words next to the icon", async () => {
+    await mountView({
+        type: "form",
+        resModel: "qing.header.record",
+        resId: 1,
+        arch: `<form><header>
+            <button name="send" type="object" string="Send" class="oe_highlight"/>
+            <button name="confirm" type="object" string="Confirm"/>
+            <button name="print" type="object" string="Print"/>
+            </header><sheet><group><field name="name"/></group></sheet></form>`,
+    });
+    expect("button[name=send]").toHaveText("Send");
+    expect("button[name=send].o_qing_labelled_action .oi[data-icon='send']").toHaveCount(1);
+    // Drawn as a paper plane rather than Material's triangle glyph.
+    queryOne(".o_form_view").classList.add("o_qing_web_ui");
+    expect(getComputedStyle(queryOne("button[name=send] .oi"), "::before").getPropertyValue("mask-image")).toMatch(/svg/);
+    expect("button[name=confirm]").toHaveText("Confirm");
+    expect("button[name=confirm].o_qing_labelled_action .oi[data-icon='check']").toHaveCount(1);
+    expect("button[name=confirm].o_qing_icon_action").toHaveCount(0);
+    expect("button[name=print].o_qing_icon_action[aria-label='Print'] .oi[data-icon='print']").toHaveCount(1);
 });
 
 test.tags("desktop");
@@ -170,4 +202,46 @@ test("actions fold again when a button grows after the first measurement (issue 
     expect(".o_qing_form_business_buttons > button").toHaveCount(1);
     const host = queryOne(".o_qing_form_actions").getBoundingClientRect();
     expect(host.right).toBeLessThan(actions.getBoundingClientRect().right + 1);
+});
+
+const groupArch = (thirdInvisible) => `<form><header>
+    <button name="validate" type="object" string="Validate"/>
+    <button name="first" type="object" string="First demo" class="o_qing_group_demo"/>
+    <button name="second" type="object" string="Second demo" class="o_qing_group_demo" invisible="state == 'waiting'"/>
+    <button name="third" type="object" string="Third demo" class="o_qing_group_demo" invisible="${thirdInvisible}"/>
+    </header><sheet><group><field name="name"/><field name="state" invisible="1"/></group></sheet></form>`;
+
+test.tags("desktop");
+test("buttons of one header group share a labelled menu", async () => {
+    registry.category("qing_web_ui.header_button_groups").add("demo", { label: "Demo", icon: "send" }, { force: true });
+    registry.category("qing_web_ui.header_button_labels").add("demo.first", "Short first", { force: true });
+    try {
+        await mountView({ type: "form", resModel: "qing.header.record", resId: 1, arch: groupArch("False") });
+        expect(".o_qing_header_group[data-qing-group=demo]").toHaveText("Demo");
+        expect(".o_qing_header_group .oi[data-icon=send]").toHaveCount(1);
+        expect("button[name=first]").toHaveCount(0);
+        expect("button[name=validate]").toHaveCount(1);
+        await contains(".o_qing_header_group").click();
+        // Inside the menu a member may use its shorter label.
+        expect(".o_qing_header_group_menu button[name=first]").toHaveText("Short first");
+        expect(".o_qing_header_group_menu button[name=third]").toHaveText("Third demo");
+        // Members keep their own visibility rules inside the menu.
+        expect(".o_qing_header_group_menu button[name=second]").toHaveCount(0);
+    } finally {
+        registry.category("qing_web_ui.header_button_groups").remove("demo");
+        registry.category("qing_web_ui.header_button_labels").remove("demo.first");
+    }
+});
+
+test.tags("desktop");
+test("a header group with a single visible member stays a plain button", async () => {
+    registry.category("qing_web_ui.header_button_labels").add("demo.first", "Short first", { force: true });
+    try {
+        await mountView({ type: "form", resModel: "qing.header.record", resId: 1, arch: groupArch("True") });
+        expect(".o_qing_header_group").toHaveCount(0);
+        // Out of the menu the full label stays.
+        expect(".o_qing_form_actions button[name=first]").toHaveText("First demo");
+    } finally {
+        registry.category("qing_web_ui.header_button_labels").remove("demo.first");
+    }
 });

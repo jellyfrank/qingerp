@@ -51,12 +51,38 @@
         <xpath expr="//div[hasclass('o_statusbar_buttons')]" position="after">
             <t t-if="this.env.qingFormHeader and !this.uiService.isSmall" t-custom-portal="'#' + this.env.qingFormHeader.portalId">
                 <div class="o_statusbar_buttons o_qing_form_business_buttons d-flex align-items-center flex-nowrap gap-2">
-                    <t t-foreach="this.qingMainSlotNames.slice(0, this.qingOverflow.count)" t-as="slot" t-key="slot"><span class="o_qing_action_slot"><t t-call-slot="{{ slot }}"/></span></t>
+                    <t t-foreach="this.qingMainSlotNames.slice(0, this.qingOverflow.count)" t-as="slot" t-key="slot">
+                        <span class="o_qing_action_slot">
+                            <t t-if="this.qingEntryGroup(slot)">
+                                <t t-set="qingGroupKey" t-value="this.qingEntryGroup(slot)"/>
+                                <t t-set="qingGroup" t-value="this.qingGroupInfo(qingGroupKey)"/>
+                                <Dropdown menuClass="'o_qing_header_group_menu'">
+                                    <button type="button" class="btn btn-secondary o_qing_header_group" t-att-data-qing-group="qingGroupKey">
+                                        <i t-if="qingGroup.icon" class="oi" t-att-data-icon="qingGroup.icon" aria-hidden="true"/>
+                                        <span t-esc="qingGroup.label"/>
+                                        <i class="oi o_qing_header_group_caret" data-icon="expand_more" aria-hidden="true"/>
+                                    </button>
+                                    <t t-set-slot="content">
+                                        <t t-foreach="this.qingGroupSlotNames(qingGroupKey)" t-as="member" t-key="member">
+                                            <DropdownItem class="'o-dropdown-item-unstyled-button'"><t t-call-slot="{{ member }}" qingShort="true"/></DropdownItem>
+                                        </t>
+                                    </t>
+                                </Dropdown>
+                            </t>
+                            <t t-else="" t-call-slot="{{ slot }}"/>
+                        </span>
+                    </t>
                     <Dropdown t-if="this.qingAdditionalSlotNames.length">
                         <button class="btn btn-secondary" title="More actions" aria-label="More actions"><i class="oi oi-fw" data-icon="more_horiz" aria-hidden="true"/></button>
                         <t t-set-slot="content">
                             <t t-foreach="this.qingAdditionalSlotNames" t-as="slot" t-key="slot">
-                                <DropdownItem class="'o-dropdown-item-unstyled-button'"><t t-call-slot="{{ slot }}"/></DropdownItem>
+                                <t t-if="this.qingEntryGroup(slot)">
+                                    <div class="dropdown-header" t-esc="this.qingGroupInfo(this.qingEntryGroup(slot)).label"/>
+                                    <t t-foreach="this.qingGroupSlotNames(this.qingEntryGroup(slot))" t-as="member" t-key="member">
+                                        <DropdownItem class="'o-dropdown-item-unstyled-button'"><t t-call-slot="{{ member }}" qingShort="true"/></DropdownItem>
+                                    </t>
+                                </t>
+                                <DropdownItem t-else="" class="'o-dropdown-item-unstyled-button'"><t t-call-slot="{{ slot }}"/></DropdownItem>
                             </t>
                         </t>
                     </Dropdown>

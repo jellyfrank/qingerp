@@ -2,7 +2,7 @@
 import hashlib
 import hmac
 import re
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlparse
 
 import requests
 
@@ -32,12 +32,20 @@ class CloudAPI:
         self.phone_id = phone_id
         self.headers = {'Authorization': 'Bearer ' + token}
 
-    def request(self, method, path, *, payload=None, params=None, files=None):
-        if not re.fullmatch(r'[A-Za-z0-9_/-]+', path):
+    def request(self, method, path, *, payload=None, params=None, files=None, upload_bytes=None):
+        headers = self.headers
+        if upload_bytes is None:
+            valid_path = re.fullmatch(r'[A-Za-z0-9_/-]+', path)
+        else:
+            valid_path = re.fullmatch(r'upload:[A-Za-z0-9_+=-]+', path)
+            headers = dict(self.headers, file_offset='0', **{'Content-Type': 'application/octet-stream'})
+            headers['Authorization'] = self.headers['Authorization'].replace('Bearer ', 'OAuth ', 1)
+        if not valid_path:
             raise CloudError('invalid_path')
+        options = {'data': upload_bytes} if upload_bytes is not None else {}
         try:
             response = requests.request(method, self.base + '/' + path,
-                headers=self.headers, json=payload, params=params, files=files,
+                headers=headers, json=payload, params=params, files=files, **options,
                 timeout=(10, 30), allow_redirects=False)
         except requests.RequestException as exc:
             raise CloudError('network', uncertain=method == 'POST', retryable=method == 'GET') from exc
@@ -51,6 +59,21 @@ class CloudAPI:
             raise CloudError(code, retryable=response.status_code == 429,
                              uncertain=method == 'POST' and response.status_code >= 500)
         return data
+
+    def upload_template_sample(self, app_id, filename, content):
+        """Get a reusable example handle with Meta's resumable upload API."""
+        if not re.fullmatch(r'\d+', str(app_id or '')):
+            raise CloudError('missing_app_id')
+        session = self.request('POST', app_id + '/uploads', params={
+            'file_name': filename, 'file_length': len(content), 'file_type': 'application/pdf',
+        })
+        path, _, query = str(session.get('id') or '').partition('?')
+        params = dict(parse_qsl(query))
+        result = self.request('POST', path, params=params, upload_bytes=content)
+        handle = result.get('h')
+        if not handle:
+            raise CloudError('missing_upload_handle')
+        return handle
 
     def send(self, payload):
         data = self.request('POST', self.phone_id + '/messages', payload=payload)

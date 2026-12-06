@@ -1,0 +1,5 @@
+// A phone field lists its buttons in the order modules add them, which follows module load order.
+// Show WhatsApp after the Call and SMS buttons wherever they exist.
+.o_field_phone .o_phone_form_link:has(> i[data-icon="oi_whatsapp"]) {
+    order: 1;
+}

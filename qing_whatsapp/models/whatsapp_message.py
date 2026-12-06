@@ -1,12 +1,30 @@
 import hashlib
 import json
+import logging
 import secrets
 from datetime import timedelta
 
 from psycopg2 import IntegrityError
 from odoo import api, fields, models, _, SUPERUSER_ID
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.http import request
+from ..services import immediate
 from ..services.cloud_api import CloudError, MAX_MEDIA_BYTES
+
+_logger = logging.getLogger(__name__)
+
+# Larger batches, such as campaign templates, stay with the scheduled action.
+SEND_SOON_LIMIT = 5
+
+
+def _send_after_commit(registry, model, ids):
+    if len(ids) > SEND_SOON_LIMIT:
+        return
+    try:
+        with registry.cursor() as cr:
+            api.Environment(cr, SUPERUSER_ID, {})[model]._send_queued(ids)
+    except Exception:
+        _logger.exception("Immediate WhatsApp sending failed; the scheduled action will send these messages")
 
 MESSAGE_STATES = [(v, v.replace('_', ' ').title()) for v in (
     'queued', 'sending', 'accepted', 'delivered', 'read', 'received',
@@ -17,6 +35,17 @@ STATE_RANK = {'accepted': 1, 'delivered': 2, 'read': 3}
 MEDIA_TYPES = {'image': {'image/jpeg', 'image/png'},
                'document': {'application/pdf', 'text/plain'},
                'audio': {'audio/ogg', 'audio/mpeg', 'audio/mp4'}, 'video': {'video/mp4'}}
+
+
+def interactive_summary(content):
+    """Readable text of an interactive message: its body and button labels, never its URLs or IDs."""
+    action = content.get('action') or {}
+    labels = [(button.get('reply') or {}).get('title') for button in action.get('buttons') or []]
+    if action.get('name') == 'cta_url':
+        labels.append((action.get('parameters') or {}).get('display_text'))
+    labels = ' '.join('[%s]' % label for label in labels if isinstance(label, str) and label)
+    text = '\n'.join(part for part in ((content.get('body') or {}).get('text'), labels) if isinstance(part, str) and part)
+    return text or json.dumps(content, ensure_ascii=False)
 
 
 class WhatsappMessage(models.Model):
@@ -56,12 +85,13 @@ class WhatsappMessage(models.Model):
             content = template._prepare_payload(content)
             purpose = 'marketing' if template.category == 'MARKETING' else purpose
         payload = {'messaging_product': 'whatsapp', 'recipient_type': 'individual',
-                   'to': conversation.number, 'type': kind, kind: content,
+                   **conversation._recipient_values(), 'type': kind, kind: content,
                    'biz_opaque_callback_data': request_key}
         values = {'conversation_id': conversation.id, 'kind': kind, 'payload': payload,
                   'request_key': request_key, 'request_digest': digest, 'sender_id': self.env.uid, 'purpose': purpose,
                   'template_id': template.id if template else False,
-                  'body': content.get('body', '') if kind == 'text' else json.dumps(content, ensure_ascii=False)}
+                  'body': (content.get('body', '') if kind == 'text' else interactive_summary(content)
+                           if kind == 'interactive' else json.dumps(content, ensure_ascii=False))}
         if template:
             values['template_snapshot'] = {'name': template.name, 'language': template.language,
                 'category': template.category, 'components': json.loads(template.components_json or '[]')}
@@ -95,7 +125,22 @@ class WhatsappMessage(models.Model):
                 return existing
             raise
         self.env.ref('qing_whatsapp.cron_send').sudo()._trigger()
+        message._send_soon()
         return message
+
+    def _send_soon(self):
+        """Send right after this transaction commits, without waiting for the scheduled action.
+
+        Only when no web request is waiting for the answer (webhook processing and scheduled actions):
+        a slow Meta connection must not hold up a user's screen. The scheduled action stays the fallback.
+        """
+        if request or not immediate.enabled():
+            return
+        callbacks = self.env.cr.postcommit
+        queued = callbacks.data.setdefault('qing_whatsapp.send_soon', [])
+        if not queued:
+            callbacks.add(lambda: _send_after_commit(self.env.registry, self._name, queued))
+        queued.extend(self.ids)
 
     def _preflight(self):
         self.ensure_one()
@@ -114,19 +159,25 @@ class WhatsappMessage(models.Model):
                 raise UserError(_('The template is no longer available.'))
         elif not self.conversation_id.window_until or self.conversation_id.window_until <= fields.Datetime.now():
             raise UserError(_('The customer service window expired. Send an approved template.'))
-        Consent = self.env['qing.whatsapp.consent'].sudo()
-        domain = [('conversation_id', '=', self.conversation_id.id), ('purpose', '=', self.purpose)]
-        consent = Consent.search(domain, limit=1)
+        consent = self.env['qing.whatsapp.consent']._latest_for(self.conversation_id, self.purpose)
         if consent.state == 'revoked' or (self.purpose == 'marketing' and consent.state != 'granted'):
             raise UserError(_('Consent is missing or has been revoked.'))
+
+    def _handle_inbound(self):
+        """Extension hook for a stored and displayed inbound message, inside the webhook worker transaction.
+
+        Overrides check ``self.kind`` and their own conditions, then call ``super()``. Reply through the
+        normal outbox with an authorized operator; never trust the customer text as a credential.
+        """
+        self.ensure_one()
 
     def _post_to_conversation(self):
         self.ensure_one()
         from markupsafe import Markup, escape
         body = Markup('<p>%s</p>') % escape(self.body or self.kind)
+        author = self.sender_id.partner_id if self.direction == 'out' else self.conversation_id.partner_id
         message = self.conversation_id.sudo().message_post(body=body, message_type='comment',
-            subtype_xmlid='mail.mt_note', attachment_ids=self.attachment_id.ids,
-            author_id=self.sender_id.partner_id.id if self.sender_id else False)
+            subtype_xmlid='mail.mt_note', attachment_ids=self.attachment_id.ids, author_id=author.id or False)
         self.mail_message_id = message
         channel = self.conversation_id._ensure_discuss_channel()
         self.discuss_message_id = channel._qing_post_message(self)
@@ -151,12 +202,18 @@ class WhatsappMessage(models.Model):
     def _cron_send(self):
         """Durably mark sending BEFORE external IO; crashes remain unknown, never auto-resend."""
         domain = [('state', 'in', ['queued', 'retry_wait']), ('next_attempt_at', '<=', fields.Datetime.now())]
-        ids = self.sudo().search(domain, order='id', limit=50).ids
+        self._send_queued(self.sudo().search(domain, order='id', limit=50).ids)
+        self._recover_stale()
+
+    @api.model
+    def _send_queued(self, ids):
+        """Send due messages, each in its own transaction; others already sending them are skipped."""
         for message_id in ids:
             with self.env.registry.cursor() as cr:
                 env = api.Environment(cr, SUPERUSER_ID, {})
                 message = env[self._name].browse(message_id)
-                cr.execute("SELECT id FROM qing_whatsapp_message WHERE id=%s AND state IN ('queued','retry_wait') FOR UPDATE SKIP LOCKED", [message_id])
+                cr.execute("SELECT id FROM qing_whatsapp_message WHERE id=%s AND state IN ('queued','retry_wait') "
+                           "AND next_attempt_at <= %s FOR UPDATE SKIP LOCKED", [message_id, fields.Datetime.now()])
                 if not cr.fetchone():
                     continue
                 try:
@@ -187,7 +244,6 @@ class WhatsappMessage(models.Model):
                     message._apply_status('sent', uid)
                     attempt.write({'outcome': 'accepted', 'finished_at': fields.Datetime.now()})
                 cr.commit()
-        self._recover_stale()
 
     def _record_transport_error(self, values):
         self.env.cr.execute('SELECT id FROM qing_whatsapp_message WHERE id=%s FOR UPDATE', [self.id])

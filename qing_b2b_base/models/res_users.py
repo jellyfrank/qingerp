@@ -38,7 +38,7 @@ class ResUsers(models.Model):
         company = partner.commercial_partner_id
         return {
             "name": partner.name or "",
-            "company": company.name or "" if company != partner else partner.company_name or "",
+            "company": (company.name if company != partner or company.is_company else partner.parent_name) or "",
             "login": self.sudo().login,
             "email": partner.email or "",
             "phone": partner.phone or "",

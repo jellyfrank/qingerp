@@ -3,7 +3,23 @@
     <record id="action_conversations" model="ir.actions.act_window">
         <field name="name">Conversations</field>
         <field name="res_model">qing.whatsapp.conversation</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No conversation yet</p>
+            <p>A conversation starts when a customer writes to your WhatsApp number, or when you click WhatsApp next to a contact's phone number.</p>
+        </field>
+    </record>
+
+    <record id="action_contacts" model="ir.actions.act_window">
+        <field name="name">WhatsApp Contacts</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <!-- 'any' applies the user's conversation access; '!=' False would be optimised to bypass it. -->
+        <field name="domain">[('qing_whatsapp_conversation_ids', 'any', [])]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No contact has a WhatsApp conversation yet</p>
+            <p>Customers appear here once they write to your WhatsApp number or you start a chat with them. To write to a new number, create the contact first, then click WhatsApp next to its phone number.</p>
+        </field>
     </record>
 
 
@@ -49,28 +65,22 @@
     </record>
 
 
-    <menuitem action="action_conversations" groups="group_user" id="menu_root" name="Qing WhatsApp" sequence="40" web_icon="qing_whatsapp,static/description/icon.png"/>
+    <menuitem action="action_conversations" groups="group_user" id="menu_root" name="WhatsApp" sequence="40" web_icon="qing_whatsapp,static/description/icon.png"/>
 
 
+    <menuitem action="action_contacts" id="menu_contacts" name="Contacts" parent="menu_root" sequence="5"/>
     <menuitem action="action_conversations" id="menu_conversations" name="Conversations" parent="menu_root" sequence="10"/>
 
 
-    <menuitem action="action_messages" id="menu_messages" name="Messages" parent="menu_root" sequence="20"/>
+    <menuitem id="menu_configuration" name="Configuration" parent="menu_root" sequence="90"/>
+    <menuitem action="action_accounts" groups="group_manager" id="menu_accounts" name="Accounts" parent="menu_configuration" sequence="10"/>
+    <menuitem action="action_templates" id="menu_templates" name="Templates" parent="menu_configuration" sequence="20"/>
+    <menuitem action="action_events" groups="group_manager" id="menu_events" name="Webhook events" parent="menu_configuration" sequence="30"/>
+    <menuitem action="action_messages" groups="group_manager" id="menu_messages" name="Messages" parent="menu_configuration" sequence="40"/>
+    <menuitem action="action_commerce" groups="group_manager" id="menu_commerce" name="Commerce events" parent="menu_configuration" sequence="50"/>
+    <menuitem action="action_consents" groups="group_manager" id="menu_consents" name="Consent evidence" parent="menu_configuration" sequence="60"/>
 
-
-    <menuitem action="action_templates" id="menu_templates" name="Templates" parent="menu_root" sequence="30"/>
-
-
-    <menuitem action="action_commerce" id="menu_commerce" name="Commerce events" parent="menu_root" sequence="40"/>
-
-
-    <menuitem action="action_consents" groups="group_manager" id="menu_consents" name="Consent evidence" parent="menu_root" sequence="50"/>
-
-
-    <menuitem action="action_events" groups="group_manager" id="menu_events" name="Webhook events" parent="menu_root" sequence="60"/>
-
-
-    <menuitem action="action_accounts" groups="group_manager" id="menu_accounts" name="Accounts" parent="menu_root" sequence="70"/>
-
-
+    <!-- Keep the original folder available to extensions that still reference it. -->
+    <menuitem id="menu_records" groups="group_manager,base.group_system" name="Records"
+              parent="menu_configuration" sequence="80"/>
 </odoo>

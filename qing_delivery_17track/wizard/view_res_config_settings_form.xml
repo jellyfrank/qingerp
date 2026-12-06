@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_form" model="ir.ui.view">
+        <field name="name">qing.delivery.17track.res.config.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='shipping_setting_container']" position="inside">
+                <setting id="track17" string="17TRACK Shipment Tracking"
+                         help="Follow tracking numbers of any carrier. Turn it on per delivery method.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="track17_token" class="col-lg-4"/>
+                            <field name="track17_token" password="True" class="col-lg-8"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="track17_webhook_url" class="col-lg-4"/>
+                            <field name="track17_webhook_url" widget="CopyClipboardChar" readonly="1" class="col-lg-8"/>
+                        </div>
+                        <div class="text-muted">
+                            Paste the webhook URL in the 17TRACK console to receive updates as they happen.
+                        </div>
+                        <div class="row mt8">
+                            <label for="track17_notify_group_id" class="col-lg-4"/>
+                            <field name="track17_notify_group_id" options="{'no_create': True}" class="col-lg-8"/>
+                        </div>
+                        <button name="action_track17_test" type="object" string="Test Connection"
+                                icon="sync_alt" class="btn-link mt8"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

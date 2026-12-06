@@ -1,7 +1,7 @@
 {
     'name': 'Qing Base',
     'summary': 'Shared foundation for Qing business modules',
-    'version': '20.0.1.86',
+    'version': '20.0.1.93',
     'category': 'Hidden',
     'author': 'Qingdao Ohm Network Technology Co., Ltd.',
     'website': 'https://www.qingsolution.com/',
@@ -44,6 +44,7 @@
             'qing_base/static/src/js/list_row_numbers.js',
             'qing_base/static/src/js/login_background_preview.js',
             'qing_base/static/src/js/login_background_tiles.js',
+            'qing_base/static/src/js/price_history.js',
             'qing_base/static/src/js/report_preview.js',
             'qing_base/static/src/js/res_config_edition.js',
             'qing_base/static/src/js/restricted_fields.js',
@@ -64,6 +65,7 @@
             'qing_base/static/src/xml/login_background_preview.xml',
             'qing_base/static/src/xml/login_background_tiles.xml',
             'qing_base/static/src/xml/res_config_edition.xml',
+            'qing_base/static/src/xml/price_history.xml',
             'qing_base/static/src/xml/restricted_fields.xml',
         ],
         'web.assets_unit_tests': [

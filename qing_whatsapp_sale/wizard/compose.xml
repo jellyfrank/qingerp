@@ -3,11 +3,32 @@
     <field name="name">qing.whatsapp.compose.form.sale</field><field name="model">qing.whatsapp.compose</field>
     <field name="inherit_id" ref="qing_whatsapp.view_qing_whatsapp_compose_form"/>
     <field name="arch" type="xml">
-      <xpath expr="//group" position="before"><group invisible="not sale_order_id"><field name="sale_order_id"/><button name="action_refresh_sale_preview" type="object" string="Refresh quotation PDF and variables"/></group></xpath>
-      <xpath expr="//field[@name='number']" position="attributes"><attribute name="readonly">sale_order_id</attribute></xpath>
-      <xpath expr="//field[@name='partner_id']" position="attributes"><attribute name="readonly">sale_order_id</attribute></xpath>
-      <xpath expr="//field[@name='upload_data']" position="attributes"><attribute name="invisible">sale_order_id or kind not in ['template','image','document','audio','video']</attribute></xpath>
-      <xpath expr="//field[@name='attachment_id']" position="attributes"><attribute name="readonly">sale_order_id</attribute></xpath>
+      <xpath expr="//group[@name='recipient']" position="before"><group name="sale_context" invisible="not sale_order_id"><field name="sale_order_id"/><field name="sale_payment_link" invisible="1"/><button name="action_refresh_sale_preview" type="object" string="Refresh preview"/></group></xpath>
+      <xpath expr="//group[@name='recipient']" position="before">
+        <group name="invoice_context" invisible="not invoice_id">
+          <field name="invoice_id"/>
+          <field name="invoice_conversation_ids" invisible="1"/>
+          <field name="invoice_template_ids" invisible="1"/>
+        </group>
+      </xpath>
+      <xpath expr="//field[@name='conversation_id']" position="attributes">
+        <attribute name="invisible">not invoice_id</attribute>
+        <attribute name="required">bool(invoice_id)</attribute>
+        <attribute name="domain">[('id', 'in', invoice_conversation_ids)]</attribute>
+        <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+      </xpath>
+      <xpath expr="//field[@name='account_id']" position="attributes"><attribute name="readonly">invoice_id or (sale_order_id and conversation_id)</attribute></xpath>
+      <xpath expr="//field[@name='template_id']" position="attributes">
+        <attribute name="domain">[('id', 'in', invoice_template_ids)] if invoice_id else [('account_id', '=', account_id), ('status', '=', 'APPROVED')]</attribute>
+      </xpath>
+      <xpath expr="//field[@name='attachment_id']" position="after">
+        <button name="action_preview_invoice_pdf" type="object" string="Preview Invoice PDF" class="btn-link"
+                invisible="not invoice_id or not attachment_id"/>
+      </xpath>
+      <xpath expr="//field[@name='number']" position="attributes"><attribute name="readonly">sale_order_id or invoice_id</attribute></xpath>
+      <xpath expr="//field[@name='partner_id']" position="attributes"><attribute name="readonly">sale_order_id or invoice_id</attribute></xpath>
+      <xpath expr="//field[@name='upload_data']" position="attributes"><attribute name="invisible">sale_order_id or invoice_id or kind not in ['template','image','document','audio','video']</attribute></xpath>
+      <xpath expr="//field[@name='attachment_id']" position="attributes"><attribute name="readonly">sale_order_id or invoice_id</attribute></xpath>
     </field>
   </record>
 </odoo>

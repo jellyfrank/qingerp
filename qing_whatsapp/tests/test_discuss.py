@@ -35,6 +35,30 @@ class TestDiscuss(TransactionCase):
         with self.assertRaises(AccessError):
             channel.with_user(self.operator).message_post(body='Cannot send', message_type='comment')
 
+    def _receive_text(self, uid, text):
+        value = {'id': uid, 'from': '32499000000', 'timestamp': str(int(fields.Datetime.now().timestamp())),
+                 'type': 'text', 'text': {'body': text}}
+        self.env['qing.whatsapp.event']._receive(self.account, 'message', value)._process()
+        return self.env['qing.whatsapp.message'].search([('provider_uid', '=', uid)])
+
+    def test_customer_messages_carry_the_linked_contact(self):
+        customer = self.env['res.partner'].create({'name': 'Linked buyer'})
+        self.conversation.partner_id = customer
+        message = self._receive_text('wamid.author_linked', 'Is it in stock?')
+        self.assertEqual(message.mail_message_id.author_id, customer, 'The chatter shows the contact, not Unnamed')
+        self.assertEqual(message.discuss_message_id.author_id, customer)
+
+    def test_linking_a_contact_credits_earlier_messages(self):
+        message = self._receive_text('wamid.author_later', 'Hello, who is this?')
+        self.assertFalse(message.mail_message_id.author_id)
+        customer = self.env['res.partner'].create({'name': 'Buyer found later'})
+        self.conversation.with_user(self.operator).partner_id = customer
+        self.assertEqual(message.mail_message_id.author_id, customer)
+        self.assertEqual(message.discuss_message_id.author_id, customer)
+        reply = self.env['qing.whatsapp.message'].with_user(self.operator)._enqueue(
+            self.conversation, 'text', {'body': 'Hi'}, request_key='author-reply')
+        self.assertEqual(reply.mail_message_id.author_id, self.operator.partner_id, 'Our replies keep their sender')
+
     def test_inbound_and_closed_window(self):
         value = {'id': 'wamid.chat_test', 'from': '32499000000', 'timestamp': str(int(fields.Datetime.now().timestamp())),
                  'type': 'text', 'text': {'body': 'Customer reply'}}

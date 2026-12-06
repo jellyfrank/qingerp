@@ -7,7 +7,10 @@
     .o_qing_action_icon { order: -1; }
 }
 
-.o_qing_web_ui[data-qing-chatter-position="bottom"] .o_form_renderer:has(> .o-mail-Form-chatter:not(.o-aside)) {
+// Also used when "auto" keeps the chatter below because the sidebar leaves
+// too little room beside it (see qing_chatter_position.js).
+.o_qing_web_ui[data-qing-chatter-position="bottom"] .o_form_renderer:has(> .o-mail-Form-chatter:not(.o-aside)),
+.o_qing_web_ui .o_form_view.o_qing_chatter_below .o_form_renderer:has(> .o-mail-Form-chatter:not(.o-aside)) {
     --o-qing-form-gutter: var(--o-qing-page-padding);
     --o-qing-form-inset: 20px;
     flex-direction: column !important;
@@ -117,6 +120,17 @@
             margin: 0 !important;
         }
         > span, .o_qing_save_label { font-size: 0 !important; }
+    }
+    // Primary and decisive actions show an icon with their words.
+    :is(.o_control_panel_main_buttons, .o_qing_form_actions, .o_qing_form_business_buttons) .o_qing_labelled_action {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        > :is(.oi, .fa) {
+            font-size: 16px;
+            line-height: 1;
+            margin: 0 !important;
+        }
     }
     .o_form_button_create, .o_qing_form_business_buttons > .dropdown-toggle {
         background: transparent; border-color: transparent; color: var(--o-qing-text);
@@ -396,4 +410,55 @@
             overflow: auto;
         }
     }
+}
+
+// Beside the Qing sidebar the native aside rarely gets its 990px sheet plus
+// 530px chatter. Let both panes give way in proportion instead of squeezing
+// only the sheet ("right" keeps its own narrower width below 1534px).
+@media (min-width: 1400px) {
+    .o_qing_web_ui:not([data-qing-chatter-position="right"]) .o_form_view.o_xxl_form_view .o_form_renderer > .o-mail-Form-chatter.o-aside {
+        flex-shrink: 1;
+        min-width: 400px;
+    }
+}
+
+// At button size Material's "send" glyph reads as a play triangle. Header and
+// list actions draw a folded paper plane instead; the icon name, and with it
+// the meaning tests and assistive tools see, stays "send".
+.o_qing_web_ui :is(.o_qing_icon_action, .o_qing_labelled_action) .oi[data-icon="send"]::before {
+    content: "";
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M21 3 3 9.5l7.8 3.7L14.5 21z%27/%3E%3Cpath d=%27M21 3 10.8 13.2%27/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M21 3 3 9.5l7.8 3.7L14.5 21z%27/%3E%3Cpath d=%27M21 3 10.8 13.2%27/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+// Grouped header actions (`o_qing_group_<key>`): one labelled menu button.
+.o_qing_web_ui .o_qing_header_group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    > .oi {
+        font-size: 16px;
+        line-height: 1;
+    }
+    > .o_qing_header_group_caret {
+        margin-inline-start: -2px;
+        color: var(--o-qing-text-soft);
+        transition: transform 140ms ease;
+    }
+    &[aria-expanded="true"] {
+        background: var(--o-qing-accent-soft) !important;
+        border-color: color-mix(in srgb, var(--o-qing-accent) 35%, var(--o-qing-border)) !important;
+        color: var(--o-qing-link) !important;
+        > .o_qing_header_group_caret { transform: rotate(180deg); color: inherit; }
+    }
+}
+.o_qing_web_ui .o_qing_header_group_menu {
+    min-width: 200px;
+    padding-block: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .o_qing_web_ui .o_qing_header_group > .o_qing_header_group_caret { transition: none; }
 }

@@ -7,16 +7,27 @@
             <form create="0" edit="0">
                 <header>
                     <button invisible="state not in ['failed', 'waiting']" name="action_retry" string="Retry processing" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,done"/>
                 </header>
                 <sheet>
+                    <div class="oe_title">
+                        <label for="account_id"/>
+                        <h1><field name="account_id"/></h1>
+                    </div>
                     <group>
-                        <field name="account_id"/>
-                        <field name="kind"/>
-                        <field name="state"/>
-                        <field name="event_key"/>
-                        <field name="error_code"/>
+                        <group>
+                            <field name="kind"/>
+                        </group>
+                        <group>
+                            <field name="error_code" invisible="not error_code"/>
+                            <field name="event_key"/>
+                        </group>
                     </group>
-                    <field name="payload"/>
+                    <notebook>
+                        <page name="payload" string="Callback payload">
+                            <field name="payload" class="text-break"/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

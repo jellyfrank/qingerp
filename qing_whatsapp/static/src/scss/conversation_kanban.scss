@@ -1,0 +1,21 @@
+// Conversation cards: the contact's picture, or the WhatsApp mark for a number nobody has saved.
+.o_qing_whatsapp_conversation_kanban .o_qing_whatsapp_kanban_avatar {
+    width: 56px;
+    height: 56px;
+
+    img {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+.o_qing_whatsapp_kanban_placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    color: #25d366;
+    background-color: rgba(37, 211, 102, 0.1);
+    font-size: 28px;
+}

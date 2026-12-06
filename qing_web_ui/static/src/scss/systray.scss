@@ -73,3 +73,43 @@
         }
     }
 }
+
+// Unread and activity counters follow the theme accent instead of Bootstrap's
+// green, darkened enough for white digits to stay legible at badge size.
+.o_qing_web_ui .o_menu_systray :is(.o-mail-MessagingMenuInDropdown-counter, .o-mail-ActivityMenu-counter) {
+    background-color: color-mix(in srgb, var(--o-qing-accent) 86%, #000) !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 2px var(--o-qing-nav-bg);
+}
+
+// Conversations in the chat menu get a plain tint on hover, as in Qing Dark.
+// Odoo highlights them with backdrop-filter, which browsers paint at the wrong
+// place once the list has scrolled, sometimes outside the menu.
+.o_qing_web_ui .o-mail-NotificationItem {
+    &:hover,
+    &.o-active,
+    .o-mail-MessagingMenuItem[data-right-clicking] & {
+        backdrop-filter: none !important;
+    }
+
+    &:hover:not(:has(.o-mail-MessagingMenu-actions button:hover)),
+    &.o-active,
+    .o-mail-MessagingMenuItem[data-right-clicking] & {
+        background-color: var(--o-qing-surface-weak);
+    }
+}
+
+// Each chat row carries an empty, fixed-position anchor for its right-click menu.
+// Older Odoo 20 builds give that anchor the dropdown-item classes: it then spans
+// the whole window, takes our 34px menu-item height and hover tint, and shows as
+// a grey band over the row under the pointer. Keep it an invisible point.
+.o_qing_web_ui .o-mail-MessagingMenu .o-mail-MessagingMenuItem > span.position-fixed.z-1 {
+    width: 0 !important;
+    min-width: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    overflow: hidden;
+}

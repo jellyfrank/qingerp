@@ -1,0 +1,50 @@
+<odoo>
+    <template id="portal_wechat_entry" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_my_home')]" position="inside">
+            <a class="btn btn-outline-primary mt-3" href="/my/wechat">WeChat notifications</a>
+        </xpath>
+    </template>
+    <template id="portal_wechat_settings" name="WeChat notifications">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <h1>WeChat notifications</h1>
+                <p t-if="not accounts">No WeChat Official Account has been configured.</p>
+                <t t-foreach="accounts" t-as="account">
+                    <form t-att-action="settings_path + '/start'"  method="post" class="mb-4">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="account_id" t-att-value="account.id"/>
+                        <h2 class="h5" t-esc="account.name"/>
+                        <button type="submit" class="btn btn-primary" name="via" value="qr">Get a binding QR code</button>
+                        <button type="submit" class="btn btn-outline-primary" name="via" value="oauth">Bind inside WeChat</button>
+                    </form>
+                </t>
+                <t t-foreach="bindings" t-as="binding">
+                    <section t-if="binding.state == 'confirmed' or binding.expires_at > now" class="border rounded p-3 mb-3">
+                        <h2 class="h5" t-esc="binding.account_id.name"/>
+                        <t t-if="binding.state == 'new'">
+                            <img t-att-src="binding.qr_url" alt="WeChat binding QR code" width="180" height="180"/>
+                            <p>Scan with your own WeChat, follow the account, then refresh this page.</p>
+                        </t>
+                        <form method="post" t-att-action="settings_path + '/change'" >
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="binding_id" t-att-value="binding.id"/>
+                            <t t-if="binding.state == 'pending'">
+                                <p>Confirm that you scanned with your WeChat account and agree to receive service notifications.</p>
+                                <button type="submit" name="operation" value="confirm" class="btn btn-primary">Confirm and enable notifications</button>
+                            </t>
+                            <t t-if="binding.state == 'confirmed'">
+                                <label t-foreach="scenarios" t-as="scenario" class="d-block">
+                                    <input type="checkbox" t-att-name="scenario[0]"
+                                           t-att-checked="scenario[0] not in (binding.disabled_scenarios or [])"/>
+                                    <span t-esc="scenario[1]"/>
+                                </label>
+                                <button type="submit" name="operation" value="preferences" class="btn btn-primary">Save preferences</button>
+                            </t>
+                            <button type="submit" name="operation" value="revoke" class="btn btn-outline-secondary">Remove binding</button>
+                        </form>
+                    </section>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

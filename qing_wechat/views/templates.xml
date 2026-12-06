@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="oauth_result" name="WeChat sign-in result">
+        <t t-call="web.login_layout">
+            <div class="text-center my-4">
+                <h4 t-out="title"/>
+                <p class="text-muted mt-3" t-out="message"/>
+                <a href="/odoo" class="btn btn-primary mt-2">Open QingERP</a>
+            </div>
+        </t>
+    </template>
+</odoo>

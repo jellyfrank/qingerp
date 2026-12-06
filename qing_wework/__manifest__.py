@@ -16,7 +16,7 @@
     'website': 'https://www.qingsolution.com/',
     'support': 'kevin@odoomommy.com',
     'category': 'Productivity',
-    'version': '20.0.1.0.2',
+    'version': '20.0.1.0.3',
     'license': 'LGPL-3',
     'depends': ['qing_base', 'hr', 'auth_oauth'],
     # Same models as the Solutions module: never install both.

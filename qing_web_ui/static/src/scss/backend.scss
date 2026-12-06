@@ -1069,3 +1069,10 @@
         padding: 8px 10px;
     }
 }
+
+// Embedded lists pad themselves with blank filler rows to keep a minimum
+// height. Ruling them made empty space look like missing records.
+.o_qing_web_ui .o_field_x2many .o_list_renderer tbody > tr:not([class]):has(> td[colspan]:only-child) {
+    border: 0;
+    > td { border: 0 !important; box-shadow: none !important; }
+}

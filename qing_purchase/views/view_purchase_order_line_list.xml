@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_history_list" model="ir.ui.view">
+        <field name="name">qing.purchase.order.line.history.list</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="RFQ Details" create="0" edit="0" delete="0" type="object"
+                  action="action_qing_open_purchase_document" default_order="date_order desc,id desc">
+                <field name="date_order" string="Document Date"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="name" optional="hide"/>
+                <field name="product_qty"/>
+                <field name="uom_id"/>
+                <field name="price_unit"/>
+                <field name="discount"/>
+                <field name="qing_price_reduce_taxexcl"/>
+                <field name="currency_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-primary="state == 'sent'" decoration-warning="state == 'to approve'"
+                       decoration-success="state == 'purchase'"/>
+                <button name="action_qing_open_purchase_document" type="object"
+                        string="Open Document" icon="open_in_new"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_purchase_history_search" model="ir.ui.view">
+        <field name="name">qing.purchase.order.line.history.search</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="RFQ Details">
+                <field name="product_id"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="currency_id"/>
+                <separator/>
+                <filter name="issued" string="Sent and Confirmed"
+                        domain="[('state', 'in', ['sent', 'purchase'])]"/>
+                <filter name="drafts" string="Draft RFQs" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter name="document_date" string="Document Date" date="date_order"/>
+            </search>
+        </field>
+    </record>
+</odoo>

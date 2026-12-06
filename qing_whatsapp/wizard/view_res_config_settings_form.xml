@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_form" model="ir.ui.view">
+        <field name="name">qing.whatsapp.res.config.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="qing_base.view_res_config_settings_form_integrations"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='qing_whatsapp_integration']" position="inside">
+                <div class="content-group" groups="qing_whatsapp.group_manager"
+                     invisible="not module_qing_whatsapp">
+                    <button name="%(qing_whatsapp.action_accounts)d" type="action"
+                            string="Manage WhatsApp Accounts" icon="east" class="btn-link"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

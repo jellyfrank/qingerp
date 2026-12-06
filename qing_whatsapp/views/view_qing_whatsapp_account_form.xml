@@ -6,26 +6,54 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button groups="qing_whatsapp.group_manager" name="action_test_connection" string="Test connection" type="object"/>
+                    <button groups="qing_whatsapp.group_manager" name="action_test_connection" string="Test connection" type="object" class="btn-primary"/>
                     <button groups="qing_whatsapp.group_manager" name="action_sync_templates" string="Synchronize templates" type="object"/>
+                    <button groups="qing_whatsapp.group_manager" name="action_prepare_business_templates"
+                            string="Load Business Templates" type="object"/>
                 </header>
                 <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
                     <group>
-                        <field name="name"/>
-                        <field name="active"/>
-                        <field name="company_id"/>
-                        <field name="operator_ids" widget="many2many_tags"/>
-                        <field name="phone_uid"/>
-                        <field name="waba_uid"/>
-                        <field name="api_version"/>
-                        <field name="catalog_uid"/>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="display_number"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="operator_ids" widget="many2many_tags"/>
+                        </group>
                     </group>
-                    <group groups="qing_whatsapp.group_manager" string="Connection">
-                        <field name="access_token" password="True"/>
-                        <field name="app_secret" password="True"/>
-                        <field name="verify_token" password="True"/>
-                        <field name="callback_url" widget="url"/>
-                    </group>
+                    <notebook>
+                        <page name="connection" string="Connection">
+                            <group>
+                                <group string="Meta Account">
+                                    <field name="phone_uid"/>
+                                    <field name="waba_uid"/>
+                                    <field name="app_uid" groups="qing_whatsapp.group_manager"/>
+                                    <field name="api_version"/>
+                                </group>
+                                <group string="Credentials" groups="qing_whatsapp.group_manager">
+                                    <field name="access_token" password="True"/>
+                                    <field name="app_secret" password="True"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page name="webhook" string="Webhook Settings" groups="qing_whatsapp.group_manager">
+                            <group>
+                                <field name="callback_url" widget="CopyClipboardURL"/>
+                                <field name="verify_token" password="True"/>
+                            </group>
+                        </page>
+                        <page name="commerce" string="Commerce Settings" groups="base.group_no_one">
+                            <group>
+                                <field name="catalog_uid" groups="base.group_no_one"/>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
                 <chatter/>
             </form>

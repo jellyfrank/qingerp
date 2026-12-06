@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="module_category_messaging_collaboration" model="ir.module.category">
+        <field name="name">Messaging and Collaboration</field>
+        <field name="sequence">42</field>
+    </record>
     <record id="privilege_access_experience" model="res.groups.privilege">
         <field name="name">Permission Requests and Diagnostics</field>
         <field name="category_id" ref="base.module_category_administration"/>

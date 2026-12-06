@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_menu_form" model="ir.ui.view">
+        <field name="name">qing.wechat.menu.form</field>
+        <field name="model">qing.wechat.menu</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="account_id"/>
+                            <field name="parent_id"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="menu_type"/>
+                            <field name="key" invisible="menu_type not in ('click', 'scancode_push', 'location_select')"
+                                   required="menu_type in ('click', 'scancode_push', 'location_select')"/>
+                            <field name="login" invisible="menu_type not in ('view', 'miniprogram')"/>
+                            <field name="url" invisible="menu_type not in ('view', 'miniprogram')"
+                                   required="menu_type in ('view', 'miniprogram')"
+                                   placeholder="https://example.com/page, or /my when signing in first"/>
+                            <field name="mini_app_id" invisible="menu_type != 'miniprogram'" required="menu_type == 'miniprogram'"/>
+                            <field name="mini_page_path" invisible="menu_type != 'miniprogram'" required="menu_type == 'miniprogram'"/>
+                        </group>
+                    </group>
+                    <field name="child_ids" invisible="menu_type != 'submenu'" context="{'default_account_id': account_id}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="menu_type"/>
+                            <field name="key"/>
+                            <field name="url"/>
+                            <field name="login"/>
+                            <field name="mini_app_id" optional="hide"/>
+                            <field name="mini_page_path" optional="hide"/>
+                            <field name="account_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <p class="text-muted">WeChat shows up to 3 top-level menus with up to 5 submenus each. Use "Publish menu" on the Official Account to apply changes.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

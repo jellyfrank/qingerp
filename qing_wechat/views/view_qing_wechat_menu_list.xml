@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_menu_list" model="ir.ui.view">
+        <field name="name">qing.wechat.menu.list</field>
+        <field name="model">qing.wechat.menu</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="parent_id"/>
+                <field name="name"/>
+                <field name="menu_type"/>
+                <field name="key" optional="show"/>
+                <field name="url" optional="show"/>
+                <field name="login" optional="hide"/>
+                <field name="account_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_qing_wechat_menu_search" model="ir.ui.view">
+        <field name="name">qing.wechat.menu.search</field>
+        <field name="model">qing.wechat.menu</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="account_id"/>
+                <filter name="top" string="Top level" domain="[('parent_id', '=', False)]"/>
+                <group>
+                    <filter name="group_parent" string="Parent menu" context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

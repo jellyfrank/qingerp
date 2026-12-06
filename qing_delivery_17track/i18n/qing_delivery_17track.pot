@@ -1,0 +1,800 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* qing_delivery_17track
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 06:28+0000\n"
+"PO-Revision-Date: 2026-12-04 06:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: qing_delivery_17track
+#: model:ir.module.module,description:base.module_qing_delivery_17track
+msgid ""
+"\n"
+"Universal shipment tracking for QingERP, powered by the 17TRACK tracking API.\n"
+"\n"
+"- Works with any delivery method: turn on 17TRACK tracking and optionally pick the carrier.\n"
+"- Tracking numbers on transfers are registered and followed automatically.\n"
+"- Track a number that has no transfer from the Shipment Tracking menu.\n"
+"- Status, latest event, pickup and delivery dates and the full route are stored.\n"
+"- Webhook updates verified with the 17TRACK signature; scheduled refresh as a fallback.\n"
+"- Carriers needing a postal code, phone number or country get them from the recipient.\n"
+"- Synchronization failures are listed and sent once to a notification group.\n"
+"\n"
+"Requires a 17TRACK API account. Registering a tracking number consumes 17TRACK quota.\n"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_carrier_form
+msgid "17TRACK"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__track17_token
+msgid "17TRACK API Key"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__track17_notify_group_id
+msgid "17TRACK Alert Group"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model,name:qing_delivery_17track.model_qing_delivery_tracking_carrier
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_delivery_carrier__track17_carrier_id
+msgid "17TRACK Carrier"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.actions.act_window,name:qing_delivery_17track.action_delivery_tracking_carrier
+#: model:ir.ui.menu,name:qing_delivery_17track.menu_delivery_tracking_carrier
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_carrier_list
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_carrier_search
+msgid "17TRACK Carriers"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__code
+msgid "17TRACK Code"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_res_config_settings_form
+msgid "17TRACK Shipment Tracking"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__track17_webhook_url
+msgid "17TRACK Webhook URL"
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/wizard/res_config_settings.py:0
+msgid "17TRACK connection works. Remaining quota: %(remaining)s of %(total)s."
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "17TRACK could not remove the numbers: %s"
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "17TRACK could not update these tracking numbers of %s:"
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "17TRACK follows %(number)s with carrier %(new)s instead of %(old)s."
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid ""
+"17TRACK needs these details for this carrier: %s. Complete the recipient or "
+"choose another carrier."
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/wizard/res_config_settings.py:0
+msgid "17TRACK rejected the request: %s"
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "17TRACK returned no result for this number."
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking_carrier.py:0
+msgid "A 17TRACK carrier code contains digits only."
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "A tracking number has 5 to 50 letters, digits or hyphens: %s"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__active
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__active
+msgid "Active"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_carrier_search
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Archived"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_arrival
+msgid "Arrived"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__carrier_id
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Carrier"
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking_carrier.py:0
+msgid "Carrier %s"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__info_received
+msgid "Carrier Informed"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_delivery_carrier__track17_carrier_id
+msgid ""
+"Carrier that issues the tracking numbers. Leave empty to let 17TRACK detect "
+"it."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__company_id
+msgid "Company"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model,name:qing_delivery_17track.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__create_uid
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__create_date
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_customs_processing
+msgid "Customs Processing"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_customs_released
+msgid "Customs Released"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_customs_information
+msgid "Customs Requires Information"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_damage
+msgid "Damaged"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_delayed
+msgid "Delayed"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__delivered
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__delivered
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Delivered"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__delivered_date
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_delivered_date
+msgid "Delivered On"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_stock_picking_search
+msgid "Delivered to Recipient"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_other
+msgid "Delivery Attempt Failed"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__delivery_failure
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__delivery_failure
+msgid "Delivery Failed"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model,name:qing_delivery_17track.model_delivery_carrier
+msgid "Delivery Method"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_stock_picking_search
+msgid "Delivery Problems"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_departure
+msgid "Departed"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_destroyed
+msgid "Destroyed"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__sub_state
+msgid "Detailed Status"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_stock_picking_form
+msgid "Details"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_carrier_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Detected by 17TRACK"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_delivery_carrier__display_name
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__display_name
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__display_name
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.actions.act_window,help:qing_delivery_17track.action_delivery_tracking
+msgid ""
+"Enter any tracking number to follow it through 17TRACK. Numbers of transfers shipped with a\n"
+"               delivery method that has 17TRACK tracking turned on appear here automatically."
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/wizard/res_config_settings.py:0
+msgid "Enter the 17TRACK API key first."
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "Enter the 17TRACK API key in the Inventory settings first."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__manual
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Entered Manually"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__error_notified
+msgid "Error Notified"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__events
+msgid "Events"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__exception
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__exception
+msgid "Exception"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__expired
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__expired
+msgid "Expired"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__error_date
+msgid "Failing Since"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_res_config_settings_form
+msgid ""
+"Follow tracking numbers of any carrier. Turn it on per delivery method."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__registered
+msgid "Followed by 17TRACK"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivered_other
+msgid "Handed Over"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_security
+msgid "Held for Security or Customs"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_delivery_carrier__id
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__id
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__id
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__id
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__in_transit
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__in_transit
+msgid "In Transit"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_address
+msgid "Incorrect Address"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__info_received
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__info_received
+msgid "Information Received"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__not_found_invalid_code
+msgid "Invalid Tracking Number"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__last_sync
+msgid "Last Synchronization"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__write_uid
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__write_date
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__latest_event
+msgid "Latest Event"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__latest_event_date
+msgid "Latest Event On"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__latest_location
+msgid "Latest Location"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_qing_delivery_tracking__carrier_id
+msgid "Leave empty to let 17TRACK detect the carrier from the number."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_lost
+msgid "Lost"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__name
+msgid "Name"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__not_found_other
+msgid "No Information Yet"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__expired_other
+msgid "No Update for a Long Time"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.actions.act_window,help:qing_delivery_17track.action_delivery_tracking_carrier
+msgid "No carrier found"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "No tracking events yet."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_nobody
+msgid "Nobody at the Address"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__not_found
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__not_found
+msgid "Not Found"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_qing_delivery_tracking__manual
+msgid "Numbers entered here stay active when no transfer uses them."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_other
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "On the Way"
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "Only inventory administrators can stop following a tracking number."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Open on 17TRACK"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__out_for_delivery
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__out_for_delivery
+msgid "Out for Delivery"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_res_config_settings_form
+msgid ""
+"Paste the webhook URL in the 17TRACK console to receive updates as they "
+"happen."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_picked_up
+msgid "Picked Up"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__picked_up_date
+msgid "Picked Up On"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__pickup
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__pickup
+msgid "Ready for Pickup"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__partner_id
+msgid "Recipient"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_nobody
+msgid "Recipient Not Found"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_rejected
+msgid "Refused"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_rejected
+msgid "Refused by the Recipient"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_delivery_carrier__track17_enabled
+#: model:ir.model.fields,help:qing_delivery_17track.field_stock_picking__track17_enabled
+msgid ""
+"Register the tracking numbers of transfers using this delivery method with "
+"17TRACK and keep their status up to date. Each registered number consumes "
+"17TRACK quota."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_returned
+msgid "Returned to Sender"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_returning
+msgid "Returning to Sender"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__detail
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Route"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_security
+msgid "Security or Customs Issue"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__ship_date
+msgid "Ship Date"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Shipment"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.actions.act_window,name:qing_delivery_17track.action_delivery_tracking
+#: model:ir.model,name:qing_delivery_17track.model_qing_delivery_tracking
+#: model:ir.ui.menu,name:qing_delivery_17track.menu_delivery_tracking
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_list
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Shipment Tracking"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.module.module,shortdesc:base.module_qing_delivery_17track
+msgid "Shipment Tracking (17TRACK)"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.actions.server,name:qing_delivery_17track.ir_cron_track17_sync_ir_actions_server
+msgid "Shipment Tracking: synchronize with 17TRACK"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_tracking_ids
+msgid "Shipment Trackings"
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "Shipment tracking needs attention"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_qing_delivery_tracking__partner_id
+msgid ""
+"Some carriers need the postal code, phone number or country of the "
+"recipient. Empty: the delivery address of the transfer."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__state
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Status"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Stop Following"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__error_message
+msgid "Synchronization Error"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Synchronization Errors"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_res_config_settings_form
+msgid "Test Connection"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.actions.act_window,help:qing_delivery_17track.action_delivery_tracking_carrier
+msgid ""
+"The list ships with the carriers 17TRACK supports. Add a carrier with the "
+"code shown in the 17TRACK carrier list."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid ""
+"The number is removed from the 17TRACK account and archived here. Following "
+"it again later consumes quota again."
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "There is no valid tracking number to follow."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.constraint,message:qing_delivery_17track.constraint_qing_delivery_tracking_carrier_code_unique
+msgid "This 17TRACK carrier code already exists."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.constraint,message:qing_delivery_17track.constraint_qing_delivery_tracking_number_unique
+msgid "This tracking number is already followed in this company."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.actions.act_window,help:qing_delivery_17track.action_delivery_tracking
+msgid "Track a shipment"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.module.module,summary:base.module_qing_delivery_17track
+msgid ""
+"Track any carrier tracking number through 17TRACK: status, route, delivery "
+"date and alerts"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_delivery_carrier__track17_enabled
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_enabled
+msgid "Track with 17TRACK"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_carrier_form
+msgid "Tracking"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__name
+msgid "Tracking Number"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_detail
+msgid "Tracking Route"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_state
+msgid "Tracking Status"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__stopped
+msgid "Tracking Stopped"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__tracking_url
+msgid "Tracking Url"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_carrier_form
+msgid ""
+"Tracking numbers of transfers shipped with this method are followed automatically.\n"
+"                        The API key is entered in the Inventory settings."
+msgstr ""
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "Tracking updated."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model,name:qing_delivery_17track.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__picking_ids
+msgid "Transfers"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_other
+msgid "Unusual Event"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_stock_picking_form
+msgid "Update"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_res_config_settings__track17_notify_group_id
+msgid ""
+"Users of this group are told once when a tracking number stops "
+"synchronizing."
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__pickup_other
+msgid "Waiting for Collection"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__pending
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__pending
+msgid "Waiting for Updates"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__out_for_delivery_other
+msgid "With the Courier"
+msgstr ""
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "e.g. RR123456789CN"
+msgstr ""

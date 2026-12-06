@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_picking_form" model="ir.ui.view">
+        <field name="name">qing.delivery.17track.stock.picking.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_delivery.view_picking_withcarrier_out_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='tracking']" position="after">
+                <field name="track17_enabled" invisible="1"/>
+                <field name="track17_tracking_ids" invisible="1"/>
+                <label for="track17_state" invisible="not track17_enabled or not carrier_tracking_ref"/>
+                <div name="track17" class="o_row" invisible="not track17_enabled or not carrier_tracking_ref">
+                    <field name="track17_state" widget="badge" nolabel="1"
+                           decoration-success="track17_state == 'delivered'"
+                           decoration-danger="track17_state in ('exception', 'delivery_failure')"
+                           decoration-info="track17_state in ('info_received', 'in_transit', 'pickup', 'out_for_delivery')"
+                           decoration-warning="track17_state in ('not_found', 'expired')"/>
+                    <button name="action_track17_refresh" type="object" string="Update"
+                            icon="refresh" class="btn-link"/>
+                    <button name="action_track17_open" type="object" string="Details"
+                            icon="east" class="btn-link" invisible="not track17_tracking_ids"/>
+                </div>
+                <field name="track17_delivered_date" invisible="not track17_delivered_date"/>
+                <field name="track17_detail" invisible="not track17_detail"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_stock_picking_list" model="ir.ui.view">
+        <field name="name">qing.delivery.17track.stock.picking.list</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_delivery.vpicktree_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="carrier_id" position="after">
+                <field name="track17_state" optional="hide" widget="badge"
+                       decoration-success="track17_state == 'delivered'"
+                       decoration-danger="track17_state in ('exception', 'delivery_failure')"
+                       decoration-info="track17_state in ('info_received', 'in_transit', 'pickup', 'out_for_delivery')"/>
+                <field name="track17_delivered_date" optional="hide"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_stock_picking_search" model="ir.ui.view">
+        <field name="name">qing.delivery.17track.stock.picking.search</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="track17_problem" string="Delivery Problems"
+                        domain="[('track17_state', 'in', ('exception', 'delivery_failure'))]"/>
+                <filter name="track17_delivered" string="Delivered to Recipient"
+                        domain="[('track17_state', '=', 'delivered')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,813 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* qing_delivery_17track
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 06:28+0000\n"
+"PO-Revision-Date: 2026-12-04 06:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: qing_delivery_17track
+#: model:ir.module.module,description:base.module_qing_delivery_17track
+msgid ""
+"\n"
+"Universal shipment tracking for QingERP, powered by the 17TRACK tracking API.\n"
+"\n"
+"- Works with any delivery method: turn on 17TRACK tracking and optionally pick the carrier.\n"
+"- Tracking numbers on transfers are registered and followed automatically.\n"
+"- Track a number that has no transfer from the Shipment Tracking menu.\n"
+"- Status, latest event, pickup and delivery dates and the full route are stored.\n"
+"- Webhook updates verified with the 17TRACK signature; scheduled refresh as a fallback.\n"
+"- Carriers needing a postal code, phone number or country get them from the recipient.\n"
+"- Synchronization failures are listed and sent once to a notification group.\n"
+"\n"
+"Requires a 17TRACK API account. Registering a tracking number consumes 17TRACK quota.\n"
+msgstr ""
+"\n"
+"QingERP 的通用物流查询，基于 17TRACK 查询接口。\n"
+"\n"
+"- 适用于任何配送方式：开启 17TRACK 跟踪即可，物流公司可选可不选。\n"
+"- 调拨单上的运单号自动登记并持续跟踪。\n"
+"- 没有调拨单的运单号，可在“物流查询”菜单中直接录入查询。\n"
+"- 保存状态、最新动态、揽收和签收时间以及完整轨迹。\n"
+"- 回调推送经 17TRACK 签名校验后写入；定时刷新作为兜底。\n"
+"- 物流公司要求邮编、电话或国家时，自动取收件人资料。\n"
+"- 同步失败的运单号会列出，并通知指定群组一次。\n"
+"\n"
+"需要 17TRACK 接口账户。每登记一个运单号消耗一次 17TRACK 额度。\n"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_carrier_form
+msgid "17TRACK"
+msgstr "17TRACK"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__track17_token
+msgid "17TRACK API Key"
+msgstr "17TRACK 密钥"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__track17_notify_group_id
+msgid "17TRACK Alert Group"
+msgstr "17TRACK 异常通知群组"
+
+#. module: qing_delivery_17track
+#: model:ir.model,name:qing_delivery_17track.model_qing_delivery_tracking_carrier
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_delivery_carrier__track17_carrier_id
+msgid "17TRACK Carrier"
+msgstr "17TRACK 物流公司"
+
+#. module: qing_delivery_17track
+#: model:ir.actions.act_window,name:qing_delivery_17track.action_delivery_tracking_carrier
+#: model:ir.ui.menu,name:qing_delivery_17track.menu_delivery_tracking_carrier
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_carrier_list
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_carrier_search
+msgid "17TRACK Carriers"
+msgstr "17TRACK 物流公司"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__code
+msgid "17TRACK Code"
+msgstr "17TRACK 代码"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_res_config_settings_form
+msgid "17TRACK Shipment Tracking"
+msgstr "17TRACK 物流查询"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__track17_webhook_url
+msgid "17TRACK Webhook URL"
+msgstr "17TRACK 回调地址"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/wizard/res_config_settings.py:0
+msgid "17TRACK connection works. Remaining quota: %(remaining)s of %(total)s."
+msgstr "17TRACK 连接正常。剩余额度 %(remaining)s，总额度 %(total)s。"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "17TRACK could not remove the numbers: %s"
+msgstr "17TRACK 未能移除运单号：%s"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "17TRACK could not update these tracking numbers of %s:"
+msgstr "%s 的以下运单号未能从 17TRACK 更新："
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "17TRACK follows %(number)s with carrier %(new)s instead of %(old)s."
+msgstr "17TRACK 按物流公司 %(new)s 跟踪 %(number)s，原来选的是 %(old)s。"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid ""
+"17TRACK needs these details for this carrier: %s. Complete the recipient or "
+"choose another carrier."
+msgstr "这家物流公司要求提供以下信息：%s。请补全收件人资料，或改选物流公司。"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/wizard/res_config_settings.py:0
+msgid "17TRACK rejected the request: %s"
+msgstr "17TRACK 拒绝了请求：%s"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "17TRACK returned no result for this number."
+msgstr "17TRACK 没有返回这个运单号的结果。"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking_carrier.py:0
+msgid "A 17TRACK carrier code contains digits only."
+msgstr "17TRACK 物流公司代码只能是数字。"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "A tracking number has 5 to 50 letters, digits or hyphens: %s"
+msgstr "运单号应为 5 到 50 位字母、数字或连字符：%s"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__active
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__active
+msgid "Active"
+msgstr "有效"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_carrier_search
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Archived"
+msgstr "已归档"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_arrival
+msgid "Arrived"
+msgstr "已到达"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_cancel
+msgid "Cancelled"
+msgstr "已取消"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__carrier_id
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Carrier"
+msgstr "物流公司"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking_carrier.py:0
+msgid "Carrier %s"
+msgstr "物流公司 %s"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__info_received
+msgid "Carrier Informed"
+msgstr "物流公司已收到运单信息"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_delivery_carrier__track17_carrier_id
+msgid ""
+"Carrier that issues the tracking numbers. Leave empty to let 17TRACK detect "
+"it."
+msgstr "签发运单号的物流公司。留空则由 17TRACK 自动识别。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: qing_delivery_17track
+#: model:ir.model,name:qing_delivery_17track.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置设置"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__create_uid
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__create_date
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_customs_processing
+msgid "Customs Processing"
+msgstr "清关中"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_customs_released
+msgid "Customs Released"
+msgstr "海关已放行"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_customs_information
+msgid "Customs Requires Information"
+msgstr "海关要求补充资料"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_damage
+msgid "Damaged"
+msgstr "已损坏"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_delayed
+msgid "Delayed"
+msgstr "已延误"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__delivered
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__delivered
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Delivered"
+msgstr "已签收"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__delivered_date
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_delivered_date
+msgid "Delivered On"
+msgstr "签收时间"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_stock_picking_search
+msgid "Delivered to Recipient"
+msgstr "已签收"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_other
+msgid "Delivery Attempt Failed"
+msgstr "派送未成功"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__delivery_failure
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__delivery_failure
+msgid "Delivery Failed"
+msgstr "派送失败"
+
+#. module: qing_delivery_17track
+#: model:ir.model,name:qing_delivery_17track.model_delivery_carrier
+msgid "Delivery Method"
+msgstr "配送方式"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_stock_picking_search
+msgid "Delivery Problems"
+msgstr "派送异常"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_departure
+msgid "Departed"
+msgstr "已发出"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_destroyed
+msgid "Destroyed"
+msgstr "已销毁"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__sub_state
+msgid "Detailed Status"
+msgstr "详细状态"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_stock_picking_form
+msgid "Details"
+msgstr "详情"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_carrier_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Detected by 17TRACK"
+msgstr "由 17TRACK 自动识别"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_delivery_carrier__display_name
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__display_name
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__display_name
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.actions.act_window,help:qing_delivery_17track.action_delivery_tracking
+msgid ""
+"Enter any tracking number to follow it through 17TRACK. Numbers of transfers shipped with a\n"
+"               delivery method that has 17TRACK tracking turned on appear here automatically."
+msgstr "录入任意运单号，即可通过 17TRACK 跟踪。配送方式开启 17TRACK 跟踪后，调拨单上的运单号会自动出现在这里。"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/wizard/res_config_settings.py:0
+msgid "Enter the 17TRACK API key first."
+msgstr "请先填写 17TRACK 密钥。"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "Enter the 17TRACK API key in the Inventory settings first."
+msgstr "请先在库存设置中填写 17TRACK 密钥。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__manual
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Entered Manually"
+msgstr "手工录入"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__error_notified
+msgid "Error Notified"
+msgstr "已通知"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__events
+msgid "Events"
+msgstr "轨迹事件"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__exception
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__exception
+msgid "Exception"
+msgstr "异常"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__expired
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__expired
+msgid "Expired"
+msgstr "已过期"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__error_date
+msgid "Failing Since"
+msgstr "开始失败时间"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_res_config_settings_form
+msgid ""
+"Follow tracking numbers of any carrier. Turn it on per delivery method."
+msgstr "跟踪任意物流公司的运单号，在配送方式上逐个开启。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__registered
+msgid "Followed by 17TRACK"
+msgstr "已在 17TRACK 登记"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivered_other
+msgid "Handed Over"
+msgstr "已交付"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_security
+msgid "Held for Security or Customs"
+msgstr "因安检或海关被扣留"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_delivery_carrier__id
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__id
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__id
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_res_config_settings__id
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__in_transit
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__in_transit
+msgid "In Transit"
+msgstr "运输中"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_address
+msgid "Incorrect Address"
+msgstr "地址有误"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__info_received
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__info_received
+msgid "Information Received"
+msgstr "已收到运单信息"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__not_found_invalid_code
+msgid "Invalid Tracking Number"
+msgstr "运单号无效"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__last_sync
+msgid "Last Synchronization"
+msgstr "上次同步时间"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__write_uid
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__write_date
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__latest_event
+msgid "Latest Event"
+msgstr "最新动态"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__latest_event_date
+msgid "Latest Event On"
+msgstr "最新动态时间"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__latest_location
+msgid "Latest Location"
+msgstr "最新位置"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_qing_delivery_tracking__carrier_id
+msgid "Leave empty to let 17TRACK detect the carrier from the number."
+msgstr "留空则由 17TRACK 根据运单号识别物流公司。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_lost
+msgid "Lost"
+msgstr "已丢失"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking_carrier__name
+msgid "Name"
+msgstr "名称"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__not_found_other
+msgid "No Information Yet"
+msgstr "暂无信息"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__expired_other
+msgid "No Update for a Long Time"
+msgstr "长时间没有更新"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.actions.act_window,help:qing_delivery_17track.action_delivery_tracking_carrier
+msgid "No carrier found"
+msgstr "没有找到物流公司"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "No tracking events yet."
+msgstr "暂无物流轨迹。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_nobody
+msgid "Nobody at the Address"
+msgstr "地址无人"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__not_found
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__not_found
+msgid "Not Found"
+msgstr "查无信息"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_qing_delivery_tracking__manual
+msgid "Numbers entered here stay active when no transfer uses them."
+msgstr "手工录入的运单号，没有调拨单使用时也保持有效。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_other
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "On the Way"
+msgstr "在途"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "Only inventory administrators can stop following a tracking number."
+msgstr "只有库存管理员可以停止跟踪运单号。"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Open on 17TRACK"
+msgstr "在 17TRACK 上查看"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__out_for_delivery
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__out_for_delivery
+msgid "Out for Delivery"
+msgstr "派送中"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_res_config_settings_form
+msgid ""
+"Paste the webhook URL in the 17TRACK console to receive updates as they "
+"happen."
+msgstr "把回调地址填到 17TRACK 后台，物流有更新时会立即推送过来。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__in_transit_picked_up
+msgid "Picked Up"
+msgstr "已揽收"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__picked_up_date
+msgid "Picked Up On"
+msgstr "揽收时间"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__pickup
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__pickup
+msgid "Ready for Pickup"
+msgstr "待取件"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__partner_id
+msgid "Recipient"
+msgstr "收件人"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_nobody
+msgid "Recipient Not Found"
+msgstr "找不到收件人"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_rejected
+msgid "Refused"
+msgstr "已拒收"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__delivery_failure_rejected
+msgid "Refused by the Recipient"
+msgstr "收件人拒收"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_delivery_carrier__track17_enabled
+#: model:ir.model.fields,help:qing_delivery_17track.field_stock_picking__track17_enabled
+msgid ""
+"Register the tracking numbers of transfers using this delivery method with "
+"17TRACK and keep their status up to date. Each registered number consumes "
+"17TRACK quota."
+msgstr "把使用这个配送方式的调拨单运单号登记到 17TRACK，并持续更新状态。每登记一个运单号消耗一次 17TRACK 额度。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_returned
+msgid "Returned to Sender"
+msgstr "已退回寄件人"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_returning
+msgid "Returning to Sender"
+msgstr "正在退回寄件人"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__detail
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Route"
+msgstr "物流轨迹"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_security
+msgid "Security or Customs Issue"
+msgstr "安检或海关问题"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__ship_date
+msgid "Ship Date"
+msgstr "发货日期"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Shipment"
+msgstr "运单"
+
+#. module: qing_delivery_17track
+#: model:ir.actions.act_window,name:qing_delivery_17track.action_delivery_tracking
+#: model:ir.model,name:qing_delivery_17track.model_qing_delivery_tracking
+#: model:ir.ui.menu,name:qing_delivery_17track.menu_delivery_tracking
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_list
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Shipment Tracking"
+msgstr "物流查询"
+
+#. module: qing_delivery_17track
+#: model:ir.module.module,shortdesc:base.module_qing_delivery_17track
+msgid "Shipment Tracking (17TRACK)"
+msgstr "通用物流查询（17TRACK）"
+
+#. module: qing_delivery_17track
+#: model:ir.actions.server,name:qing_delivery_17track.ir_cron_track17_sync_ir_actions_server
+msgid "Shipment Tracking: synchronize with 17TRACK"
+msgstr "物流查询：与 17TRACK 同步"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_tracking_ids
+msgid "Shipment Trackings"
+msgstr "物流查询记录"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "Shipment tracking needs attention"
+msgstr "有运单号无法同步，需要处理"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_qing_delivery_tracking__partner_id
+msgid ""
+"Some carriers need the postal code, phone number or country of the "
+"recipient. Empty: the delivery address of the transfer."
+msgstr "部分物流公司查询时需要收件人的邮编、电话或国家。留空则使用调拨单的收货地址。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__state
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Status"
+msgstr "状态"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "Stop Following"
+msgstr "停止跟踪"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__error_message
+msgid "Synchronization Error"
+msgstr "同步错误"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_search
+msgid "Synchronization Errors"
+msgstr "同步错误"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_res_config_settings_form
+msgid "Test Connection"
+msgstr "测试连接"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.actions.act_window,help:qing_delivery_17track.action_delivery_tracking_carrier
+msgid ""
+"The list ships with the carriers 17TRACK supports. Add a carrier with the "
+"code shown in the 17TRACK carrier list."
+msgstr "列表已包含 17TRACK 支持的物流公司。如需新增，请填写 17TRACK 物流公司列表中的代码。"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid ""
+"The number is removed from the 17TRACK account and archived here. Following "
+"it again later consumes quota again."
+msgstr "运单号将从 17TRACK 账户中移除，并在这里归档。以后再次跟踪会重新消耗额度。"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "There is no valid tracking number to follow."
+msgstr "没有可以跟踪的有效运单号。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.constraint,message:qing_delivery_17track.constraint_qing_delivery_tracking_carrier_code_unique
+msgid "This 17TRACK carrier code already exists."
+msgstr "这个 17TRACK 物流公司代码已存在。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.constraint,message:qing_delivery_17track.constraint_qing_delivery_tracking_number_unique
+msgid "This tracking number is already followed in this company."
+msgstr "本公司已在跟踪这个运单号。"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.actions.act_window,help:qing_delivery_17track.action_delivery_tracking
+msgid "Track a shipment"
+msgstr "查询一个运单"
+
+#. module: qing_delivery_17track
+#: model:ir.module.module,summary:base.module_qing_delivery_17track
+msgid ""
+"Track any carrier tracking number through 17TRACK: status, route, delivery "
+"date and alerts"
+msgstr "通过 17TRACK 查询任意物流公司的运单：状态、轨迹、签收时间和异常提醒"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_delivery_carrier__track17_enabled
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_enabled
+msgid "Track with 17TRACK"
+msgstr "用 17TRACK 跟踪"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_carrier_form
+msgid "Tracking"
+msgstr "物流跟踪"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__name
+msgid "Tracking Number"
+msgstr "运单号"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_detail
+msgid "Tracking Route"
+msgstr "物流轨迹"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_stock_picking__track17_state
+msgid "Tracking Status"
+msgstr "物流状态"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__stopped
+msgid "Tracking Stopped"
+msgstr "已停止跟踪"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__tracking_url
+msgid "Tracking Url"
+msgstr "查询链接"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_carrier_form
+msgid ""
+"Tracking numbers of transfers shipped with this method are followed automatically.\n"
+"                        The API key is entered in the Inventory settings."
+msgstr "使用这个配送方式发货的调拨单，运单号会自动跟踪。密钥在库存设置中填写。"
+
+#. module: qing_delivery_17track
+#. odoo-python
+#: code:addons/qing_delivery_17track/models/delivery_tracking.py:0
+msgid "Tracking updated."
+msgstr "物流信息已更新。"
+
+#. module: qing_delivery_17track
+#: model:ir.model,name:qing_delivery_17track.model_stock_picking
+msgid "Transfer"
+msgstr "调拨"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,field_description:qing_delivery_17track.field_qing_delivery_tracking__picking_ids
+msgid "Transfers"
+msgstr "调拨单"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__exception_other
+msgid "Unusual Event"
+msgstr "异常情况"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_stock_picking_form
+msgid "Update"
+msgstr "更新"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields,help:qing_delivery_17track.field_res_config_settings__track17_notify_group_id
+msgid ""
+"Users of this group are told once when a tracking number stops "
+"synchronizing."
+msgstr "运单号无法同步时，通知这个群组的用户一次。"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__pickup_other
+msgid "Waiting for Collection"
+msgstr "等待取件"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__state__pending
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__stock_picking__track17_state__pending
+msgid "Waiting for Updates"
+msgstr "等待更新"
+
+#. module: qing_delivery_17track
+#: model:ir.model.fields.selection,name:qing_delivery_17track.selection__qing_delivery_tracking__sub_state__out_for_delivery_other
+msgid "With the Courier"
+msgstr "快递员派送中"
+
+#. module: qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_delivery_17track.view_delivery_tracking_form
+msgid "e.g. RR123456789CN"
+msgstr "例如 RR123456789CN"

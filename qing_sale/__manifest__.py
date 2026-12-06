@@ -1,7 +1,7 @@
 {
     'name': 'Qing Sale',
     'summary': 'Sales row numbers and separate quotation/order menus',
-    'version': '20.0.1.9',
+    'version': '20.0.1.17',
     'category': 'Sales/Sales',
     'author': 'Qingdao Ohm Network Technology Co., Ltd.',
     'website': 'https://www.qingsolution.com/',
@@ -12,6 +12,8 @@
         'security/sales_team_access.xml',
         'security/ir.access.csv',
         'views/view_res_config_settings_form.xml',
+        'views/view_sale_order_line_list.xml',
+        'views/view_res_partner_form.xml',
         'data/sale_menu_actions.xml',
         'views/view_sale_order_payment.xml',
         'views/view_sale_order_kanban.xml',
@@ -19,6 +21,7 @@
     'assets': {
         'web.assets_backend': [
             'qing_sale/static/src/js/list_row_numbers.js',
+            'qing_sale/static/src/js/quotation_history.js',
             'qing_sale/static/src/xml/list_row_numbers.xml',
             'qing_sale/static/src/scss/sale_order_kanban.scss',
         ],

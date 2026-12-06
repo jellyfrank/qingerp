@@ -7,32 +7,31 @@
             <form create="0">
                 <header>
                     <button name="action_open_discuss" string="Open WhatsApp chat" type="object" class="btn-primary"/>
-                    <button class="btn-primary" name="action_compose" string="Send WhatsApp" type="object"/>
+                    <button name="action_compose" string="Send WhatsApp" type="object"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_messages" type="object" class="oe_stat_button" icon="forum">
+                            <field name="whatsapp_message_count" widget="statinfo" string="Messages"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
                     <group>
-                        <field name="name"/>
-                        <field name="account_id" readonly="1"/>
-                        <field name="number"/>
-                        <field name="partner_id"/>
-                        <field name="owner_id"/>
-                        <field name="window_until"/>
+                        <group>
+                            <field name="account_id" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="owner_id"/>
+                        </group>
+                        <group>
+                            <field name="number" invisible="not number"/>
+                            <field name="user_uid" invisible="not user_uid"/>
+                            <field name="window_until"/>
+                        </group>
                     </group>
-                    <notebook>
-                        <page string="Messages">
-                            <field name="whatsapp_message_ids" readonly="1">
-                                <list create="0">
-                                    <field name="create_date"/>
-                                    <field name="direction"/>
-                                    <field name="kind"/>
-                                    <field name="body"/>
-                                    <field name="state"/>
-                                    <field name="error_code"/>
-                                </list>
-                            </field>
-                        </page>
-                    </notebook>
                 </sheet>
                 <chatter/>
             </form>

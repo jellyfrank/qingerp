@@ -5,6 +5,11 @@
         <field name="model">qing.whatsapp.template</field>
         <field name="arch" type="xml">
             <list>
+                <header>
+                    <button name="action_submit_batch" string="Submit Selected to Meta" type="object"
+                            groups="qing_whatsapp.group_manager"/>
+                </header>
+                <field name="display_name" string="Template Name"/>
                 <field name="name"/>
                 <field name="account_id"/>
                 <field name="language"/>

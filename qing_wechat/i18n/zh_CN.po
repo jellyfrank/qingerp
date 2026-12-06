@@ -1,0 +1,1525 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* qing_wechat
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 04:47+0000\n"
+"PO-Revision-Date: 2026-12-02 04:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: qing_wechat
+#: model:ir.module.module,description:base.module_qing_wechat
+msgid ""
+"\n"
+"Connect a WeChat Official Account (service or subscription account) with QingERP.\n"
+"\n"
+"* Callback server configuration in plain or safe (encrypted) mode\n"
+"* Followers synchronized and linked to contacts\n"
+"* Received and sent messages kept as history; text replies within 48 hours\n"
+"* Automatic replies for new followers, keywords, menu clicks and other messages\n"
+"* Custom menu management and publishing\n"
+"* Password-free sign-in from the WeChat browser for users who bound their account\n"
+"\n"
+"Business template messages, customer service sessions, follower tags,\n"
+"broadcasts and several accounts per company are in the commercial edition.\n"
+msgstr ""
+"\n"
+"将微信公众号（服务号或订阅号）接入 QingERP。\n"
+"\n"
+"* 服务器配置，支持明文模式和安全模式（加密）\n"
+"* 同步粉丝并关联联系人\n"
+"* 保存收发消息记录；48 小时内可回复文本\n"
+"* 新关注、关键词、菜单点击和其他消息的自动回复\n"
+"* 自定义菜单的管理与发布\n"
+"* 已绑定的用户可在微信浏览器中免密码登录\n"
+"\n"
+"业务模板消息、客服会话、粉丝标签、群发以及每个公司多个公众号，\n"
+"属于商业版功能。\n"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "%s followers synchronized."
+msgstr "已同步 %s 位粉丝。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid "A submenu must belong to the same Official Account."
+msgstr "子菜单必须属于同一个公众号。"
+
+#. module: qing_wechat
+#: model:ir.model.constraint,message:qing_wechat.constraint_qing_wechat_follower_user_unique
+msgid "A user can be bound to only one follower per Official Account."
+msgstr "每个用户在同一个公众号下只能绑定一个粉丝。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__access_token
+msgid "Access Token"
+msgstr "访问令牌"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__access_token_expiry
+msgid "Access Token Expiry"
+msgstr "访问令牌到期时间"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__account_id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__account_id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__account_id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__account_id
+msgid "Account"
+msgstr "公众号"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_account_migration
+msgid "Account migration"
+msgstr "公众号迁移"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_search
+msgid "Account search"
+msgstr "搜索公众号"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__menu_type
+msgid "Action"
+msgstr "动作"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_needaction
+msgid "Action Needed"
+msgstr "需要采取行动"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__active
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__active
+msgid "Active"
+msgstr "启用"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "Add at least one menu item first."
+msgstr "请先添加至少一个菜单项。"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_wechat_advertisement
+msgid "Advertisement"
+msgstr "广告投放"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_paid
+msgid "After payment"
+msgstr "支付后关注"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "An AppID has 18 characters and starts with \"wx\"."
+msgstr "AppID 由 18 个字符组成，以 \"wx\" 开头。"
+
+#. module: qing_wechat
+#: model_terms:ir.actions.act_window,help:qing_wechat.action_reply_rules
+msgid "Answer followers automatically"
+msgstr "自动回复粉丝"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_reply_rule__trigger__default
+msgid "Any other message"
+msgstr "其他任意消息"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__app_id
+msgid "AppID"
+msgstr "AppID"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__app_secret
+msgid "AppSecret"
+msgstr "AppSecret"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_reply_rule_form
+msgid "Archived"
+msgstr "已归档"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_profile_item
+msgid "Article menu"
+msgstr "图文页右上角菜单"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_profile_link
+msgid "Article name link"
+msgstr "图文页内名称点击"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_attachment_count
+msgid "Attachment Count"
+msgstr "附件数量"
+
+#. module: qing_wechat
+#: model:ir.actions.act_window,name:qing_wechat.action_reply_rules
+#: model:ir.ui.menu,name:qing_wechat.menu_reply_rules
+msgid "Automatic Replies"
+msgstr "自动回复"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__reply_rule_id
+msgid "Automatic reply"
+msgstr "自动回复"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__bind_url
+msgid "Bind Url"
+msgstr "绑定链接"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/controllers/oauth.py:0
+msgid "Bind WeChat"
+msgstr "绑定微信"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_follower__user_id
+msgid ""
+"Bound by the user from the WeChat browser; enables sign-in without a "
+"password."
+msgstr "由用户在微信内自行绑定；绑定后可免密码登录。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_search
+msgid "Bound to a user"
+msgstr "已绑定用户"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_profile_card
+msgid "Business card"
+msgstr "名片分享"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__callback_url
+msgid "Callback Url"
+msgstr "回调地址"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__can_reply
+msgid "Can Reply"
+msgstr "可回复"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_compose_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_channels
+msgid "Channels"
+msgstr "视频号"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__company_id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__company_id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__company_id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__company_id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "Complete the AppID and AppSecret first."
+msgstr "请先填写 AppID 和 AppSecret。"
+
+#. module: qing_wechat
+#: model:ir.ui.menu,name:qing_wechat.menu_configuration
+msgid "Configuration"
+msgstr "配置"
+
+#. module: qing_wechat
+#: model_terms:ir.actions.act_window,help:qing_wechat.action_accounts
+msgid "Connect your WeChat Official Account"
+msgstr "接入您的微信公众号"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "Connection successful."
+msgstr "连接成功。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__partner_id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__partner_id
+msgid "Contact"
+msgstr "联系人"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_reply_rule__match_mode__contains
+msgid "Contains"
+msgstr "包含"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__content
+msgid "Content"
+msgstr "内容"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "Copy the new URL and token to the WeChat console."
+msgstr "请把新的地址和令牌填到微信公众平台。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid ""
+"Copy these values to \"Settings and Development / Basic Configuration / "
+"Server Configuration\" in the WeChat Official Accounts Platform, and add "
+"this server's public IP address to the IP whitelist there."
+msgstr "请把以下内容填到微信公众平台的“设置与开发 / 基本配置 / 服务器配置”，并把本服务器的公网 IP 加入 IP 白名单。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+msgid "Create contact"
+msgstr "创建联系人"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__create_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_compose__create_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__create_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__create_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__create_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_follower.py:0
+msgid "Created from WeChat follower %s"
+msgstr "由微信粉丝 %s 创建"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__create_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_compose__create_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__create_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__create_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__create_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__direction
+msgid "Direction"
+msgstr "方向"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__display_name
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_compose__display_name
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__display_name
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__display_name
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__display_name
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__display_name
+#: model:ir.model.fields,field_description:qing_wechat.field_res_users__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__state__done
+msgid "Done"
+msgstr "完成"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/controllers/oauth.py:0
+msgid "Done. You can now sign in from the %s menu without a password."
+msgstr "绑定成功。以后可以在“%s”的菜单中免密码登录。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__encoding_aes_key
+msgid "EncodingAESKey"
+msgstr "EncodingAESKey"
+
+#. module: qing_wechat
+#: model_terms:ir.actions.act_window,help:qing_wechat.action_accounts
+msgid ""
+"Enter the AppID and AppSecret from the WeChat Official Accounts Platform, "
+"then copy the callback URL and token back to it."
+msgstr "填写微信公众平台中的 AppID 和 AppSecret，再把回调地址和令牌填回公众平台。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__error
+msgid "Error"
+msgstr "错误"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__event
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__msg_type__event
+msgid "Event"
+msgstr "事件"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__event_key
+msgid "Event Key"
+msgstr "事件 Key"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_reply_rule__match_mode__exact
+msgid "Exact"
+msgstr "完全匹配"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__state__failed
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_message_search
+msgid "Failed"
+msgstr "失败"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__subscribe_time
+msgid "Followed on"
+msgstr "关注时间"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_compose__follower_id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__follower_id
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_list
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_message_search
+msgid "Follower"
+msgstr "粉丝"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__follower_count
+msgid "Follower Count"
+msgstr "粉丝数"
+
+#. module: qing_wechat
+#: model:ir.actions.act_window,name:qing_wechat.action_followers
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_follower_ids
+#: model:ir.ui.menu,name:qing_wechat.menu_followers
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "Followers"
+msgstr "粉丝"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "关注者（合作伙伴）"
+
+#. module: qing_wechat
+#: model_terms:ir.actions.act_window,help:qing_wechat.action_followers
+msgid ""
+"Followers appear when they message the Official Account, or after "
+"\"Synchronize followers\" on the account."
+msgstr "粉丝给公众号发消息，或在公众号上点击“同步粉丝”后，会出现在这里。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__subscribed
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_search
+msgid "Following"
+msgstr "关注中"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__has_message
+msgid "Has Message"
+msgstr "有消息"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_compose__id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__id
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__id
+#: model:ir.model.fields,field_description:qing_wechat.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+msgid "Identifiers"
+msgstr "标识"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_account__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "勾选后，新消息需要您关注。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_account__message_has_error
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_account__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "勾选后，部分消息发送出错。"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__msg_type__image
+msgid "Image"
+msgstr "图片"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_is_follower
+msgid "Is Follower"
+msgstr "是关注者"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__key
+msgid "Key"
+msgstr "Key"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__keyword
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_reply_rule__trigger__keyword
+msgid "Keyword"
+msgstr "关键词"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_reply_rule.py:0
+msgid "Keyword and menu click rules need a keyword."
+msgstr "关键词和菜单点击规则需要填写关键词。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__language
+msgid "Language"
+msgstr "语言"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__last_interaction
+msgid "Last Interaction"
+msgstr "最近互动"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__write_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_compose__write_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__write_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__write_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__write_uid
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__write_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_compose__write_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__write_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__write_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__write_date
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__msg_type__link
+msgid "Link"
+msgstr "链接"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_livestream
+msgid "Live stream"
+msgstr "直播"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__msg_type__location
+msgid "Location"
+msgstr "位置"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__login_token_expiry
+msgid "Login Token Expiry"
+msgstr "登录令牌到期时间"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__login_token_hash
+msgid "Login Token Hash"
+msgstr "登录令牌摘要"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__login_url
+msgid "Login Url"
+msgstr "登录链接"
+
+#. module: qing_wechat
+#: model:res.groups,name:qing_wechat.group_manager
+msgid "Manager"
+msgstr "管理员"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__match_mode
+msgid "Match Mode"
+msgstr "匹配方式"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__media_uid
+msgid "Media ID"
+msgstr "媒体 ID"
+
+#. module: qing_wechat
+#: model:ir.actions.act_window,name:qing_wechat.action_menus
+#: model:ir.ui.menu,name:qing_wechat.menu_menus
+msgid "Menu"
+msgstr "菜单"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid "Menu \"%s\" has submenus, so its action must be \"Show submenus\"."
+msgstr "菜单“%s”有子菜单，动作必须是“展开子菜单”。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid ""
+"Menu \"%s\" needs a full http(s) address, or a path starting with \"/\" when"
+" it signs the user in."
+msgstr "菜单“%s”需要完整的 http(s) 地址；勾选“先登录”时，填写以“/”开头的路径。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid "Menu \"%s\" needs a key of at most 128 bytes."
+msgstr "菜单“%s”需要填写 Key，最多 128 字节。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid "Menu \"%s\" needs the Mini Program AppID and page path."
+msgstr "菜单“%s”需要填写小程序 AppID 和页面路径。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid "Menu \"%s\" shows submenus but has none."
+msgstr "菜单“%s”设置为展开子菜单，但还没有子菜单。"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_reply_rule__trigger__click
+msgid "Menu click"
+msgstr "菜单点击"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid ""
+"Menu name \"%s\" is too long: 5 Chinese characters for a top-level menu, 20 "
+"for a submenu."
+msgstr "菜单名称“%s”太长：一级菜单最多 5 个汉字，子菜单最多 20 个汉字。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_compose__content
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__message_ids
+msgid "Message"
+msgstr "消息"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_has_error
+msgid "Message Delivery error"
+msgstr "消息发送出错"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_mode
+msgid "Message Mode"
+msgstr "消息加解密方式"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/wizard/wechat_compose.py:0
+msgid "Message not sent"
+msgstr "消息未发送"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/wizard/wechat_compose.py:0
+msgid "Message sent."
+msgstr "消息已发送。"
+
+#. module: qing_wechat
+#: model:ir.actions.act_window,name:qing_wechat.action_messages
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_ids
+#: model:ir.ui.menu,name:qing_wechat.menu_messages
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+msgid "Messages"
+msgstr "消息"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_message_search
+msgid "Messages only"
+msgstr "仅消息"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__mini_app_id
+msgid "Mini Program AppID"
+msgstr "小程序 AppID"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__mini_page_path
+msgid "Mini Program page"
+msgstr "小程序页面"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__name
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__name
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__name
+msgid "Name"
+msgstr "名称"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "New callback URL and token"
+msgstr "重新生成回调地址和令牌"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_reply_rule__trigger__subscribe
+msgid "New follower"
+msgstr "新关注"
+
+#. module: qing_wechat
+#: model:res.groups.privilege,placeholder:qing_wechat.privilege_wechat
+msgid "No"
+msgstr "否"
+
+#. module: qing_wechat
+#: model_terms:ir.actions.act_window,help:qing_wechat.action_followers
+msgid "No followers yet"
+msgstr "还没有粉丝"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_needaction_counter
+msgid "Number of Actions"
+msgstr "行动数量"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_has_error_counter
+msgid "Number of errors"
+msgstr "错误数量"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_account__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "需要处理的消息数"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_account__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "发送出错的消息数"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_search
+msgid "Official Account"
+msgstr "公众号"
+
+#. module: qing_wechat
+#: model:ir.actions.act_window,name:qing_wechat.action_accounts
+#: model:ir.ui.menu,name:qing_wechat.menu_accounts
+msgid "Official Accounts"
+msgstr "公众号"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "Only a WeChat manager can do this."
+msgstr "只有公众号管理员可以执行此操作。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_follower.py:0
+msgid "Only a WeChat manager can remove a sign-in binding."
+msgstr "只有公众号管理员可以解除登录绑定。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid "Only a top-level menu showing submenus can have submenus."
+msgstr "只有动作为“展开子菜单”的一级菜单才能有子菜单。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.oauth_result
+msgid "Open QingERP"
+msgstr "打开 QingERP"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_menu__menu_type__miniprogram
+msgid "Open a Mini Program"
+msgstr "打开小程序"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_menu__menu_type__view
+msgid "Open a web page"
+msgstr "打开网页"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__openid
+msgid "OpenID"
+msgstr "OpenID"
+
+#. module: qing_wechat
+#: model:res.groups,name:qing_wechat.group_user
+msgid "Operator"
+msgstr "操作员"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__original_id
+msgid "Original ID"
+msgstr "原始 ID"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_others
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__msg_type__other
+msgid "Other"
+msgstr "其他"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__parent_path
+msgid "Parent Path"
+msgstr "上级路径"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__parent_id
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_menu_search
+msgid "Parent menu"
+msgstr "上级菜单"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__payload
+msgid "Payload"
+msgstr "原始数据"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_account__message_mode__plain
+msgid "Plain text"
+msgstr "明文模式"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "Publish menu"
+msgstr "发布菜单"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_account__login_url
+msgid ""
+"Put this link in a menu so bound users sign in from WeChat without a "
+"password."
+msgstr "把此链接放到菜单中，已绑定的用户即可在微信内免密码登录。"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_qr_code
+msgid "QR code"
+msgstr "扫描二维码"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__qr_scene
+msgid "QR scene"
+msgstr "二维码场景"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_message_form
+msgid "Raw callback"
+msgstr "原始回调"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__direction__in
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_message_search
+msgid "Received"
+msgstr "收到"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__remark
+msgid "Remark"
+msgstr "备注"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__remote_uid
+msgid "Remote Uid"
+msgstr "远程标识"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "Remove menu"
+msgstr "删除菜单"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+msgid "Remove sign-in binding"
+msgstr "解除登录绑定"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "Remove the menu from the Official Account?"
+msgstr "要从公众号删除菜单吗？"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__reply_text
+msgid "Reply"
+msgstr "回复内容"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_reply_rule_form
+msgid "Reply sent to the follower"
+msgstr "发送给粉丝的回复"
+
+#. module: qing_wechat
+#: model_terms:ir.actions.act_window,help:qing_wechat.action_reply_rules
+msgid "Reply to new followers, keywords, menu clicks or any other message."
+msgstr "为新关注、关键词、菜单点击或其他任意消息设置回复。"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_follower__subscribe_scene__add_scene_reprint
+msgid "Reprint"
+msgstr "转载"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "短信发送出错"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_account__message_mode__safe
+msgid "Safe mode (encrypted)"
+msgstr "安全模式（加密）"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "Safe mode needs the EncodingAESKey."
+msgstr "安全模式需要填写 EncodingAESKey。"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_menu__menu_type__scancode_push
+msgid "Scan a QR code"
+msgstr "扫码"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_compose_form
+msgid "Send"
+msgstr "发送"
+
+#. module: qing_wechat
+#: model:ir.model,name:qing_wechat.model_qing_wechat_compose
+msgid "Send WeChat Message"
+msgstr "发送微信消息"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_follower.py:0
+msgid "Send WeChat message"
+msgstr "发送微信消息"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_menu__menu_type__click
+msgid "Send a keyword"
+msgstr "发送关键词"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_menu__menu_type__location_select
+msgid "Send a location"
+msgstr "发送位置"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+msgid "Send message"
+msgstr "发消息"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__direction__out
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_message_search
+msgid "Sent"
+msgstr "已发送"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__author_id
+msgid "Sent by"
+msgstr "发送人"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_menu__key
+msgid ""
+"Sent to the account when tapped; use it as the keyword of a menu click "
+"reply."
+msgstr "点击菜单时发给公众号；可作为“菜单点击”自动回复的关键词。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__sequence
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__sequence
+msgid "Sequence"
+msgstr "序号"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "Server configuration"
+msgstr "服务器配置"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid ""
+"Set \"Web Authorization Domain\" in the WeChat platform to this server's "
+"domain, then use these links in menus."
+msgstr "在微信公众平台把“网页授权域名”设为本服务器的域名，然后在菜单中使用以下链接。"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__msg_type__shortvideo
+msgid "Short video"
+msgstr "小视频"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_menu__menu_type__submenu
+msgid "Show submenus"
+msgstr "展开子菜单"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_menu__login
+msgid ""
+"Sign bound users in before opening the page; the URL is then a path such as "
+"/my."
+msgstr "打开页面前先让已绑定用户登录；此时 URL 填写路径，如 /my。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__login
+msgid "Sign in first"
+msgstr "先登录"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/controllers/oauth.py:0
+msgid "Sign in to QingERP first, then open the binding link again."
+msgstr "请先登录 QingERP，再重新打开绑定链接。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "Sign-in links"
+msgstr "登录链接"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/controllers/oauth.py:0
+msgid "Sign-in was refused."
+msgstr "登录被拒绝。"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__user_id
+msgid "Signs in as"
+msgstr "登录用户"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__subscribe_scene
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_search
+msgid "Source"
+msgstr "关注来源"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__state
+msgid "State"
+msgstr "状态"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__child_ids
+msgid "Submenus"
+msgstr "子菜单"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "Synchronize followers"
+msgstr "同步粉丝"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "Test connection"
+msgstr "测试连接"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__msg_type__text
+msgid "Text"
+msgstr "文本"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_compose_form
+msgid "Text message, sent through the WeChat customer service channel"
+msgstr "文本消息，通过微信客服消息接口发送"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_reply_rule__keyword
+msgid "Text to look for, or the menu key for menu click rules."
+msgstr "要匹配的文字；菜单点击规则填写菜单 Key。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "The AppID cannot change once followers exist."
+msgstr "已有粉丝后不能再修改 AppID。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "The EncodingAESKey must have 43 letters or digits."
+msgstr "EncodingAESKey 必须是 43 位字母或数字。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "The WeChat menu was removed."
+msgstr "公众号菜单已删除。"
+
+#. module: qing_wechat
+#: model:ir.model.constraint,message:qing_wechat.constraint_qing_wechat_account_webhook_unique
+msgid "The callback key must be unique."
+msgstr "回调密钥必须唯一。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid ""
+"The community edition supports one active Official Account per company."
+msgstr "社区版每个公司只能启用一个公众号。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "The current callback URL and token stop working. Continue?"
+msgstr "当前的回调地址和令牌将失效。继续吗？"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_account__original_id
+msgid ""
+"The gh_ identifier; filled from the first verified callback when empty."
+msgstr "以 gh_ 开头的标识；为空时由第一次验证通过的回调自动填写。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid ""
+"The menu was published. WeChat clients may take a few minutes to show it."
+msgstr "菜单已发布，微信客户端可能需要几分钟才能显示。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/wizard/wechat_compose.py:0
+msgid "The message is too long for WeChat (2048 bytes at most)."
+msgstr "消息太长，微信最多允许 2048 字节。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_reply_rule.py:0
+msgid "The reply is too long for WeChat (2048 bytes at most)."
+msgstr "回复太长，微信最多允许 2048 字节。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_follower.py:0
+msgid "The sign-in binding was removed."
+msgstr "已解除登录绑定。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "The token must have 3 to 32 letters or digits."
+msgstr "令牌必须是 3 到 32 位字母或数字。"
+
+#. module: qing_wechat
+#: model:ir.model.constraint,message:qing_wechat.constraint_qing_wechat_account_app_unique
+msgid "This AppID is already configured."
+msgstr "该 AppID 已经配置过。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/controllers/oauth.py:0
+msgid "This WeChat account is already bound to another user."
+msgstr "该微信已绑定其他用户。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/controllers/oauth.py:0
+msgid ""
+"This WeChat account is not bound to a user yet. Open the binding link of "
+"this Official Account and sign in with your password once."
+msgstr "该微信还没有绑定用户。请打开公众号的绑定链接，用密码登录一次完成绑定。"
+
+#. module: qing_wechat
+#: model:ir.model.constraint,message:qing_wechat.constraint_qing_wechat_follower_openid_unique
+msgid "This follower already exists."
+msgstr "该粉丝已存在。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/controllers/oauth.py:0
+msgid "This link has expired. Please open it again from WeChat."
+msgstr "链接已失效，请在微信中重新打开。"
+
+#. module: qing_wechat
+#: model:ir.model.constraint,message:qing_wechat.constraint_qing_wechat_message_remote_unique
+msgid "This message was already received."
+msgstr "该消息已收到过。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+msgid "This user can no longer sign in from WeChat. Continue?"
+msgstr "该用户将不能再通过微信登录。继续吗？"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__message_time
+msgid "Time"
+msgstr "时间"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__token
+msgid "Token"
+msgstr "令牌（Token）"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "Too many followers to synchronize at once. Please contact support."
+msgstr "粉丝数量过多，无法一次同步，请联系技术支持。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_menu_search
+msgid "Top level"
+msgstr "一级菜单"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_reply_rule__trigger
+msgid "Trigger"
+msgstr "触发条件"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_message__msg_type
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_message_search
+msgid "Type"
+msgstr "类型"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_menu__url
+msgid "URL"
+msgstr "URL"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_search
+msgid "Unfollowed"
+msgstr "已取关"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_follower__unionid
+msgid "UnionID"
+msgstr "UnionID"
+
+#. module: qing_wechat
+#: model:ir.model,name:qing_wechat.model_res_users
+msgid "User"
+msgstr "用户"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_account__bind_url
+msgid ""
+"Users open this link in WeChat once and sign in with their password to bind."
+msgstr "用户在微信中打开此链接，用密码登录一次即可完成绑定。"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__msg_type__video
+msgid "Video"
+msgstr "视频"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__msg_type__voice
+msgid "Voice"
+msgstr "语音"
+
+#. module: qing_wechat
+#: model:ir.ui.menu,name:qing_wechat.menu_root
+msgid "WeChat"
+msgstr "微信公众号"
+
+#. module: qing_wechat
+#: model:ir.model,name:qing_wechat.model_qing_wechat_reply_rule
+msgid "WeChat Automatic Reply"
+msgstr "微信自动回复"
+
+#. module: qing_wechat
+#: model:ir.model,name:qing_wechat.model_qing_wechat_follower
+msgid "WeChat Follower"
+msgstr "微信粉丝"
+
+#. module: qing_wechat
+#: model:ir.model,name:qing_wechat.model_qing_wechat_menu
+msgid "WeChat Menu Item"
+msgstr "公众号菜单项"
+
+#. module: qing_wechat
+#: model:ir.model,name:qing_wechat.model_qing_wechat_message
+msgid "WeChat Message"
+msgstr "微信消息"
+
+#. module: qing_wechat
+#: model:ir.model,name:qing_wechat.model_qing_wechat_account
+#: model:res.groups.privilege,name:qing_wechat.privilege_wechat
+msgid "WeChat Official Account"
+msgstr "微信公众号"
+
+#. module: qing_wechat
+#: model:ir.module.module,shortdesc:base.module_qing_wechat
+msgid "WeChat Official Account / 微信公众号"
+msgstr "微信公众号 / WeChat Official Account"
+
+#. module: qing_wechat
+#: model:ir.model.fields,help:qing_wechat.field_qing_wechat_follower__can_reply
+msgid "WeChat accepts messages within 48 hours of the follower's last action."
+msgstr "微信只允许在粉丝最近一次互动后的 48 小时内发送消息。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_follower.py:0
+#: code:addons/qing_wechat/wizard/wechat_compose.py:0
+msgid "WeChat access is unavailable."
+msgstr "您没有微信公众号的使用权限。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid "WeChat allows 3 top-level menus at most."
+msgstr "微信最多允许 3 个一级菜单。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_menu.py:0
+msgid "WeChat allows 5 submenus per menu at most."
+msgstr "每个菜单最多 5 个子菜单。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "WeChat could not be reached (%s). Please try again."
+msgstr "无法连接微信（%s），请稍后重试。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/controllers/oauth.py:0
+msgid "WeChat did not confirm your identity. Please try again."
+msgstr "微信未能确认您的身份，请重试。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_follower.py:0
+msgid "WeChat follower %s"
+msgstr "微信粉丝 %s"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_follower.py:0
+#: code:addons/qing_wechat/wizard/wechat_compose.py:0
+msgid ""
+"WeChat only accepts messages within 48 hours of the follower's last action."
+msgstr "微信只允许在粉丝最近一次互动后的 48 小时内发送消息。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/wechat_account.py:0
+msgid "WeChat returned error %(code)s: %(message)s"
+msgstr "微信返回错误 %(code)s：%(message)s"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_menu_form
+msgid ""
+"WeChat shows up to 3 top-level menus with up to 5 submenus each. Use "
+"\"Publish menu\" on the Official Account to apply changes."
+msgstr "微信最多显示 3 个一级菜单，每个最多 5 个子菜单。修改后请在公众号上点击“发布菜单”生效。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/controllers/oauth.py:0
+msgid "WeChat sign-in"
+msgstr "微信登录"
+
+#. module: qing_wechat
+#: model:ir.model.fields,field_description:qing_wechat.field_qing_wechat_account__webhook_key
+msgid "Webhook Key"
+msgstr "回调密钥"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_search
+msgid "Without contact"
+msgstr "未关联联系人"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/wizard/wechat_compose.py:0
+msgid "Write a message first."
+msgstr "请先填写消息内容。"
+
+#. module: qing_wechat
+#. odoo-python
+#: code:addons/qing_wechat/models/res_users.py:0
+msgid "Your IP address is not allowed to sign in."
+msgstr "您的 IP 地址不允许登录。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_account_form
+msgid "e.g. Ohm Service Account"
+msgstr "例如：欧姆服务号"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_menu_form
+msgid "https://example.com/page, or /my when signing in first"
+msgstr "https://example.com/page；勾选“先登录”时填 /my 这样的路径"
+
+#. module: qing_wechat
+#: model:ir.module.module,summary:base.module_qing_wechat
+msgid "公众号接入、粉丝、消息、自动回复、菜单与微信登录 / Official Account connector"
+msgstr "公众号接入、粉丝、消息、自动回复、菜单与微信登录"
+
+#. module: qing_wechat
+#: model:ir.ui.menu,name:qing_wechat.menu_conversations
+#: model:ir.actions.act_window,name:qing_wechat.action_conversations
+msgid "Conversations"
+msgstr "客服会话"
+
+#. module: qing_wechat
+#: model:ir.ui.menu,name:qing_wechat.menu_bindings
+#: model:ir.actions.act_window,name:qing_wechat.action_bindings
+msgid "Notification Bindings"
+msgstr "通知绑定"
+
+#. module: qing_wechat
+#: model:ir.ui.menu,name:qing_wechat.menu_scenarios
+#: model:ir.actions.act_window,name:qing_wechat.action_scenarios
+msgid "Notification Scenarios"
+msgstr "通知场景"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_wechat_conversation_kanban
+msgid "Needs reply"
+msgstr "待回复"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_wechat_conversation_kanban
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+msgid "Open chat"
+msgstr "打开聊天"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+msgid "Close conversation"
+msgstr "关闭会话"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+#: code:addons/qing_wechat/static/src/js/discuss.js:1
+msgid "Schedule follow-up"
+msgstr "安排待办"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+#: code:addons/qing_wechat/static/src/js/discuss.js:1
+msgid "Estimated replies left"
+msgstr "预计剩余回复条数"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_qing_wechat_follower_form
+msgid "Reply window ends"
+msgstr "回复窗口截止时间"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.portal_wechat_entry
+#: model_terms:ir.ui.view,arch_db:qing_wechat.portal_wechat_settings
+msgid "WeChat notifications"
+msgstr "微信通知"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.portal_wechat_settings
+msgid "Get a binding QR code"
+msgstr "生成绑定二维码"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.portal_wechat_settings
+msgid "Bind inside WeChat"
+msgstr "在微信内绑定"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.portal_wechat_settings
+msgid "Confirm and enable notifications"
+msgstr "确认绑定并开启通知"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.portal_wechat_settings
+msgid "Save preferences"
+msgstr "保存通知设置"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.portal_wechat_settings
+msgid "Remove binding"
+msgstr "解除绑定"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.portal_wechat_settings
+msgid "Scan with your own WeChat, follow the account, then refresh this page."
+msgstr "请用自己的微信扫码并关注公众号，然后刷新页面。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.portal_wechat_settings
+msgid "Confirm that you scanned with your WeChat account and agree to receive service notifications."
+msgstr "请确认是你本人的微信扫码，并同意接收服务通知。"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_wechat_binding_form
+msgid "Confirm customer consent"
+msgstr "确认客户已同意"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_res_partner_form_wechat
+msgid "Invite on WeChat"
+msgstr "邀请绑定微信"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_wechat_invite_form
+msgid "Generate QR code"
+msgstr "生成二维码"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_scenario_form
+msgid "Preview"
+msgstr "预览"
+
+#. module: qing_wechat
+#: model_terms:ir.ui.view,arch_db:qing_wechat.view_scenario_form
+msgid "Send test to me"
+msgstr "发送测试给我"
+
+#. module: qing_wechat
+#: code:addons/qing_wechat/static/src/js/discuss.js:1
+msgid "WeChat replies are unavailable. Schedule a follow-up in the chat toolbar."
+msgstr "当前无法回复微信。可在聊天工具栏安排待办。"
+
+#. module: qing_wechat
+#: code:addons/qing_wechat/static/src/js/discuss.js:1
+msgid "%(count)s estimated replies left until %(date)s."
+msgstr "预计还可回复 %(count)s 条，截止至 %(date)s。"
+
+#. module: qing_wechat
+#: code:addons/qing_wechat/models/wechat_scenario.py:1
+msgid "Test message queued."
+msgstr "测试消息已入队。"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__state__unknown
+msgid "Outcome unknown"
+msgstr "发送结果未知"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__state__accepted
+msgid "Accepted"
+msgstr "微信已受理"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__state__delivered
+msgid "Delivered"
+msgstr "已送达"
+
+#. module: qing_wechat
+#: model:ir.model.fields.selection,name:qing_wechat.selection__qing_wechat_message__state__refused
+msgid "Refused"
+msgstr "已拒收"

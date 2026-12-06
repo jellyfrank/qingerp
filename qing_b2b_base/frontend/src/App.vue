@@ -87,6 +87,8 @@ const orders = ref([]);
 const moreOrders = ref(false);
 const refreshing = ref(false);
 const profile = ref(null);
+const whatsapp = ref(null);
+const wechat = ref(null);
 const deviceUntil = computed(() => {
   const expires = device.value && new Date(device.value.expires_at.replace(" ", "T") + "Z");
   return expires && !Number.isNaN(expires.getTime()) ? expires.toLocaleDateString(lang.value, { year: "numeric", month: "long", day: "numeric" }) : "";
@@ -213,6 +215,8 @@ function forget() {
   orders.value = [];
   products.value = [];
   profile.value = null;
+  whatsapp.value = null;
+  wechat.value = null;
   activeOrder.value = null;
   discardImages();
 }
@@ -260,6 +264,21 @@ async function signIn() {
 }
 async function signOut() {
   await action(async () => { await api("logout", { method: "POST" }); forget(); });
+}
+async function linkWhatsapp() {
+  await action(async () => {
+    const { url } = await api("whatsapp/link", { method: "POST" });
+    location.href = url;
+  });
+}
+async function unlinkWhatsapp() {
+  await action(async () => { whatsapp.value = await api("whatsapp/unlink", { method: "POST" }); });
+}
+async function setWhatsappUpdates(enabled) {
+  await action(async () => { whatsapp.value = await api("whatsapp/notify", { data: { enabled } }); });
+}
+async function setWechatUpdates(enabled) {
+  await action(async () => { wechat.value = await api("wechat/notify", { data: { enabled } }); });
 }
 async function changePassword() {
   await action(async () => { await api("password", { data: password }); forget(); });
@@ -420,6 +439,8 @@ async function openPage(next) {
       // An older server without the profile endpoint still gets the page, with the sign-in name only.
       api("profile").then((data) => { profile.value = data; }, (error) => { if (error.status !== 404) throw error; }),
       settings.value.capabilities.includes("addresses") ? loadAddresses() : null,
+      settings.value.capabilities.includes("wechat") ? api("wechat").then((data) => { wechat.value = data; }) : null,
+      settings.value.capabilities.includes("whatsapp") ? api("whatsapp").then((data) => { whatsapp.value = data; }) : null,
     ]);
   }
 }
@@ -506,6 +527,23 @@ onMounted(async () => {
       lang.value = preferred in languages ? preferred : "en";
     }
     document.documentElement.lang = lang.value;
+    // A WhatsApp sign-in button lands here signed in to the website: exchange that session for this device.
+    const fromWhatsapp = sameOrigin && pageParams.has("native") && pageParams.has("wa");
+    if (fromWhatsapp) {
+      const result = await nativeDevice(true);
+      const url = new URL(location.href);
+      url.searchParams.delete("wa");
+      if (result) url.searchParams.delete("native");
+      history.replaceState(null, "", url);
+      if (result) {
+        const previous = device.value;
+        if (previous) request("logout", { method: "POST", token: previous.token }).catch(() => {});
+        localStorage.removeItem(authKey);
+        sessionStorage.removeItem(authKey);
+        await enter(result, "native", result.remember ?? true);
+        return;
+      }
+    }
     if (device.value) {
       const restoredCart = read(localStorage, cartKey.value, []);
       const restoredPending = read(localStorage, cartKey.value + ":submission", null);
@@ -700,12 +738,19 @@ onMounted(async () => {
           </div>
         </section>
         <section v-else-if="page === 'quote'">
+          <button class="back" type="button" @click="action(() => openPage('history'))"><Glyph name="back" :size="20" />{{ text("backToOrders") }}</button>
           <template v-if="activeOrder">
             <h1>{{ activeOrder.name }}</h1>
-            <div class="sheet">
-              <div class="order-row">
-                <span class="state" :data-state="activeOrder.state">{{ stateName(activeOrder.state) }}</span>
-                <span v-if="activeOrder.delivery" class="state" :data-delivery="activeOrder.delivery">{{ deliveryName(activeOrder.delivery) }}</span>
+            <!-- The same row and spacing as an order opened in the order list. -->
+            <div class="sheet orders">
+              <div class="order-row order-head">
+                <div class="order-main">
+                  <small>
+                    <span class="state" :data-state="activeOrder.state">{{ stateName(activeOrder.state) }}</span>
+                    <span v-if="activeOrder.delivery" class="state" :data-delivery="activeOrder.delivery">{{ deliveryName(activeOrder.delivery) }}</span>
+                    <template v-if="activeOrder.date">{{ activeOrder.date.slice(0, 10) }}</template>
+                  </small>
+                </div>
                 <strong class="num">{{ money(activeOrder.total, activeOrder.currency) }}</strong>
               </div>
               <order-detail :key="activeOrder.id" :order="activeOrder" :text="text" :money="money" :busy="busy"
@@ -714,7 +759,6 @@ onMounted(async () => {
             </div>
           </template>
           <p v-else-if="!busy" class="notice caution" role="status">{{ text("quoteUnavailable") }}</p>
-          <van-button class="more" block @click="action(() => openPage('history'))">{{ text("history") }}</van-button>
         </section>
         <section v-else-if="page === 'history'">
           <h1>{{ text("history") }}</h1>
@@ -769,6 +813,33 @@ onMounted(async () => {
               <a v-if="profile.salesperson.phone" class="pill" :href="'tel:' + profile.salesperson.phone"><Glyph name="phone" :size="18" />{{ profile.salesperson.phone }}</a>
               <a v-if="profile.salesperson.email" class="pill" :href="'mailto:' + profile.salesperson.email"><Glyph name="mail" :size="18" />{{ profile.salesperson.email }}</a>
             </div>
+          </div>
+          <div v-if="whatsapp?.available" class="sheet card whatsapp">
+            <p class="card-title">WhatsApp</p>
+            <template v-if="whatsapp.bound">
+              <strong>{{ whatsapp.number }}</strong>
+              <p class="muted">{{ text("whatsappLinked") }}</p>
+              <label class="check"><input type="checkbox" :checked="whatsapp.notify" :disabled="busy"
+                @change="setWhatsappUpdates($event.target.checked)">{{ text("whatsappUpdates") }}</label>
+              <van-button size="small" plain :loading="busy" @click="unlinkWhatsapp">{{ text("whatsappUnlink") }}</van-button>
+            </template>
+            <template v-else>
+              <p class="muted">{{ text("whatsappHint") }}</p>
+              <van-button size="small" type="primary" :loading="busy" @click="linkWhatsapp">{{ text("whatsappLink") }}</van-button>
+            </template>
+          </div>
+          <div v-if="wechat" class="sheet card">
+            <p class="card-title">{{ text("wechatTitle") }}</p>
+            <template v-if="wechat.bound">
+              <p>{{ text("wechatLinked") }}</p>
+              <label class="inline">
+                <input type="checkbox" :checked="wechat.notify" :disabled="busy"
+                       @change="setWechatUpdates($event.target.checked)">
+                {{ text("wechatUpdates") }}
+              </label>
+            </template>
+            <p v-else class="muted">{{ text("wechatHint") }}</p>
+            <a :href="absolute(wechat.settings_path)">{{ text("wechatManage") }}</a>
           </div>
           <div v-if="settings.capabilities.includes('addresses')" class="sheet card">
             <p class="card-title">{{ text("address") }}</p>

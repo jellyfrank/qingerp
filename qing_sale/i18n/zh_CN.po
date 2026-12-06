@@ -231,3 +231,67 @@ msgid ""
 "Accounting administrators retain cross-team access. Native company "
 "restrictions still apply."
 msgstr "团队成员及负责人共享本团队的销售单和客户发票；完整会计和系统管理员保留跨团队权限，仍遵循原生公司限制。"
+
+#. module: qing_sale
+#: model:ir.actions.act_window,name:qing_sale.action_quotation_details
+#: model_terms:ir.ui.view,arch_db:qing_sale.view_partner_form_quotation_details
+#: model_terms:ir.ui.view,arch_db:qing_sale.view_quotation_details_list
+#: model_terms:ir.ui.view,arch_db:qing_sale.view_quotation_details_search
+msgid "Quotation Details"
+msgstr "报价明细"
+
+#. module: qing_sale
+#. odoo-javascript
+#: model:ir.model.fields,field_description:qing_sale.field_sale_order_line__qing_quotation_document_date
+#: model_terms:ir.ui.view,arch_db:qing_sale.view_quotation_details_search
+#: code:addons/qing_sale/static/src/xml/quotation_history.xml:0
+msgid "Document Date"
+msgstr "单据日期"
+
+#. module: qing_sale
+#: model_terms:ir.ui.view,arch_db:qing_sale.view_quotation_details_list
+msgid "Discounted Untaxed Unit Price"
+msgstr "折后未税单价"
+
+#. module: qing_sale
+#: model_terms:ir.ui.view,arch_db:qing_sale.view_quotation_details_search
+msgid "Draft Quotations"
+msgstr "草稿报价"
+
+#. module: qing_sale
+#: model_terms:ir.ui.view,arch_db:qing_sale.view_quotation_details_search
+msgid "Sent and Confirmed"
+msgstr "已发送和已确认"
+
+#. module: qing_sale
+#: model_terms:ir.ui.view,arch_db:qing_sale.view_quotation_details_list
+msgid "Open Document"
+msgstr "打开单据"
+
+#. module: qing_sale
+#: code:addons/qing_sale/models/sale_order_line.py:0
+msgid "You cannot view quotation history for this company."
+msgstr "您无权查看此公司的报价历史。"
+
+#. module: qing_sale
+#: code:addons/qing_sale/models/sale_order_line.py:0
+msgid "Source Document"
+msgstr "来源单据"
+
+#. module: qing_sale
+#. odoo-javascript
+#: code:addons/qing_sale/static/src/js/quotation_history.js:0
+msgid "Price History"
+msgstr "历史报价"
+
+#. module: qing_sale
+#. odoo-javascript
+#: code:addons/qing_sale/static/src/js/quotation_history.js:0
+msgid "No other quotations or sales orders match this customer, product, company and currency."
+msgstr "该客户、产品、公司和币种下暂无其他报价单或销售订单。"
+
+#. module: qing_sale
+#. odoo-python
+#: code:addons/qing_sale/models/sale_order_line.py:0
+msgid "Draft Quotation"
+msgstr "草稿报价"

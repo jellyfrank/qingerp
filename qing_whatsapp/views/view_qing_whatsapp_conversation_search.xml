@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<odoo>
+    <record id="view_qing_whatsapp_conversation_search" model="ir.ui.view">
+        <field name="name">qing.whatsapp.conversation.search</field>
+        <field name="model">qing.whatsapp.conversation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Conversation"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('number', 'ilike', self), ('partner_id', 'ilike', self)]"/>
+                <field name="partner_id"/>
+                <field name="owner_id"/>
+                <field name="account_id"/>
+                <filter name="mine" string="My conversations" domain="[('owner_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_account" string="Account" context="{'group_by': 'account_id'}"/>
+                    <filter name="group_owner" string="Owner" context="{'group_by': 'owner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

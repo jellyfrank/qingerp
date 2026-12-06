@@ -3,23 +3,52 @@ import { useSubEnv } from "@web/owl2/utils";
 import { patch } from "@web/core/utils/patch";
 import { FormController } from "@web/views/form/form_controller";
 import { FormCompiler } from "@web/views/form/form_compiler";
+import { FormRenderer } from "@web/views/form/form_renderer";
 import { createElement } from "@web/core/utils/xml";
 import { registry } from "@web/core/registry";
 import { StatusBarButtons } from "@web/views/form/status_bar_buttons/status_bar_buttons";
 import { StatusBarField } from "@web/views/fields/statusbar/statusbar_field";
 import { ButtonBox } from "@web/views/form/button_box/button_box";
 import { onMounted, onPatched, onWillUnmount, onWillUpdateProps, proxy, signal } from "@odoo/owl";
-import { qingHeaderActionIcon } from "./qing_header_action_icons";
+import {
+    qingHeaderActionIcon,
+    qingHeaderActionKeepsLabel,
+    qingIsPrimaryButtonClass,
+} from "./qing_header_action_icons";
 
 let nextHeaderId = 0;
+
+// Header buttons whose class contains `o_qing_group_<key>` collapse into a
+// single menu in the desktop header when at least two of them are visible.
+// Modules describe the menu with
+// registry.category("qing_web_ui.header_button_groups").add(key, {label, icon})
+// and may give a member a shorter label for use inside that menu, where the
+// group already names the channel:
+// registry.category("qing_web_ui.header_button_labels").add(`${key}.${button name}`, _t(...)).
+const headerButtonGroups = registry.category("qing_web_ui.header_button_groups");
+const headerButtonLabels = registry.category("qing_web_ui.header_button_labels");
+const GROUP_ENTRY = "qing_group:";
+const GROUP_CLASS = /(?:^|[\s'"`])o_qing_group_([A-Za-z0-9_]+)(?=[\s'"`]|$)/;
 
 patch(FormCompiler.prototype, {
     compileHeader(el, params) {
         if (!params.isSubView) {
             for (const button of el.querySelectorAll(":scope > button[string]")) {
+                // Grouped buttons are menu items: they keep their words.
+                if (GROUP_CLASS.test(button.getAttribute("class") || "")) continue;
                 const label = button.getAttribute("string");
                 const icon = qingHeaderActionIcon(label);
                 if (!icon) continue;
+                const primary = qingIsPrimaryButtonClass(button.getAttribute("class"));
+                if (qingHeaderActionKeepsLabel(label, { primary })) {
+                    // Icon and words together: the action stays recognizable
+                    // at a glance without hiding what it does.
+                    if (!button.hasAttribute("icon")) {
+                        button.setAttribute("icon", icon);
+                    }
+                    button.classList.add("o_qing_labelled_action");
+                    continue;
+                }
                 button.classList.add("o_qing_icon_action");
                 button.setAttribute("icon", icon);
                 if (!button.hasAttribute("title")) {
@@ -29,6 +58,27 @@ patch(FormCompiler.prototype, {
             }
         }
         const header = super.compileHeader(...arguments);
+        for (const slot of header.querySelectorAll("StatusBarButtons > t[t-set-slot]")) {
+            const button = slot.firstElementChild;
+            const match = GROUP_CLASS.exec(button?.getAttribute("className") || "");
+            if (!match) continue;
+            const group = match[1];
+            slot.setAttribute("qingGroup", `'${group}'`);
+            let name = null;
+            try {
+                name = JSON.parse(button.getAttribute("clickParams") || "{}").name;
+            } catch {
+                name = null;
+            }
+            const string = button.getAttribute("string");
+            if (string && /^[\w.]+$/.test(name || "")) {
+                // The group menu calls the slot with `qingShort`; everywhere
+                // else (mobile, a lone member) the full label stays.
+                slot.setAttribute("t-slot-scope", "qingSlot");
+                button.setAttribute("string",
+                    `(qingSlot and qingSlot.qingShort and __comp__.qingHeaderLabel('${group}', '${name}')) or (${string})`);
+            }
+        }
         if (params.isSubView) return header;
         const desktop = "__comp__.env.qingFormHeader && !__comp__.uiService.isSmall";
         // Move only native workflow fields. Other header fields keep their own
@@ -161,13 +211,42 @@ patch(FormController.prototype, {
 });
 
 patch(StatusBarButtons.prototype, {
+    /**
+     * Entries of the desktop action row: a slot name, or `qing_group:<key>`
+     * standing for the visible buttons of a group, at its first member.
+     */
     get qingMainSlotNames() {
-        return this.visibleSlotNames;
+        const entries = [];
+        const seen = new Set();
+        for (const name of this.visibleSlotNames) {
+            const group = this.props.slots[name].qingGroup;
+            if (!group || this.qingGroupSlotNames(group).length < 2) {
+                entries.push(name);
+            } else if (!seen.has(group)) {
+                seen.add(group);
+                entries.push(GROUP_ENTRY + group);
+            }
+        }
+        return entries;
     },
 
     get qingAdditionalSlotNames() {
-        const inline = new Set(this.qingMainSlotNames.slice(0, this.qingOverflow.count));
-        return this.visibleSlotNames.filter(name => !inline.has(name));
+        const entries = this.qingMainSlotNames;
+        const inline = new Set(entries.slice(0, this.qingOverflow.count));
+        return entries.filter(entry => !inline.has(entry));
+    },
+
+    qingGroupSlotNames(group) {
+        return this.visibleSlotNames.filter(name => this.props.slots[name].qingGroup === group);
+    },
+
+    qingEntryGroup(entry) {
+        return entry.startsWith(GROUP_ENTRY) ? entry.slice(GROUP_ENTRY.length) : null;
+    },
+
+    qingGroupInfo(group) {
+        const info = headerButtonGroups.get(group, {});
+        return { label: info.label || group, icon: info.icon || null };
     },
 
     setup() {
@@ -246,5 +325,13 @@ patch(StatusBarButtons.prototype, {
             window.removeEventListener('qing-web-ui:preferences-changed', preferencesChanged);
             document.fonts?.removeEventListener?.('loadingdone', preferencesChanged);
         });
+    },
+});
+
+patch(FormRenderer.prototype, {
+    /** Short label of a grouped header button inside its group menu. */
+    qingHeaderLabel(group, name) {
+        const label = headerButtonLabels.get(`${group}.${name}`, null);
+        return label ? String(label) : null;
     },
 });

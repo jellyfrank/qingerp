@@ -1,0 +1,17 @@
+<odoo>
+    <record id="view_res_partner_form_wechat" model="ir.ui.view">
+        <field name="name">res.partner.form.wechat</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object" name="action_wechat_followers" class="oe_stat_button" icon="chat"
+                        groups="qing_wechat.group_user" invisible="not wechat_follower_count">
+                    <field name="wechat_follower_count" widget="statinfo" string="WeChat"/>
+                </button>
+                <button type="object" name="action_wechat_invite" class="oe_stat_button" icon="qr_code"
+                        groups="qing_wechat.group_user" string="Invite on WeChat"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

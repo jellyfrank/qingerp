@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_account_form" model="ir.ui.view">
+        <field name="name">qing.wechat.account.form</field>
+        <field name="model">qing.wechat.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_sync_templates" string="Synchronize templates" type="object" groups="qing_wechat.group_manager"/>
+                    <button name="action_test_connection" string="Test connection" type="object" class="btn-primary" groups="qing_wechat.group_manager"/>
+                    <button name="action_sync_followers" string="Synchronize followers" type="object" groups="qing_wechat.group_manager"/>
+                    <button name="action_publish_menu" string="Publish menu" type="object" groups="qing_wechat.group_manager"/>
+                    <button name="action_clear_menu" string="Remove menu" type="object" groups="qing_wechat.group_manager"
+                            confirm="Remove the menu from the Official Account?"/>
+                    <button name="action_regenerate_callback" string="New callback URL and token" type="object" groups="qing_wechat.group_manager"
+                            confirm="The current callback URL and token stop working. Continue?"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_templates" type="object" class="oe_stat_button" icon="description">
+                            <field name="template_count" widget="statinfo" string="Templates"/>
+                        </button>
+                        <button name="action_view_followers" type="object" class="oe_stat_button" icon="group">
+                            <field name="follower_count" widget="statinfo" string="Followers"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Ohm Service Account"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="app_id"/>
+                            <field name="original_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group groups="qing_wechat.group_manager">
+                            <field name="app_secret" password="True"/>
+                            <field name="message_mode"/>
+                            <field name="encoding_aes_key" password="True"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Customer service" name="service" groups="qing_wechat.group_manager">
+                            <field name="service_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </page>
+                        <page string="Server configuration" name="server" groups="qing_wechat.group_manager">
+                            <p class="text-muted">Copy these values to "Settings and Development / Basic Configuration / Server Configuration" in the WeChat Official Accounts Platform, and add this server's public IP address to the IP whitelist there.</p>
+                            <group>
+                                <field name="callback_url" widget="CopyClipboardChar"/>
+                                <field name="token" widget="CopyClipboardChar"/>
+                            </group>
+                        </page>
+                        <page string="Sign-in links" name="links">
+                            <p class="text-muted">Set "Web Authorization Domain" in the WeChat platform to this server's domain, then use these links in menus.</p>
+                            <group>
+                                <field name="bind_url" widget="CopyClipboardChar"/>
+                                <field name="login_url" widget="CopyClipboardChar"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+</odoo>

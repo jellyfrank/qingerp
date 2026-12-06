@@ -1,9 +1,24 @@
+import functools
 import json
 import hmac
+import logging
 
-from odoo import http
+from odoo import SUPERUSER_ID, api, http
 from odoo.http import request
+from odoo.modules.registry import Registry
+from ..services import immediate
 from ..services.cloud_api import valid_signature
+
+_logger = logging.getLogger(__name__)
+
+
+def _process_after_reply(dbname, event_ids):
+    """Runs once the HTTP response has gone to Meta; unprocessed events stay pending for the scheduled action."""
+    try:
+        with Registry(dbname).cursor() as cr:
+            api.Environment(cr, SUPERUSER_ID, {})['qing.whatsapp.event']._process_new_messages(event_ids)
+    except Exception:
+        _logger.exception("Immediate WhatsApp event processing failed; the scheduled action will retry")
 
 
 class WhatsappWebhook(http.Controller):
@@ -55,6 +70,13 @@ class WhatsappWebhook(http.Controller):
         except (ValueError, TypeError, AttributeError):
             return request.make_response('Invalid payload', status=400)
         Event = request.env['qing.whatsapp.event']
+        received = Event.sudo().browse()
         for target, kind, item in events:
-            Event._receive(target, kind, item)
-        return request.make_response('EVENT_RECEIVED', status=200)
+            received |= Event._receive(target, kind, item)
+        response = request.make_response('EVENT_RECEIVED', status=200)
+        # Events are committed with this request. Customer messages are then handled straight away, so
+        # replies do not wait for the next run of the scheduled action, which remains the fallback.
+        new_messages = received.filtered(lambda event: event.kind == 'message' and event.state == 'pending')
+        if new_messages and immediate.enabled():
+            response.call_on_close(functools.partial(_process_after_reply, request.env.cr.dbname, new_messages.ids))
+        return response

@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_delivery_tracking_read,Shipment tracking read,qing.delivery.tracking,base.group_user,r,
+access_delivery_tracking_user,Shipment tracking users,qing.delivery.tracking,stock.group_stock_user,cru,
+access_delivery_tracking_manager,Shipment tracking managers,qing.delivery.tracking,stock.group_stock_manager,crud,
+rule_delivery_tracking_company,Shipment tracking company,qing.delivery.tracking,,crud,"[('company_id', 'in', company_ids)]"
+access_delivery_tracking_carrier_read,17TRACK carrier read,qing.delivery.tracking.carrier,base.group_user,r,
+access_delivery_tracking_carrier_manager,17TRACK carrier managers,qing.delivery.tracking.carrier,stock.group_stock_manager,crud,

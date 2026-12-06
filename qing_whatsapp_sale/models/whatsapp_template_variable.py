@@ -2,7 +2,8 @@ from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
 
 SALE_SOURCES = [('customer', 'Customer name'), ('order', 'Quotation number'), ('total', 'Total amount'),
-                ('currency', 'Currency'), ('company', 'Company name'), ('portal_url', 'Order portal URL')]
+                ('currency', 'Currency'), ('company', 'Company name'), ('customer_company', 'Customer Company Name'),
+                ('portal_url', 'Order portal URL')]
 
 
 class WhatsappTemplateVariable(models.Model):

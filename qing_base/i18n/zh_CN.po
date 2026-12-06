@@ -1596,3 +1596,96 @@ msgstr "通过此链接可下载采购订单的结构化数据（UBL 格式）�
 #: model_terms:ir.ui.view,arch_db:qing_base.brand_patch_pos_receipt_footer
 msgid "Powered by <strong>QingERP</strong>"
 msgstr "技术支持 <strong>QingERP</strong>"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/js/price_history.js:0
+msgid "Open Document in New Tab"
+msgstr "在新标签页打开单据"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/js/price_history.js:0
+msgid "Source Document"
+msgstr "来源单据"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/js/price_history.js:0
+msgid "Discounted untaxed unit price (%(currency)s / %(unit)s)"
+msgstr "折后未税单价（%(currency)s / %(unit)s）"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Document"
+msgstr "单据"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Status"
+msgstr "状态"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Quantity"
+msgstr "数量"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Unit"
+msgstr "单位"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Unit Price"
+msgstr "单价"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Discount"
+msgstr "折扣"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Comparable Price"
+msgstr "可比单价"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Showing the 50 most recent lines."
+msgstr "仅显示最近 50 条明细。"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Close"
+msgstr "关闭"
+
+#. module: qing_base
+#. odoo-javascript
+#: code:addons/qing_base/static/src/xml/price_history.xml:0
+msgid "Document Date"
+msgstr "单据日期"
+
+#. module: qing_base
+#: model:ir.module.category,name:qing_base.module_category_messaging_collaboration
+msgid "Messaging and Collaboration"
+msgstr "消息与协作"
+
+#. module: qing_base
+#: model_terms:ir.ui.view,arch_db:qing_base.view_res_config_settings_form_integrations
+msgid "WhatsApp Integration"
+msgstr "WhatsApp 集成"
+
+#. module: qing_base
+#: model_terms:ir.ui.view,arch_db:qing_base.view_res_config_settings_form_integrations
+msgid "Manage WhatsApp accounts, message templates, and customer conversations."
+msgstr "管理 WhatsApp 账号、消息模板和客户会话。"

@@ -5,16 +5,40 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-12 03:24+0000\n"
-"PO-Revision-Date: 2026-09-12 03:24+0000\n"
-"Last-Translator: \n"
-"Language-Team: Chinese\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_conversation_kanban
+msgid "<i class=\"oi oi-filled\" data-icon=\"oi_whatsapp\" role=\"img\" title=\"WhatsApp\"/>"
+msgstr "<i class=\"oi oi-filled\" data-icon=\"oi_whatsapp\" role=\"img\" title=\"WhatsApp\"/>"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_conversation_kanban
+msgid "<i class=\"oi oi-fw oi-filled me-1\" data-icon=\"phone\" title=\"Number\"/>"
+msgstr "<i class=\"oi oi-fw oi-filled me-1\" data-icon=\"phone\" title=\"号码\"/>"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_conversation.py:0
+msgid "A conversation needs a phone number or a WhatsApp user ID."
+msgstr "会话需要电话号码或 WhatsApp 用户 ID。"
+
+#. module: qing_whatsapp
+#: model_terms:ir.actions.act_window,help:qing_whatsapp.action_conversations
+msgid ""
+"A conversation starts when a customer writes to your WhatsApp number, or "
+"when you click WhatsApp next to a contact's phone number."
+msgstr "客户给您的 WhatsApp 号码发来消息，或您在联系人电话旁点击 WhatsApp 后，会话就会出现在这里。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_conversation.py:0
+msgid "A phone number or WhatsApp user ID is required."
+msgstr "需要电话号码或 WhatsApp 用户 ID。"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_message__state__accepted
@@ -34,6 +58,7 @@ msgstr "访问令牌"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_event__account_id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__account_id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__account_id
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose_authorization__account_id
 msgid "Account"
 msgstr "账户"
 
@@ -60,7 +85,7 @@ msgstr "账户配置"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__message_needaction
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__message_needaction
 msgid "Action Needed"
-msgstr ""
+msgstr "需要处理"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__active
@@ -70,27 +95,27 @@ msgstr "启用"
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_ids
 msgid "Activities"
-msgstr ""
+msgstr "活动"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "活动异常标记"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_plans_ids
 msgid "Activity Plans"
-msgstr ""
+msgstr "活动计划"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_state
 msgid "Activity State"
-msgstr ""
+msgstr "活动状态"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_type_icon
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "活动类型图标"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__api_version
@@ -103,6 +128,28 @@ msgid "App Secret"
 msgstr "应用密钥"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__approval_stage
+msgid "Approval Status"
+msgstr "审批状态"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__approved
+msgid "Approved"
+msgstr "已通过"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_account_form
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__archived
+msgid "Archived"
+msgstr "已归档"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_conversation.py:0
+msgid "Assign yourself as an account operator to use its chat."
+msgstr "请先将自己设为该账号的操作员，再使用聊天。"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose__attachment_id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__attachment_id
 msgid "Attachment"
@@ -113,12 +160,12 @@ msgstr "附件"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__message_attachment_count
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "附件数量"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__attachment_hash
 msgid "Attachment Hash"
-msgstr ""
+msgstr "附件哈希"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__attempt_ids
@@ -153,9 +200,30 @@ msgid "Body"
 msgstr "正文"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__display_number
+msgid "Business Phone Number"
+msgstr "企业电话号码"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__preview_buttons
+msgid "Buttons"
+msgstr "按钮"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__callback_url
 msgid "Callback Url"
 msgstr "回调地址"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_event_form
+msgid "Callback payload"
+msgstr "回调内容"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__window_open
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_conversation_kanban
+msgid "Can reply"
+msgstr "可直接回复"
 
 #. module: qing_whatsapp
 #: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_compose_form
@@ -183,9 +251,19 @@ msgid "Category"
 msgstr "类别"
 
 #. module: qing_whatsapp
+#: model:ir.model,name:qing_whatsapp.model_discuss_channel_member
+msgid "Channel Member"
+msgstr "频道成员"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_conversation__state__closed
 msgid "Closed"
 msgstr "已结束"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_account_form
+msgid "Commerce Settings"
+msgstr "商城配置"
 
 #. module: qing_whatsapp
 #: model:ir.actions.act_window,name:qing_whatsapp.action_commerce
@@ -215,6 +293,11 @@ msgstr "模板组件定义"
 #: code:addons/qing_whatsapp/models/whatsapp_template.py:0
 msgid "Components must be a JSON list."
 msgstr "模板组件必须是 JSON 列表。"
+
+#. module: qing_whatsapp
+#: model:ir.ui.menu,name:qing_whatsapp.menu_configuration
+msgid "Configuration"
+msgstr "配置"
 
 #. module: qing_whatsapp
 #. odoo-python
@@ -264,6 +347,16 @@ msgid "Consent is missing or has been revoked."
 msgstr "缺少客户授权，或客户已撤回授权。"
 
 #. module: qing_whatsapp
+#: model:ir.model,name:qing_whatsapp.model_res_partner
+msgid "Contact"
+msgstr "联系人"
+
+#. module: qing_whatsapp
+#: model:ir.ui.menu,name:qing_whatsapp.menu_contacts
+msgid "Contacts"
+msgstr "联系人"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_commerce_event__conversation_id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose__conversation_id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_consent__conversation_id
@@ -285,9 +378,14 @@ msgstr "客户会话"
 
 #. module: qing_whatsapp
 #. odoo-python
-#: code:addons/qing_whatsapp/models/whatsapp_conversation.py:0
-msgid "Create conversations through the message composer."
-msgstr "请通过发送新消息功能创建会话。"
+#: code:addons/qing_whatsapp/models/discuss_channel.py:0
+msgid "Create WhatsApp chats from a conversation."
+msgstr "请从会话创建 WhatsApp 聊天。"
+
+#. module: qing_whatsapp
+#: model:ir.model,website_form_label:qing_whatsapp.model_res_partner
+msgid "Create a Customer"
+msgstr "创建客户"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__create_uid
@@ -316,9 +414,39 @@ msgid "Created on"
 msgstr "创建时间"
 
 #. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_account_form
+msgid "Credentials"
+msgstr "连接凭据"
+
+#. module: qing_whatsapp
+#. odoo-javascript
+#: code:addons/qing_whatsapp/static/src/js/discuss.js:0
+msgid "Customer, quotations and internal notes"
+msgstr "客户、报价单与内部备注"
+
+#. module: qing_whatsapp
+#: model_terms:ir.actions.act_window,help:qing_whatsapp.action_contacts
+msgid ""
+"Customers appear here once they write to your WhatsApp number or you start a"
+" chat with them. To write to a new number, create the contact first, then "
+"click WhatsApp next to its phone number."
+msgstr ""
+"客户给您的 WhatsApp 号码发来消息，或您主动发起对话后，就会出现在这里。要给新号码发消息，请先新建联系人，再点击电话旁的 WhatsApp。"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__deleted
+msgid "Deleted"
+msgstr "已删除"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_message__state__delivered
 msgid "Delivered"
 msgstr "已送达"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_message_form
+msgid "Delivery attempts"
+msgstr "发送尝试"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__direction
@@ -326,6 +454,29 @@ msgid "Direction"
 msgstr "方向"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__disabled
+msgid "Disabled"
+msgstr "已停用"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__discuss_channel_id
+msgid "Discuss Channel"
+msgstr "讨论频道"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__discuss_message_id
+msgid "Discuss Message"
+msgstr "讨论消息"
+
+#. module: qing_whatsapp
+#: model:ir.model,name:qing_whatsapp.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "讨论频道"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp.field_discuss_channel_member__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp.field_ir_http__display_name
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__display_name
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_attempt__display_name
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_commerce_event__display_name
@@ -335,6 +486,7 @@ msgstr "方向"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_event__display_name
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__display_name
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp.field_res_partner__display_name
 msgid "Display Name"
 msgstr "显示名称"
 
@@ -350,9 +502,20 @@ msgid "Done"
 msgstr "已完成"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__draft
+msgid "Draft"
+msgstr "草稿"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose__button_values
 msgid "Dynamic URL values"
 msgstr "动态链接参数"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/discuss_channel.py:0
+msgid "Enter a message or attach a file."
+msgstr "请输入消息或添加附件。"
 
 #. module: qing_whatsapp
 #. odoo-python
@@ -365,6 +528,24 @@ msgstr "请输入包含国家区号的有效国际电话号码。"
 #: code:addons/qing_whatsapp/wizard/whatsapp_compose.py:0
 msgid "Enter text up to 4096 characters."
 msgstr "请填写正文，最多 4096 个字符。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_account.py:0
+msgid "Enter the business phone number of this WhatsApp account first."
+msgstr "请先填写此 WhatsApp 账号的企业电话号码。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_account.py:0
+msgid "Enter the business phone number with its country code."
+msgstr "请填写带国家代码的企业电话号码。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/wizard/whatsapp_compose.py:0
+msgid "Enter the customer phone number with country code."
+msgstr "请填写带国家代码的客户电话号码。"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_attempt__error_code
@@ -385,6 +566,7 @@ msgstr "事件标识"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_consent__evidence
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose_authorization__evidence
 msgid "Evidence"
 msgstr "授权依据"
 
@@ -414,24 +596,24 @@ msgstr "完成时间"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__message_follower_ids
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "关注者"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__message_partner_ids
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__message_partner_ids
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
-
-#. module: qing_whatsapp
-#: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_conversation__activity_type_icon
-msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "关注者（联系人）"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_consent__state__granted
 msgid "Granted"
 msgstr "已授权"
+
+#. module: qing_whatsapp
+#: model:ir.model,name:qing_whatsapp.model_ir_http
+msgid "HTTP Routing"
+msgstr "HTTP 路由"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_commerce_event__state__handled
@@ -443,7 +625,7 @@ msgstr "已处理"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__has_message
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__has_message
 msgid "Has Message"
-msgstr ""
+msgstr "有消息"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose__header_value
@@ -451,6 +633,9 @@ msgid "Header value"
 msgstr "模板头部变量"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_discuss_channel__id
+#: model:ir.model.fields,field_description:qing_whatsapp.field_discuss_channel_member__id
+#: model:ir.model.fields,field_description:qing_whatsapp.field_ir_http__id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_attempt__id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_commerce_event__id
@@ -460,38 +645,52 @@ msgstr "模板头部变量"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_event__id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__id
+#: model:ir.model.fields,field_description:qing_whatsapp.field_res_partner__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_exception_icon
 msgid "Icon"
-msgstr ""
+msgstr "图标"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_conversation__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "表示异常活动的图标。"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_account__message_needaction
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_conversation__message_needaction
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_template__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "勾选后，新消息需要您处理。"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_account__message_has_error
+#: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_account__message_has_sms_error
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_conversation__message_has_error
+#: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_conversation__message_has_sms_error
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_template__message_has_error
+#: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_template__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "勾选后，表示部分消息发送失败。"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_compose__kind__image
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_message__kind__image
 msgid "Image"
 msgstr "图片"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__in_appeal
+msgid "In Appeal"
+msgstr "申诉中"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__pending
+msgid "In Review"
+msgstr "审核中"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_message__direction__in
@@ -526,7 +725,7 @@ msgstr "消息请求无效。"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__message_is_follower
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "是关注者"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_commerce_event__kind
@@ -578,9 +777,21 @@ msgid "Last Updated on"
 msgstr "最后更新时间"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__limit_exceeded
+msgid "Limit Exceeded"
+msgstr "超出限额"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__mail_message_id
 msgid "Mail Message"
 msgstr "聊天消息"
+
+#. module: qing_whatsapp
+#: model:ir.module.module,description:base.module_qing_whatsapp
+msgid ""
+"Manage WhatsApp accounts, conversations, templates and messaging. Meta-"
+"authorized credentials are required and messages are sent through WhatsApp."
+msgstr "管理 WhatsApp 账号、会话、模板与消息收发。需要 Meta 授权凭据，消息通过 WhatsApp 发送。"
 
 #. module: qing_whatsapp
 #: model:res.groups,name:qing_whatsapp.group_manager
@@ -591,8 +802,14 @@ msgstr "管理员"
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_consent__purpose__marketing
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_message__purpose__marketing
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__category__marketing
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_compose_authorization__purpose__marketing
 msgid "Marketing"
 msgstr "营销"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_conversation__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols 图标，例如 checklist"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__media_kind
@@ -616,7 +833,19 @@ msgstr "消息"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__message_has_error
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "消息发送错误"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_message_form
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_compose_form
+msgid "Message content"
+msgstr "消息内容"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__preview_text
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_template_form
+msgid "Message preview"
+msgstr "消息预览"
 
 #. module: qing_whatsapp
 #: model:ir.actions.act_window,name:qing_whatsapp.action_messages
@@ -629,9 +858,22 @@ msgid "Messages"
 msgstr "消息记录"
 
 #. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_conversation.py:0
+msgid ""
+"Messages sent here are delivered to the WhatsApp customer. Use the "
+"conversation form for internal notes."
+msgstr "在此发送的消息会发给 WhatsApp 客户。内部备注请在会话表单中填写。"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_account_form
+msgid "Meta Account"
+msgstr "Meta 账户"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_account__catalog_uid
 msgid "Meta catalog ID; used by the optional commerce integration."
-msgstr ""
+msgstr "Meta 商品目录 ID，供可选的电商集成使用。"
 
 #. module: qing_whatsapp
 #. odoo-python
@@ -642,41 +884,76 @@ msgstr "缺少平台消息 ID。"
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "我的活动截止日期"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_conversation_search
+msgid "My conversations"
+msgstr "我负责的"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__name
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__name
-#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__name
 msgid "Name"
 msgstr "名称"
 
 #. module: qing_whatsapp
-#: model:ir.actions.act_window,name:qing_whatsapp.action_compose
-#: model:ir.ui.menu,name:qing_whatsapp.menu_compose
-msgid "New message"
-msgstr "发送新消息"
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose__needs_template
+msgid "Needs Template"
+msgstr "需要模板"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_consent.py:0
+msgid "New Customer Authorization Record"
+msgstr "新建客户授权记录"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "下一活动日历事件"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "下一活动截止日期"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_summary
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "下一活动摘要"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_type_id
 msgid "Next Activity Type"
-msgstr ""
+msgstr "下一活动类型"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_event__next_attempt_at
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__next_attempt_at
 msgid "Next Attempt At"
 msgstr "下次尝试时间"
+
+#. module: qing_whatsapp
+#: model:res.groups.privilege,placeholder:qing_whatsapp.privilege_whatsapp
+msgid "No"
+msgstr "否"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_conversation.py:0
+msgid "No WhatsApp account is assigned to you in the selected companies."
+msgstr "在当前选择的公司里，没有分配给您的 WhatsApp 账号。"
+
+#. module: qing_whatsapp
+#: model_terms:ir.actions.act_window,help:qing_whatsapp.action_contacts
+msgid "No contact has a WhatsApp conversation yet"
+msgstr "还没有 WhatsApp 联系人"
+
+#. module: qing_whatsapp
+#: model_terms:ir.actions.act_window,help:qing_whatsapp.action_conversations
+msgid "No conversation yet"
+msgstr "还没有会话"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose__number
@@ -689,28 +966,28 @@ msgstr "客户国际号码"
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__message_needaction_counter
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "待处理数量"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__message_has_error_counter
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__message_has_error_counter
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "错误数量"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_account__message_needaction_counter
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_conversation__message_needaction_counter
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_template__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "需要处理的消息数量"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_account__message_has_error_counter
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_conversation__message_has_error_counter
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_template__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "发送失败的消息数量"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_compose__button_values
@@ -733,6 +1010,12 @@ msgstr "只有管理员可以同步模板。"
 #: code:addons/qing_whatsapp/models/whatsapp_account.py:0
 msgid "Only a manager can test credentials."
 msgstr "只有管理员可以测试账户凭据。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/discuss_channel_member.py:0
+msgid "Only assigned WhatsApp operators may join this chat."
+msgstr "只有指派的 WhatsApp 操作员可以加入此聊天。"
 
 #. module: qing_whatsapp
 #. odoo-python
@@ -770,6 +1053,11 @@ msgstr "只能取消尚未开始发送的消息。"
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_conversation__state__open
 msgid "Open"
 msgstr "进行中"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_conversation_form
+msgid "Open WhatsApp chat"
+msgstr "打开 WhatsApp 聊天"
 
 #. module: qing_whatsapp
 #: model:res.groups,name:qing_whatsapp.group_user
@@ -814,6 +1102,11 @@ msgid "Partner"
 msgstr "联系人"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__paused
+msgid "Paused"
+msgstr "已暂停"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_commerce_event__payload
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_event__payload
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__payload
@@ -824,6 +1117,11 @@ msgstr "原始数据"
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_event__state__pending
 msgid "Pending"
 msgstr "待处理"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__pending_deletion
+msgid "Pending Deletion"
+msgstr "待删除"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_commerce_event__state__pending
@@ -859,8 +1157,12 @@ msgid "Purpose"
 msgstr "消息用途"
 
 #. module: qing_whatsapp
-#: model:ir.ui.menu,name:qing_whatsapp.menu_root
-#: model:res.groups.privilege,name:qing_whatsapp.privilege_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_discuss_channel__qing_conversation_id
+msgid "Qing Conversation"
+msgstr "Qing 会话"
+
+#. module: qing_whatsapp
+#: model:ir.module.module,shortdesc:base.module_qing_whatsapp
 msgid "Qing WhatsApp"
 msgstr "欧姆 WhatsApp"
 
@@ -890,6 +1192,13 @@ msgid "Queued"
 msgstr "待发送"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__rating_ids
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__rating_ids
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__rating_ids
+msgid "Ratings"
+msgstr "评分"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_message__state__read
 msgid "Read"
 msgstr "客户已读"
@@ -898,6 +1207,31 @@ msgstr "客户已读"
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_message__state__received
 msgid "Received"
 msgstr "已接收"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_compose_form
+msgid "Recipient"
+msgstr "收件人"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_consent_form
+msgid "Record authorization"
+msgstr "保存授权记录"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_consent_form
+msgid "Recorded on"
+msgstr "记录时间"
+
+#. module: qing_whatsapp
+#: model:ir.ui.menu,name:qing_whatsapp.menu_records
+msgid "Records"
+msgstr "记录"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__rejected
+msgid "Rejected"
+msgstr "已拒绝"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__remote_uid
@@ -918,7 +1252,7 @@ msgstr "请求标识"
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__activity_user_id
 msgid "Responsible User"
-msgstr ""
+msgstr "负责人"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_event__state__retry
@@ -944,6 +1278,19 @@ msgstr "重新处理"
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_consent__state__revoked
 msgid "Revoked"
 msgstr "已撤回授权"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__message_has_sms_error
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__message_has_sms_error
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "短信发送错误"
+
+#. module: qing_whatsapp
+#. odoo-javascript
+#: code:addons/qing_whatsapp/static/src/js/phone_field.js:0
+msgid "Save this record before starting a WhatsApp chat."
+msgstr "请先保存这条记录，再发起 WhatsApp 对话。"
 
 #. module: qing_whatsapp
 #. odoo-python
@@ -976,6 +1323,24 @@ msgid "Send WhatsApp Message"
 msgstr "发送 WhatsApp 消息"
 
 #. module: qing_whatsapp
+#. odoo-javascript
+#: code:addons/qing_whatsapp/static/src/js/discuss.js:0
+msgid "Send WhatsApp template"
+msgstr "发送 WhatsApp 模板"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/discuss_channel.py:0
+msgid "Send audio and text as separate messages."
+msgstr "请将语音和文字分开发送。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/discuss_channel.py:0
+msgid "Send one attachment at a time in WhatsApp."
+msgstr "WhatsApp 每次只能发送一个附件。"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__sender_id
 msgid "Sender"
 msgstr "发送人"
@@ -992,8 +1357,23 @@ msgstr "客户服务"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_consent__purpose__service
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_compose_authorization__purpose__service
 msgid "Service notifications"
 msgstr "服务通知"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_template_form
+msgid ""
+"Set the message components in Template definition to see the preview here."
+msgstr "请在「模板定义」填写组件，保存后可在此查看预览。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_conversation.py:0
+msgid ""
+"Start a conversation with the WhatsApp button next to a contact's phone "
+"number."
+msgstr "请在联系人电话旁点击 WhatsApp 按钮发起会话。"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_attempt__started_at
@@ -1022,6 +1402,10 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"基于活动的状态\n"
+"逾期：已超过截止日期\n"
+"今天：活动日期为今天\n"
+"计划：未来的活动。"
 
 #. module: qing_whatsapp
 #: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_template_form
@@ -1034,6 +1418,11 @@ msgid "Synchronize templates"
 msgstr "同步平台模板"
 
 #. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_message_form
+msgid "Technical details"
+msgstr "技术详情"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose__template_id
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__template_id
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_compose__kind__template
@@ -1042,10 +1431,25 @@ msgid "Template"
 msgstr "模板"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_message__template_snapshot
+msgid "Template Snapshot"
+msgstr "模板快照"
+
+#. module: qing_whatsapp
 #. odoo-python
 #: code:addons/qing_whatsapp/models/whatsapp_template.py:0
 msgid "Template approval is managed by Meta."
 msgstr "模板审批状态由 Meta 管理。"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_template_form
+msgid "Template definition"
+msgstr "模板定义"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_conversation_kanban
+msgid "Template only"
+msgstr "仅可发模板"
 
 #. module: qing_whatsapp
 #. odoo-python
@@ -1079,6 +1483,12 @@ msgid "Template values"
 msgstr "模板正文变量"
 
 #. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/discuss_channel.py:0
+msgid "Template: %s"
+msgstr "模板：%s"
+
+#. module: qing_whatsapp
 #: model:ir.actions.act_window,name:qing_whatsapp.action_templates
 #: model:ir.ui.menu,name:qing_whatsapp.menu_templates
 msgid "Templates"
@@ -1094,6 +1504,12 @@ msgstr "测试连接"
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_message__kind__text
 msgid "Text"
 msgstr "文本"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/discuss_channel.py:0
+msgid "The WhatsApp message is too long."
+msgstr "WhatsApp 消息过长。"
 
 #. module: qing_whatsapp
 #. odoo-python
@@ -1121,9 +1537,27 @@ msgstr "该会话属于其他 WhatsApp 账户。"
 
 #. module: qing_whatsapp
 #. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_conversation.py:0
+msgid "The customer changed their WhatsApp number or user ID."
+msgstr "客户更换了 WhatsApp 号码或用户 ID。"
+
+#. module: qing_whatsapp
+#. odoo-python
 #: code:addons/qing_whatsapp/models/whatsapp_message.py:0
 msgid "The customer service window expired. Send an approved template."
 msgstr "客服会话窗口已过期，请发送审核通过的模板。"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_conversation_kanban
+msgid "The customer wrote in the last 24 hours, so you can reply freely."
+msgstr "客户最近 24 小时内来过消息，可以直接回复。"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_account__display_number
+msgid ""
+"The number customers see, with its country code. Filled by the connection "
+"test."
+msgstr "客户看到的号码（含国家代码），连接测试时自动填写。"
 
 #. module: qing_whatsapp
 #. odoo-python
@@ -1151,6 +1585,13 @@ msgstr "发送用户已停用。"
 #. module: qing_whatsapp
 #. odoo-python
 #: code:addons/qing_whatsapp/models/whatsapp_message.py:0
+msgid ""
+"The template changed after this message was queued. Create a new message."
+msgstr "消息排队后模板已变更，请新建消息。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_message.py:0
 msgid "The template is no longer available."
 msgstr "该模板当前不可发送。"
 
@@ -1159,6 +1600,11 @@ msgstr "该模板当前不可发送。"
 #: code:addons/qing_whatsapp/models/whatsapp_template.py:0
 msgid "The template is not approved or has poor quality."
 msgstr "模板尚未审核通过或质量过低。"
+
+#. module: qing_whatsapp
+#: model:ir.model.constraint,message:qing_whatsapp.constraint_qing_whatsapp_conversation_user_unique
+msgid "This WhatsApp user already has a conversation."
+msgstr "该 WhatsApp 用户已有会话。"
 
 #. module: qing_whatsapp
 #: model:ir.model.constraint,message:qing_whatsapp.constraint_qing_whatsapp_commerce_event_source_unique
@@ -1171,6 +1617,18 @@ msgid "This conversation already exists."
 msgstr "该会话已存在。"
 
 #. module: qing_whatsapp
+#: model:ir.model.constraint,message:qing_whatsapp.constraint_discuss_channel_qing_conversation_unique
+msgid "This conversation already has a chat."
+msgstr "该会话已有聊天。"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_compose_form
+msgid ""
+"This customer has not written in the last 24 hours. Until they reply, "
+"WhatsApp only delivers an approved template."
+msgstr "该客户最近 24 小时内没有来过消息。在对方回复之前，WhatsApp 只允许发送已审核的模板消息。"
+
+#. module: qing_whatsapp
 #: model:ir.model.constraint,message:qing_whatsapp.constraint_qing_whatsapp_event_event_unique
 msgid "This event has been received."
 msgstr "该事件已接收。"
@@ -1179,6 +1637,12 @@ msgstr "该事件已接收。"
 #: model:ir.model.constraint,message:qing_whatsapp.constraint_qing_whatsapp_message_provider_unique
 msgid "This platform message exists."
 msgstr "平台消息已存在。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_conversation.py:0
+msgid "This record cannot be contacted by WhatsApp."
+msgstr "无法通过 WhatsApp 联系这条记录。"
 
 #. module: qing_whatsapp
 #: model:ir.model.constraint,message:qing_whatsapp.constraint_qing_whatsapp_message_logical_unique
@@ -1199,12 +1663,17 @@ msgstr "此模板必须附带媒体文件。"
 #. module: qing_whatsapp
 #: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_conversation__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "记录上的异常活动类型。"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_message__state__unknown
 msgid "Unknown"
 msgstr "发送结果待确认"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__approval_stage__unknown
+msgid "Unknown approval status"
+msgstr "审批状态未知"
 
 #. module: qing_whatsapp
 #. odoo-python
@@ -1225,6 +1694,13 @@ msgid "Unsupported outbound message type."
 msgstr "不支持此发送类型。"
 
 #. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_conversation_kanban
+msgid ""
+"Until the customer writes again, WhatsApp only delivers an approved "
+"template."
+msgstr "在客户再次来消息之前，WhatsApp 只允许发送已审核的模板消息。"
+
+#. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose__upload_data
 msgid "Upload attachment"
 msgstr "上传附件"
@@ -1238,8 +1714,8 @@ msgstr "请填写 Graph API 版本，例如 v23.0。"
 #. module: qing_whatsapp
 #. odoo-python
 #: code:addons/qing_whatsapp/models/whatsapp_template.py:0
-msgid "Use lowercase letters, numbers and underscores in template names."
-msgstr "模板名称仅使用小写字母、数字和下划线。"
+msgid "Use lowercase letters, numbers and underscores in template codes."
+msgstr "模板编码仅使用小写字母、数字和下划线。"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields.selection,name:qing_whatsapp.selection__qing_whatsapp_template__category__utility
@@ -1279,6 +1755,11 @@ msgid "Webhook Key"
 msgstr "回调标识"
 
 #. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_account_form
+msgid "Webhook Settings"
+msgstr "回调配置"
+
+#. module: qing_whatsapp
 #: model:ir.actions.act_window,name:qing_whatsapp.action_events
 #: model:ir.ui.menu,name:qing_whatsapp.menu_events
 msgid "Webhook events"
@@ -1288,6 +1769,14 @@ msgstr "回调收件箱"
 #: model:ir.model.constraint,message:qing_whatsapp.constraint_qing_whatsapp_account_webhook_unique
 msgid "Webhook key must be unique."
 msgstr "回调标识不能重复。"
+
+#. module: qing_whatsapp
+#. odoo-javascript
+#: code:addons/qing_whatsapp/static/src/js/phone_field.js:0
+#: model:ir.ui.menu,name:qing_whatsapp.menu_root
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_res_partner_form
+msgid "WhatsApp"
+msgstr "WhatsApp"
 
 #. module: qing_whatsapp
 #: model:ir.model,name:qing_whatsapp.model_qing_whatsapp_account
@@ -1305,9 +1794,28 @@ msgid "WhatsApp Consent Evidence"
 msgstr "WhatsApp 客户授权记录"
 
 #. module: qing_whatsapp
+#: model:ir.actions.act_window,name:qing_whatsapp.action_contacts
+msgid "WhatsApp Contacts"
+msgstr "WhatsApp 联系人"
+
+#. module: qing_whatsapp
 #: model:ir.model,name:qing_whatsapp.model_qing_whatsapp_conversation
 msgid "WhatsApp Conversation"
 msgstr "WhatsApp 客户会话"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_res_partner__qing_whatsapp_conversation_ids
+#: model:ir.model.fields,field_description:qing_whatsapp.field_res_users__qing_whatsapp_conversation_ids
+msgid "WhatsApp Conversation Records"
+msgstr "WhatsApp 会话记录"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/res_partner.py:0
+#: model:ir.model.fields,field_description:qing_whatsapp.field_res_partner__qing_whatsapp_conversation_count
+#: model:ir.model.fields,field_description:qing_whatsapp.field_res_users__qing_whatsapp_conversation_count
+msgid "WhatsApp Conversations"
+msgstr "WhatsApp 会话"
 
 #. module: qing_whatsapp
 #: model:ir.model,name:qing_whatsapp.model_qing_whatsapp_attempt
@@ -1325,6 +1833,11 @@ msgid "WhatsApp Template"
 msgstr "WhatsApp 模板"
 
 #. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__user_uid
+msgid "WhatsApp User ID"
+msgstr "WhatsApp 用户 ID"
+
+#. module: qing_whatsapp
 #: model:ir.model,name:qing_whatsapp.model_qing_whatsapp_event
 msgid "WhatsApp Webhook Inbox"
 msgstr "WhatsApp 回调收件箱"
@@ -1334,6 +1847,25 @@ msgstr "WhatsApp 回调收件箱"
 #: code:addons/qing_whatsapp/models/whatsapp_account.py:0
 msgid "WhatsApp access is unavailable."
 msgstr "没有 WhatsApp 操作权限或账户已停用。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/discuss_channel.py:0
+msgid "WhatsApp chat access is managed by the account."
+msgstr "WhatsApp 聊天的访问权限由账号管理。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/discuss_channel.py:0
+msgid ""
+"WhatsApp messages cannot be edited or deleted here. Send a correction "
+"instead."
+msgstr "此处无法编辑或删除 WhatsApp 消息，请另发一条更正。"
+
+#. module: qing_whatsapp
+#: model:ir.module.module,summary:base.module_qing_whatsapp
+msgid "WhatsApp 客户会话、消息收发与模板管理 / Customer messaging"
+msgstr "WhatsApp 客户会话、消息收发与模板管理"
 
 #. module: qing_whatsapp
 #: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_conversation__whatsapp_message_ids
@@ -1350,3 +1882,199 @@ msgstr "客服窗口截止时间"
 #: code:addons/qing_whatsapp/models/whatsapp_account.py:0
 msgid "You are not assigned to this account."
 msgstr "您未被分配到此 WhatsApp 账户。"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_compose_form
+msgid "Record customer authorization"
+msgstr "登记客户授权"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/wizard/whatsapp_compose.py:0
+msgid "Record Customer Authorization"
+msgstr "登记客户授权"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose_authorization__number
+msgid "Customer number"
+msgstr "客户国际号码"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_compose_authorization__purpose
+msgid "Message purpose"
+msgstr "消息用途"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_compose_authorization_form
+msgid "Source, date, and consent reference"
+msgstr "填写授权来源、日期和凭证编号"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_compose_authorization_form
+msgid "Save authorization"
+msgstr "保存授权记录"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_compose_authorization_form
+msgid "Back to message"
+msgstr "返回消息"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/wizard/whatsapp_compose_authorization.py:0
+msgid "Only WhatsApp managers may record customer authorization."
+msgstr "只有 WhatsApp 管理员可以登记客户授权。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/wizard/whatsapp_compose_authorization.py:0
+msgid "Open the authorization form from a WhatsApp message."
+msgstr "请从「发送 WhatsApp」打开授权表单。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/wizard/whatsapp_compose.py:0
+msgid "The phone number must match the selected conversation."
+msgstr "手机号码必须与所选会话一致。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/wizard/whatsapp_compose.py:0
+msgid ""
+"Record the customer’s authorization for this message purpose before sending "
+"the first template."
+msgstr "请先登记客户对此消息用途的授权，再发送首条模板消息。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/wizard/whatsapp_compose_authorization.py:0
+msgid "Enter the source or reference for the customer’s authorization."
+msgstr "请填写客户授权来源或凭证编号。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/wizard/whatsapp_compose_authorization.py:0
+msgid ""
+"The recipient changed. Return to the message and open a new authorization "
+"form."
+msgstr "收件人已变更。请返回消息，重新打开授权表单。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/wizard/whatsapp_compose_authorization.py:0
+msgid "Customer authorization recorded."
+msgstr "已保存客户授权。"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_res_config_settings_form
+msgid "Manage WhatsApp Accounts"
+msgstr "管理 WhatsApp 账号"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__name
+msgid "Template Code"
+msgstr "模板编码"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_template__title
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_template_list
+msgid "Template Name"
+msgstr "模板名称"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_template.py:0
+msgid "Template Name or Code"
+msgstr "模板名称或编码"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_account_form
+msgid "Load Business Templates"
+msgstr "载入内置业务模板"
+
+#. module: qing_whatsapp
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp.view_qing_whatsapp_template_list
+msgid "Submit Selected to Meta"
+msgstr "批量提交 Meta 审核"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,field_description:qing_whatsapp.field_qing_whatsapp_account__app_uid
+msgid "Meta App ID"
+msgstr "Meta 应用 ID"
+
+#. module: qing_whatsapp
+#: model:ir.model.fields,help:qing_whatsapp.field_qing_whatsapp_account__app_uid
+msgid ""
+"Used to upload the sample PDF when submitting built-in invoice templates."
+msgstr "提交内置发票模板时，用于上传示例 PDF。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_account.py:0
+msgid "The Meta App ID must contain digits only."
+msgstr "Meta 应用 ID 只能包含数字。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_account.py:0
+msgid "Only managers may prepare business templates."
+msgstr "只有 WhatsApp 管理员可以载入内置业务模板。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_account.py:0
+msgid "Another user is preparing this account. Try again."
+msgstr "此账户正在载入模板，请稍后再试。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_template.py:0
+msgid ""
+"Enter the Meta App ID on the WhatsApp account to submit the invoice "
+"template."
+msgstr "请在 WhatsApp 账户配置中填写 Meta 应用 ID，再提交发票模板。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_template.py:0
+msgid "Could not upload the example invoice to Meta (code %s)."
+msgstr "示例发票上传失败，Meta 错误代码为 %s。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_template.py:0
+msgid "This template is being submitted. Refresh its approval status."
+msgstr "此模板正在提交，请刷新审批状态。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_template.py:0
+msgid "Only unsubmitted drafts can be sent for review."
+msgstr "只有尚未送审的草稿模板可以提交审核。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_template.py:0
+msgid ""
+"Meta did not confirm submission. Synchronize templates before trying again."
+msgstr "Meta 尚未确认提交结果。请先同步模板，再决定是否重试。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_template.py:0
+msgid "%s — Synchronize templates to confirm the submission."
+msgstr "%s：请同步模板以确认提交结果。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_template.py:0
+msgid ""
+"Submitted: %(submitted)s. Skipped: %(skipped)s. Need attention: "
+"%(warnings)s."
+msgstr "已提交 %(submitted)s 个，已跳过 %(skipped)s 个，需处理 %(warnings)s 个。"
+
+#. module: qing_whatsapp
+#. odoo-python
+#: code:addons/qing_whatsapp/models/whatsapp_template.py:0
+msgid "Meta Template Review"
+msgstr "Meta 模板审核"

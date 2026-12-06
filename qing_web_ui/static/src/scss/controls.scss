@@ -353,6 +353,19 @@
         thead { color: var(--o-qing-text-soft); font-size: 1em; }
         tbody td { border-color: var(--o-qing-border); }
     }
+    @media screen {
+        &.o_qing_ui--dark .o_list_renderer .o_list_table > tbody > tr.o_group_header {
+            --table-bg: var(--qing-glass-header, var(--o-qing-surface-weak));
+            --table-color: var(--o-qing-text);
+            --table-hover-color: var(--o-qing-text);
+            background-color: var(--table-bg);
+
+            // Native folded and expanded headers use text-body and text-black.
+            > .o_group_name {
+                color: var(--o-qing-text) !important;
+            }
+        }
+    }
     .o_main_navbar .o_qing_launcher_trigger {
         flex: 0 0 36px;
         width: 36px;
@@ -387,10 +400,132 @@
     }
 }
 
+// Bootstrap colors plain links with --link-color-rgb, a triplet compiled from
+// Odoo's community purple; the --link-color set above never reaches them, so
+// class-less links (settings "Create ..." links, "?" help icons, links in help
+// texts) stayed purple. Recolor the element at reboot's specificity (0,0,1):
+// any class-based color rule still wins, as it did natively.
+:where(.o_qing_web_ui) a {
+    color: var(--link-color);
+
+    &:where(:hover) {
+        color: var(--link-hover-color);
+    }
+}
+
+// Native sets an (invalid) --link-color-rgb here so the favourite star inherits.
+:where(.o_qing_web_ui .o_product_catalog_favorite) a {
+    color: inherit;
+}
+
+// Native field underlines outside a form sheet (settings, wizards without a
+// sheet) take their color from these variables, compiled from community
+// purple for required and focused fields. Same specificity and order as
+// web/views/fields/fields.scss, so focus still beats required and invalid
+// still beats required, as natively.
+:where(.o_qing_web_ui) .o_required_modifier {
+    --o-input-border-color: var(--o-qing-required-line);
+    --o-caret-color: var(--o-qing-required-line);
+}
+:where(.o_qing_web_ui) .o_field_widget:focus-within {
+    --o-input-border-color: var(--o-qing-accent);
+    --o-caret-color: var(--o-qing-accent);
+}
+:where(.o_qing_web_ui) .o_field_invalid {
+    --o-input-border-color: var(--o-qing-danger);
+    --o-caret-color: var(--o-qing-danger);
+}
+
+// Checked checkboxes/radios/switches, their focus ring and active dropdown
+// items are compiled from community purple too. Same specificity as native,
+// so per-item colors (calendar attendee filters, ...) still win.
+:where(.o_qing_web_ui) .form-check-input {
+    &:is(:checked, :indeterminate) {
+        background-color: var(--o-qing-accent);
+        border-color: var(--o-qing-accent);
+    }
+    &:focus {
+        border-color: var(--o-qing-accent);
+        box-shadow: var(--o-qing-focus);
+    }
+}
+// Bootstrap menu colors are compiled light-mode values (#212529 text, light
+// grey hover). Menus built from DropdownItem are recolored in backend.scss,
+// but plain `a.dropdown-item` links written in view archs (kanban card menus,
+// such as "Module Info / Learn More" on the Apps page) read these variables
+// directly and stayed dark text on the dark menu surface. Same specificity as
+// Bootstrap's own .dropdown-menu, so menus that set their own variables win.
+:where(.o_qing_web_ui) .dropdown-menu {
+    --dropdown-color: var(--o-qing-text);
+    --dropdown-bg: var(--o-qing-surface);
+    --dropdown-border-color: var(--o-qing-border);
+    --dropdown-divider-bg: var(--o-qing-border);
+    --dropdown-link-color: var(--o-qing-text);
+    --dropdown-link-hover-color: var(--o-qing-link);
+    --dropdown-link-hover-bg: var(--o-qing-surface-weak);
+    --dropdown-link-disabled-color: var(--o-qing-text-soft);
+    --dropdown-header-color: var(--o-qing-text-soft);
+    --dropdown-link-active-color: var(--o-qing-link);
+    --dropdown-link-active-bg: var(--o-qing-accent-soft);
+}
+
+// Phone pickers open as bottom sheets (e.g. the settings category picker);
+// the active entry reads these variables and falls back to compiled purple.
+.o_qing_web_ui .o_bottom_sheet {
+    --BottomSheetStatusBar__entry-background--active: var(--o-qing-accent-soft);
+    --BottomSheetStatusBar__entry-color--active: var(--o-qing-link);
+    --BottomSheetStatusBar__entry-caret--active: var(--o-qing-accent);
+
+    // The entry border is a compiled list-group color (light blue) with no
+    // variable; native selector is (0,8,0), hence !important.
+    .o_bottom_sheet_body .dropdown-item:is(.active, .selected) {
+        border-color: color-mix(in srgb, var(--o-qing-accent) 35%, var(--o-qing-border)) !important;
+    }
+}
+
+// Classic control panels (calendar, pivot, ...) keep the native search pill;
+// its dropdown toggle picks up the compiled purple focus border.
+.o_qing_web_ui {
+    .o_searchview:focus-within + .o_searchview_dropdown_toggler {
+        border-top-color: var(--o-qing-accent);
+        border-right-color: var(--o-qing-accent);
+        border-bottom-color: var(--o-qing-accent);
+    }
+    .o_searchview_dropdown_toggler.o-dropdown.btn-outline-secondary.show {
+        --btn-active-border-color: var(--o-qing-accent);
+    }
+    .o_cp_searchview:has(.o_searchview_dropdown_toggler.show) .o_searchview {
+        border-color: var(--o-qing-accent);
+    }
+}
+
+// Bootstrap's "primary" and Odoo's "action" utilities are compiled from
+// community purple as well (e.g. the price history icon, list separators, the
+// search box's "Custom Filter..." entry, chatter and activity links); both
+// mean the accent. Opacity helpers (.bg-opacity-25 ...) keep working through
+// the same variables.
+.o_qing_web_ui {
+    .text-primary, .text-action {
+        color: color-mix(in srgb, var(--o-qing-link) calc(var(--text-opacity, 1) * 100%), transparent) !important;
+    }
+    .border-primary, .border-action {
+        border-color: color-mix(in srgb, var(--o-qing-accent) calc(var(--border-opacity, 1) * 100%), transparent) !important;
+    }
+    .bg-primary, .text-bg-primary, .bg-action, .text-bg-action {
+        background-color: color-mix(in srgb, var(--o-qing-accent) calc(var(--bg-opacity, 1) * 100%), transparent) !important;
+    }
+    .text-bg-primary, .text-bg-action { color: var(--o-qing-on-accent, #fff) !important; }
+    .bg-primary-subtle { background-color: var(--o-qing-accent-soft) !important; }
+}
+
 .o_qing_web_ui .o_form_view .oe_stat_button .o_button_icon {
     font-size: 16px !important;
     width: 20px;
     min-width: 20px;
+}
+
+.o_qing_web_ui {
+    --o-qing-required-line: color-mix(in srgb, var(--o-qing-accent) 55%, var(--o-qing-border));
 }
 
 @media (min-width: 768px) {
@@ -414,10 +549,13 @@
             }
         }
         // Required wins over hover and focus: the mandatory hint must not drop
-        // back to a neutral line while the field is being edited.
+        // back to a neutral line while the field is being edited. At rest it is
+        // a muted accent, so a column of required fields does not outshout the
+        // page's primary action; focus brings the full accent back.
         &.o_required_modifier {
             > .o_input, .o_input_dropdown, > div > .o_input {
-                border-bottom-color: var(--o-qing-accent);
+                border-bottom-color: var(--o-qing-required-line);
+                &:focus-within { border-bottom-color: var(--o-qing-accent); }
             }
         }
         // Autocomplete wraps the input in an extra element. Only the outer
@@ -443,7 +581,8 @@
             }
         }
         &.o_required_modifier .o_select_menu.o_input_dropdown {
-            border-bottom-color: var(--o-qing-accent) !important;
+            border-bottom-color: var(--o-qing-required-line) !important;
+            &:focus-within { border-bottom-color: var(--o-qing-accent) !important; }
         }
     }
 
@@ -459,7 +598,8 @@
             }
         }
         &.o_required_modifier .o_tags_input {
-            border-bottom-color: var(--o-qing-accent) !important;
+            border-bottom-color: var(--o-qing-required-line) !important;
+            &:focus-within { border-bottom-color: var(--o-qing-accent) !important; }
         }
     }
 

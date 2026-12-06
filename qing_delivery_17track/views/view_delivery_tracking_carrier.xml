@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_delivery_tracking_carrier_list" model="ir.ui.view">
+        <field name="name">qing.delivery.tracking.carrier.list</field>
+        <field name="model">qing.delivery.tracking.carrier</field>
+        <field name="arch" type="xml">
+            <list string="17TRACK Carriers" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_delivery_tracking_carrier_search" model="ir.ui.view">
+        <field name="name">qing.delivery.tracking.carrier.search</field>
+        <field name="model">qing.delivery.tracking.carrier</field>
+        <field name="arch" type="xml">
+            <search string="17TRACK Carriers">
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', '=', self)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_delivery_tracking_carrier" model="ir.actions.act_window">
+        <field name="name">17TRACK Carriers</field>
+        <field name="res_model">qing.delivery.tracking.carrier</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No carrier found</p>
+            <p>The list ships with the carriers 17TRACK supports. Add a carrier with the code shown in the 17TRACK carrier list.</p>
+        </field>
+    </record>
+    <menuitem id="menu_delivery_tracking_carrier" name="17TRACK Carriers" parent="stock.menu_delivery"
+              action="action_delivery_tracking_carrier" groups="stock.group_stock_manager" sequence="20"/>
+</odoo>

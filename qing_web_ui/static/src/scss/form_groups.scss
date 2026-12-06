@@ -19,7 +19,9 @@
                     line-height: 20px;
                     margin-bottom: 0;
                     font-weight: 500;
-                    color: var(--o-qing-text);
+                    // Labels recede so the values read first, while staying
+                    // well above 4.5:1 on the sheet in both colour schemes.
+                    color: color-mix(in srgb, var(--o-qing-text) 40%, var(--o-qing-text-soft));
                     word-break: normal;
                 }
             }

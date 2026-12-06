@@ -16,3 +16,4 @@ from . import test_access_http
 from . import test_login_background
 from . import test_independence
 from . import test_assistant
+from . import test_translation_overrides

@@ -11,6 +11,7 @@ import { session } from "@web/session";
 import { useService } from "@web/core/utils/hooks";
 import { render } from "@web/owl2/utils";
 import { menuIconHref } from "./qing_menu_icons";
+import { foldQingSidebar } from "./qing_sidebar_motion";
 
 // A long rail is hard to scan; the personal app order decides which stay
 // visible and the rest remain one click away in the searchable launcher.
@@ -132,6 +133,10 @@ patch(WebClient.prototype, {
     },
 });
 
+function qingSidebarState() {
+    return window.qingWebUi?.getPreferences().sidebarState === "collapsed" ? "collapsed" : "expanded";
+}
+
 patch(NavBar.prototype, {
     setup() {
         super.setup(...arguments);
@@ -165,6 +170,10 @@ patch(NavBar.prototype, {
         this.qingViewportState = proxy({ isNarrow: window.innerWidth <= 768 });
         this.qingMenuHint = proxy({ text: "", top: 0 });
         this.qingSidebarGroups = proxy({});
+        // Set while the sidebar folds: `collapsed` is the layout on screen, which
+        // trails the saved state until the old layout has faded out.
+        this.qingSidebarFold = null;
+        this.qingSidebarSave = { confirmed: null, pending: 0, newest: 0, queue: Promise.resolve() };
         // The rail follows the current page until the user picks another group.
         this.qingRailState = proxy({ key: null, query: "" });
         this.qingSidebarGroupsDefault = window.qingWebUi?.getPreferences().sidebarGroupsDefault || "collapsed";
@@ -211,12 +220,14 @@ patch(NavBar.prototype, {
         window.addEventListener("keydown", this.qingLauncherKeydown, true);
         onPatched(() => {
             this.qingScheduleTopNav();
+            this.qingSidebarFold?.drawn?.();
             if (this.qingLauncherState.isOpen && this.qingSwitcherNeedsFocus) {
                 document.querySelector(".o_qing_app_switcher__search input")?.focus();
                 this.qingSwitcherNeedsFocus = false;
             }
         });
         onWillUnmount(() => {
+            if (this.qingSidebarFold) this.qingSidebarFold.alive = false;
             cancelAnimationFrame(this.qingNavFrame);
             this.qingNavObserver.disconnect();
             this.qingBannerObserver?.disconnect();
@@ -346,31 +357,80 @@ patch(NavBar.prototype, {
     },
 
     get qingSidebarCollapsed() {
-        return window.qingWebUi?.getPreferences().sidebarState === "collapsed";
+        const fold = this.qingSidebarFold;
+        return fold ? fold.collapsed : qingSidebarState() === "collapsed";
     },
 
     get qingSidebarToggleLabel() {
         return this.qingSidebarCollapsed ? _t("Expand sidebar") : _t("Collapse sidebar");
     },
 
-    async toggleQingSidebar() {
-        if (this.qingSidebarSaving) return;
+    toggleQingSidebar() {
         this.hideQingMenuHint();
-        this.qingSidebarSaving = true;
-        try {
-            const saved = await this.qingMenuOrm.call("res.users.settings", "set_qing_theme_preferences", [{
-                base: { sidebarState: this.qingSidebarCollapsed ? "expanded" : "collapsed" },
-            }]);
-            window.qingWebUi?.setPreferences(saved.base);
-        } catch (_error) {
-            this.qingMenuNotification.add(_t("Could not save theme preferences. Please try again."), { type: "danger" });
-        } finally {
-            this.qingSidebarSaving = false;
+        // A click during a fold counts from where that fold is heading.
+        const heading = this.qingSidebarFold ? this.qingSidebarFold.next : qingSidebarState();
+        const state = heading === "collapsed" ? "expanded" : "collapsed";
+        this.saveQingSidebarState(state);
+        this.setQingSidebarState(state);
+    },
+
+    // The sidebar folds at once and the account catches up in the background:
+    // waiting for the server first would delay the motion after every click.
+    saveQingSidebarState(state) {
+        const save = this.qingSidebarSave;
+        if (!save.pending) save.confirmed = qingSidebarState();
+        save.pending++;
+        const ticket = ++save.newest;
+        // Saves follow the clicks in order. The reply is not applied: the
+        // sidebar already shows this state, and a reply to an earlier click
+        // must not move it while a later one is folding.
+        save.queue = save.queue.then(async () => {
+            try {
+                await this.qingMenuOrm.call("res.users.settings", "set_qing_theme_preferences", [{
+                    base: { sidebarState: state },
+                }]);
+                save.confirmed = state;
+            } catch (_error) {
+                this.qingMenuNotification.add(_t("Could not save theme preferences. Please try again."), { type: "danger" });
+                // Show what the account still holds, unless a later click is being saved.
+                if (ticket === save.newest) this.setQingSidebarState(save.confirmed);
+            } finally {
+                save.pending--;
+            }
+        });
+    },
+
+    async setQingSidebarState(state) {
+        if (this.qingSidebarFold) {
+            this.qingSidebarFold.next = state;
+            return;
         }
+        if (qingSidebarState() === state) return;
+        const fold = { collapsed: state !== "collapsed", next: state, alive: true, drawn: null };
+        this.qingSidebarFold = fold;
+        try {
+            await foldQingSidebar(this.root()?.querySelector(".o_qing_sidebar"), {
+                apply: () => window.qingWebUi?.setPreferences({ sidebarState: state }),
+                swap: () => new Promise((resolve) => {
+                    fold.collapsed = state === "collapsed";
+                    fold.drawn = () => {
+                        fold.drawn = null;
+                        resolve();
+                    };
+                    render(this);
+                }),
+                alive: () => fold.alive,
+            });
+        } finally {
+            this.qingSidebarFold = null;
+            if (fold.alive) render(this);
+        }
+        // A click kept during the fold.
+        if (fold.alive && fold.next !== state) this.setQingSidebarState(fold.next);
     },
 
     showQingMenuHint(event, menu) {
-        if (!this.qingSidebarCollapsed) return;
+        if (this.qingSidebarFold || !this.qingSidebarCollapsed) return;
         const rect = event.currentTarget.getBoundingClientRect();
         this.qingMenuHint.text = menu.name;
         this.qingMenuHint.top = Math.min(window.innerHeight - 40, Math.max(8, rect.top));

@@ -7,7 +7,11 @@ import { useService } from "@web/core/utils/hooks";
 import { SearchBar } from "@web/search/search_bar/search_bar";
 import { SearchBarMenu } from "@web/search/search_bar_menu/search_bar_menu";
 import { ListController } from "@web/views/list/list_controller";
-import { qingHeaderActionIcon } from "./qing_header_action_icons";
+import {
+    qingHeaderActionIcon,
+    qingHeaderActionKeepsLabel,
+    qingIsPrimaryButtonClass,
+} from "./qing_header_action_icons";
 
 // Dialog searches and mobile keep the native compact search panel.
 function splitSearch(component) {
@@ -48,7 +52,9 @@ patch(ListController.prototype, {
         return qingHeaderActionIcon(button.string) || button.icon;
     },
     qingIsCommonAction(button) {
-        return Boolean(qingHeaderActionIcon(button.string));
+        return Boolean(qingHeaderActionIcon(button.string)) && !qingHeaderActionKeepsLabel(button.string, {
+            primary: qingIsPrimaryButtonClass(button.className),
+        });
     },
     qingHeaderActionClass(button) {
         return [button.className, this.qingIsCommonAction(button) && "o_qing_icon_action"]

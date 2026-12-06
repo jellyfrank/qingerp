@@ -116,8 +116,14 @@
             <!-- Barcode Lookup is an Enterprise-only module; offer QingERP WeCom instead. -->
             <xpath expr="//setting[@id='process_barcode_lookup_setting']" position="replace">
                 <setting id="qing_wework" string="WeCom"
+                         documentation="https://doc.qingerp.com/docs/developer/wework/connection/"
                          help="Sync departments and employees from WeCom, sign in with WeCom, and send app and group robot messages.">
                     <field name="module_qing_wework"/>
+                </setting>
+                <setting id="qing_whatsapp_integration" string="WhatsApp Integration"
+                         documentation="https://doc.qingerp.com/docs/guides/whatsapp/setup/"
+                         help="Manage WhatsApp accounts, message templates, and customer conversations.">
+                    <field name="module_qing_whatsapp"/>
                 </setting>
             </xpath>
         </field>

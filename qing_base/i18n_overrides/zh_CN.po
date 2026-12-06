@@ -1,0 +1,80 @@
+# QingERP corrections of Odoo terms for Simplified Chinese.
+#
+# These entries are not Qing Base's own terms. They correct Odoo terms that
+# ship untranslated, or with a misleading translation, in apps Qing customers
+# use. Qing Base re-applies them, overwriting, after every translation load
+# (see models/ir_module_module.py), so they also cover apps installed later.
+# Entries whose records are not installed are skipped.
+msgid ""
+msgstr ""
+"Project-Id-Version: QingERP 20.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: qing_base
+#: model:ir.ui.menu,name:crm.crm_menu_root
+msgid "CRM"
+msgstr "CRM"
+
+#. module: qing_base
+#: model:ir.ui.menu,name:sale_loyalty.menu_sale_promotions
+msgid "Promotions"
+msgstr "促销"
+
+#. module: qing_base
+#: model:ir.ui.menu,name:website_sale.menu_ecommerce_delivery
+msgid "Deliveries"
+msgstr "交货方式"
+
+#. module: qing_base
+#: model:ir.ui.menu,name:sale.payment_provider_menu
+#: model:ir.ui.menu,name:website_sale.menu_ecommerce_payment_providers
+msgid "Payments"
+msgstr "支付提供商"
+
+# Same source text as the menus above, but the order's payment count button.
+#. module: qing_base
+#: model_terms:ir.ui.view,arch_db:sale.view_order_form
+msgctxt "sale order payment count"
+msgid "Payments"
+msgstr "付款"
+
+#. module: qing_base
+#: model_terms:ir.ui.view,arch_db:delivery.view_order_form_with_carrier
+msgid "Shipping"
+msgstr "运费"
+
+#. module: qing_base
+#: model:ir.model.fields,field_description:account.field_account_invoice_report__product_uom_id
+#: model:ir.model.fields,field_description:account.field_account_move_line__product_uom_id
+#: model_terms:ir.ui.view,arch_db:account.report_invoice_document
+#: model:ir.model.fields,field_description:analytic.field_account_analytic_line__product_uom_id
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__product_uom_id
+#: model:ir.model.fields,field_description:mrp.field_mrp_bom__uom_id
+#: model:ir.model.fields,field_description:mrp.field_mrp_bom_byproduct__uom_id
+#: model:ir.model.fields,field_description:mrp.field_mrp_bom_line__uom_id
+#: model:ir.model.fields,field_description:mrp.field_mrp_consumption_warning_line__uom_id
+#: model:ir.model.fields,field_description:mrp.field_mrp_production__uom_id
+#: model:ir.model.fields,field_description:mrp.field_mrp_production_split__uom_id
+#: model:ir.model.fields,field_description:mrp.field_mrp_unbuild__uom_id
+#: model:ir.model.fields,field_description:mrp.field_mrp_workcenter_capacity__uom_id
+#: model:ir.model.fields,field_description:mrp.field_mrp_workorder__uom_id
+#: model:ir.model.fields,field_description:mrp.field_stock_warn_insufficient_qty_unbuild__product_uom_name
+#: model_terms:ir.ui.view,arch_db:mrp.mrp_bom_line_view_search
+#: model_terms:ir.ui.view,arch_db:mrp.report_mrp_workorder
+#: model_terms:ir.ui.view,arch_db:mrp.view_mrp_bom_filter
+#: model:ir.model.fields,field_description:purchase.field_purchase_bill_line_match__product_uom_id
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__uom_id
+#: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition_line__uom_id
+#: model_terms:ir.ui.view,arch_db:purchase_requisition.report_purchaserequisition_document
+#: model:ir.model.fields,field_description:repair.field_repair_consumption_warning_line__uom_id
+#: model:ir.model.fields,field_description:repair.field_repair_order__uom_id
+#: model:ir.model.fields,field_description:repair.field_repair_service_line__uom_id
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__product_uom_id
+#: model:ir.model.fields,field_description:sale.field_sale_report__product_uom_id
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__product_uom_id
+msgid "Unit"
+msgstr "单位"

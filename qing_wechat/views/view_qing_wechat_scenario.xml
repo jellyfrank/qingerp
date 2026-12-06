@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_scenario_list" model="ir.ui.view">
+        <field name="name">qing.wechat.scenario.list</field>
+        <field name="model">qing.wechat.scenario</field>
+        <field name="arch" type="xml">
+            <list><field name="account_id"/><field name="event"/><field name="template_id"/><field name="active"/></list>
+        </field>
+    </record>
+    <record id="view_scenario_form" model="ir.ui.view">
+        <field name="name">qing.wechat.scenario.form</field>
+        <field name="model">qing.wechat.scenario</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_preview" string="Preview" type="object"/>
+                    <button name="action_send_test" string="Send test to me" type="object"/>
+                </header>
+                <sheet><group>
+                <field name="account_id"/><field name="event"/><field name="template_id"/><field name="active"/>
+                <field name="mapping_text" placeholder="thing1 = customer"/>
+            </group></sheet></form>
+        </field>
+    </record>
+    <record id="action_scenarios" model="ir.actions.act_window">
+        <field name="name">Notification Scenarios</field><field name="res_model">qing.wechat.scenario</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+    <menuitem id="menu_scenarios" name="Notification Scenarios" parent="menu_root" action="action_scenarios"
+              groups="qing_wechat.group_manager" sequence="26"/>
+</odoo>

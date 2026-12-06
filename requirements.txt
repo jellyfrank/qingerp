@@ -12,6 +12,9 @@ sf-sdk==2.1.0.0
 # Keep the TLS bindings compatible with the WeCom dependency chain.
 pyOpenSSL==26.4.0
 odoo-wechatpy==2.0.0.5
+optionaldict==0.1.2
+requests-pkcs12==1.27
+xmltodict==1.0.4
 websocket-client==1.9.2
 # PDF regression tests for repair portal.
 PyPDF2==2.12.1

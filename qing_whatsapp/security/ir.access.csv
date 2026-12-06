@@ -22,4 +22,5 @@ commerce_event_operator,commerce_event_operator,qing.whatsapp.commerce.event,qin
 commerce_event_manager,commerce_event_manager,qing.whatsapp.commerce.event,qing_whatsapp.group_manager,r,
 commerce_event_company,commerce_event_company,qing.whatsapp.commerce.event,,crud,"[('company_id', 'in', company_ids)]"
 compose_operator,compose_operator,qing.whatsapp.compose,qing_whatsapp.group_user,crud,"[('create_uid', '=', user.id)]"
+compose_authorization_manager,compose_authorization_manager,qing.whatsapp.compose.authorization,qing_whatsapp.group_manager,crud,"[('create_uid', '=', user.id)]"
 channel_whatsapp_boundary,WhatsApp channel access,discuss.channel,,crud,"['|', ('qing_conversation_id', '=', False), '&', ('qing_conversation_id.company_id', 'in', company_ids), ('qing_conversation_id.account_id.operator_ids', 'in', [user.id] if user.has_group('qing_whatsapp.group_user') else [])]"

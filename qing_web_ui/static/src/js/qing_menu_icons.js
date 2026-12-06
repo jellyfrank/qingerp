@@ -18,7 +18,7 @@ const groups = {
     folders: "sale.menu_product_categories purchase.menu_product_category_config_purchase stock.menu_product_category_config_stock account.menu_product_product_categories stock.menu_storage_categoty_config",
     tags: "sale.menu_product_pricelist_main purchase.menu_product_pricelist_action2_purchase crm.menu_crm_lead_categ project.menu_project_tags_act hr.menu_view_employee_category_form",
     ruler: "sale.uom_uom_menu_list purchase.menu_purchase_uom_form_action stock.menu_stock_uom_form_action",
-    chart: "sale.sale_menu_root sale.menu_reporting_sales account.menu_action_account_invoice_report_all crm.crm_opportunity_report_menu mrp.menu_mrp_workcenter_productivity_report hr_expense.menu_hr_expense_all_expenses",
+    chart: "sale.menu_reporting_sales account.menu_action_account_invoice_report_all crm.crm_opportunity_report_menu mrp.menu_mrp_workcenter_productivity_report hr_expense.menu_hr_expense_all_expenses",
     personChart: "sale.menu_reporting_salespeople hr_holidays.menu_hr_available_holidays_report_tree",
     boxChart: "sale.menu_reporting_product stock.stock_move_menu stock.menu_valuation",
     contactChart: "sale.menu_reporting_customer",
@@ -41,7 +41,7 @@ const groups = {
     replenish: "stock.menu_reordering_rules_replenish stock.menu_action_rules_form mrp.menu_procurement_compute_mrp",
     route: "stock.menu_routes_config stock.menu_putaway stock.menu_pickingtype",
     package: "stock.menu_package stock.menu_packaging_types",
-    invoice: "account.menu_finance account.menu_action_move_out_invoice_type hr_expense.menu_hr_expense_my_expenses_all",
+    invoice: "account.menu_action_move_out_invoice_type hr_expense.menu_hr_expense_my_expenses_all",
     refund: "account.menu_action_move_out_refund_type account.menu_action_move_in_refund_type",
     book: "account.menu_action_account_form account.menu_action_account_journal_form account.menu_action_account_moves_all account.menu_action_move_journal_line_form",
     percent: "account.menu_action_tax_form account.menu_action_tax_group",
@@ -80,19 +80,23 @@ const appIcons = {
     "calendar.mail_menu_calendar": "calendar",
     "mommy_wework.menu_mommy_wework_root": "chat",
     "qing_wework.menu_qing_wework_root": "chat",
+    "qing_whatsapp.menu_root": "whatsapp",
+    "qing_wechat.menu_root": "wechatOfficial",
     "qing_stock_barcode.menu_scan_root": "barcode",
     "qing_display.menu_qing_display": "display",
     "qing_display_pro.menu_display_pro": "display",
     "contacts.menu_contacts": "contact",
     "crm.crm_menu_root": "pipeline",
-    "sale.sale_menu_root": "chart",
+    // A hang tag: selling, kept apart from the reporting chart and plain tags.
+    "sale.sale_menu_root": "sales",
     "qing_channel.menu_channels_root": "link",
     "qing_rental.menu_rental_root": "key",
     "spreadsheet_dashboard.spreadsheet_dashboard_menu_root": "dashboard",
     "qing_spreadsheet.menu_spreadsheet": "spreadsheet",
     "qing_ai.menu_qing_ai_root": "star",
     "qing_knowledge.menu_knowledge_root": "book",
-    "account.menu_finance": "invoice",
+    // An account book with ¥: the finance app, apart from invoice menus.
+    "account.menu_finance": "finance",
     "purchase.menu_purchase_root": "purchase",
     "stock.menu_stock_root": "warehouse",
     "mrp.menu_mrp_root": "factory",
@@ -389,5 +393,5 @@ for (const [id, icon] of Object.entries({ ...appIcons, ...sectionIcons, ...techn
 
 export function menuIconHref(menu) {
     const icon = menuIcons.get(menu.xmlid || "", "paper");
-    return `/qing_web_ui/static/src/icons/menu.svg?v=13#${icon}`;
+    return `/qing_web_ui/static/src/icons/menu.svg?v=19#${icon}`;
 }

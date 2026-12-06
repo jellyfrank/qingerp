@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_account_list" model="ir.ui.view">
+        <field name="name">qing.wechat.account.list</field>
+        <field name="model">qing.wechat.account</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="app_id"/>
+                <field name="message_mode"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+</odoo>

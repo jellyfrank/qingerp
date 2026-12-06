@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_template_list" model="ir.ui.view">
+        <field name="name">qing.wechat.template.list</field>
+        <field name="model">qing.wechat.template</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/>
+                <field name="keys"/>
+                <field name="industry" optional="hide"/>
+                <field name="remote_uid" optional="hide"/>
+                <field name="account_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_qing_wechat_template_form" model="ir.ui.view">
+        <field name="name">qing.wechat.template.form</field>
+        <field name="model">qing.wechat.template</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <widget name="web_ribbon" title="Removed in WeChat" bg_color="text-bg-secondary" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="account_id" readonly="1"/>
+                            <field name="remote_uid"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="industry"/>
+                            <field name="keys"/>
+                        </group>
+                    </group>
+                    <group string="Content"><field name="content" nolabel="1" colspan="2"/></group>
+                    <group string="Example" invisible="not example"><field name="example" nolabel="1" colspan="2"/></group>
+                    <p class="text-muted">To send this template automatically, create an automation rule with the action "Send WeChat template message".</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_templates" model="ir.actions.act_window">
+        <field name="name">Template Messages</field>
+        <field name="res_model">qing.wechat.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No templates yet</p>
+            <p>Add templates in the WeChat Official Accounts Platform, then use "Synchronize templates" on the account.</p>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_templates" name="Template Messages" parent="qing_wechat.menu_configuration" action="action_templates" sequence="25"/>
+</odoo>

@@ -1,0 +1,26 @@
+<odoo noupdate="1">
+    <record id="cron_fetch_media" model="ir.cron">
+        <field name="name">WeChat: Download chat media</field>
+        <field name="model_id" ref="qing_wechat.model_qing_wechat_message"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_fetch_community_media()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="cron_process_inbound" model="ir.cron">
+        <field name="name">WeChat: Process received messages</field>
+        <field name="model_id" ref="model_qing_wechat_message"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_inbound()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="cron_send" model="ir.cron">
+        <field name="name">WeChat: Send queued messages</field>
+        <field name="model_id" ref="model_qing_wechat_message"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

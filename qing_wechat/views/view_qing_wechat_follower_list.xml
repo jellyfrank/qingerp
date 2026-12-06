@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_follower_list" model="ir.ui.view">
+        <field name="name">qing.wechat.follower.list</field>
+        <field name="model">qing.wechat.follower</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="display_name" string="Follower"/>
+                <field name="partner_id"/>
+                <field name="user_id" optional="show"/>
+                <field name="subscribed" widget="boolean_toggle" readonly="1"/>
+                <field name="subscribe_scene" optional="show"/>
+                <field name="subscribe_time" optional="show"/>
+                <field name="last_interaction" optional="show"/>
+                <field name="openid" optional="hide"/>
+                <field name="account_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_qing_wechat_follower_search" model="ir.ui.view">
+        <field name="name">qing.wechat.follower.search</field>
+        <field name="model">qing.wechat.follower</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="remark"/>
+                <field name="partner_id"/>
+                <field name="openid"/>
+                <field name="unionid"/>
+                <filter name="following" string="Following" domain="[('subscribed', '=', True)]"/>
+                <filter name="unfollowed" string="Unfollowed" domain="[('subscribed', '=', False)]"/>
+                <separator/>
+                <filter name="no_contact" string="Without contact" domain="[('partner_id', '=', False)]"/>
+                <filter name="bound" string="Bound to a user" domain="[('user_id', '!=', False)]"/>
+                <group>
+                    <filter name="group_scene" string="Source" context="{'group_by': 'subscribe_scene'}"/>
+                    <filter name="group_account" string="Official Account" context="{'group_by': 'account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

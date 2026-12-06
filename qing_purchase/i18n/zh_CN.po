@@ -52,3 +52,68 @@ msgstr "下单天数"
 #: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
 msgid "My"
 msgstr "我的"
+
+#. module: qing_purchase
+#. odoo-javascript
+#: code:addons/qing_purchase/static/src/js/purchase_history.js:0
+msgid "Purchase RFQ History"
+msgstr "历史询价"
+
+#. module: qing_purchase
+#. odoo-javascript
+#: code:addons/qing_purchase/static/src/js/purchase_history.js:0
+msgid "No other RFQs or purchase orders match this vendor, product, company and currency."
+msgstr "该供应商、产品、公司和币种下暂无其他询价单或采购订单。"
+
+#. module: qing_purchase
+#. odoo-python
+#: code:addons/qing_purchase/models/purchase_order_line.py:0
+msgid "You cannot view purchase history for this company."
+msgstr "您无权查看此公司的采购历史。"
+
+#. module: qing_purchase
+#. odoo-python
+#: code:addons/qing_purchase/models/purchase_order_line.py:0
+msgid "Draft RFQ"
+msgstr "草稿询价"
+
+#. module: qing_purchase
+#. odoo-python
+#: code:addons/qing_purchase/models/purchase_order_line.py:0
+msgid "Source Purchase Document"
+msgstr "来源采购单据"
+
+#. module: qing_purchase
+#. odoo-python
+#: code:addons/qing_purchase/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:qing_purchase.view_res_partner_form_purchase_history
+#: model_terms:ir.ui.view,arch_db:qing_purchase.view_purchase_history_list
+#: model_terms:ir.ui.view,arch_db:qing_purchase.view_purchase_history_search
+msgid "RFQ Details"
+msgstr "询价明细"
+
+#. module: qing_purchase
+#: model_terms:ir.ui.view,arch_db:qing_purchase.view_purchase_history_list
+#: model_terms:ir.ui.view,arch_db:qing_purchase.view_purchase_history_search
+msgid "Document Date"
+msgstr "单据日期"
+
+#. module: qing_purchase
+#: model:ir.model.fields,field_description:qing_purchase.field_purchase_order_line__qing_price_reduce_taxexcl
+msgid "Discounted Untaxed Unit Price"
+msgstr "折后未税单价"
+
+#. module: qing_purchase
+#: model_terms:ir.ui.view,arch_db:qing_purchase.view_purchase_history_list
+msgid "Open Document"
+msgstr "打开单据"
+
+#. module: qing_purchase
+#: model_terms:ir.ui.view,arch_db:qing_purchase.view_purchase_history_search
+msgid "Sent and Confirmed"
+msgstr "已发送和已确认"
+
+#. module: qing_purchase
+#: model_terms:ir.ui.view,arch_db:qing_purchase.view_purchase_history_search
+msgid "Draft RFQs"
+msgstr "草稿询价"

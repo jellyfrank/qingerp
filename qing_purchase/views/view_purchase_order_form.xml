@@ -11,6 +11,12 @@
                         class="oe_highlight"
                         invisible="state != 'purchase' or invoice_status != 'to invoice'"/>
             </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <widget name="qing_purchase_history" invisible="display_type" groups="purchase.group_purchase_user"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/kanban/templates//span[field[@name='price_unit']]" position="after">
+                <widget name="qing_purchase_history" groups="purchase.group_purchase_user"/>
+            </xpath>
         </field>
     </record>
 </odoo>

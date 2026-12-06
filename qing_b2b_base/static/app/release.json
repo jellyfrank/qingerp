@@ -1,16 +1,16 @@
 {
-  "version": "1.4.0",
+  "version": "1.6.1",
   "supportedApi": "1.x",
-  "sha256": "a488bdec04b8905508424ae9be65a089dd51ac549b35ef1cbb1ccee1fd0c1517",
+  "sha256": "049731720e7fc972b220225b80da20d4ebfac48d4b74c172de4715f3862d6ba8",
   "files": {
     "THIRD_PARTY_NOTICES.txt": "918508122c1c372463eb3ab0f74b70fd01027d066c9bcf0e83a155584e85e911",
     "assets/barlow-semi-condensed-latin-600-BkLiAYu4.woff2": "f158417e9207b5362f9b71a2fe779ce5bb836ad972f38445c3163af39d2c998d",
     "assets/bodoni-moda-latin-500-CtAcMono.woff2": "ec5b785abb85d087b5101a74671933b1bab5f96d9d85f868cc33964e69758748",
-    "assets/index-CCH-wxbj.css": "b2971754da7d3f5c9082bdffce8e97827b0fe3ce8d0f4afea066faad9c04d037",
-    "assets/index-CcvlCF71.js": "5201bc67dc9d6ca02c4bcf258d7845d2df1f89eeb81208b74ac81ec0b5120864",
+    "assets/index-C6eoD07V.js": "dd7ac1f7ead5743ee2a47c15ad0a2df0b25b7f7fe7cc3e073e6041c4dc7531d9",
+    "assets/index-nq7fLk_3.css": "c0340446c2551ffa0c98f33b5bcc90114da7eee2d203b746314a90c0f37e346c",
     "assets/jost-latin-400-q-RKOgPK.woff2": "f94cffda16515fbb1667a2662d6b46f5610a942fd02fe88d67ff98f776288962",
     "assets/jost-latin-500-41lBe9I9.woff2": "98dce4f076fe71a123a7cd44470e6f05e969cb6d7c9b2717766ad103e3597297",
     "assets/nunito-latin-800-Dz8SOQK_.woff2": "2363d3ed037283ebb961e8c4b4917e40a8bc8853cf9965cf1ea7b4daa1df630a",
-    "index.html": "8f12cbde43ce6a1f53a54f3d008f85c395b7f3432fffb6af4661cfff54cf97ca"
+    "index.html": "73db8c9a68ee82227e9dea4f470ec16d972da27f120b91cf1d8705055bc5ba46"
   }
 }

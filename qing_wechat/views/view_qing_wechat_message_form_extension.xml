@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_message_media_form" model="ir.ui.view">
+        <field name="name">qing.wechat.message.form.pro</field>
+        <field name="model">qing.wechat.message</field>
+        <field name="inherit_id" ref="qing_wechat.view_qing_wechat_message_form"/>
+        <field name="arch" type="xml">
+            <field name="media_uid" position="after">
+                <field name="attempt_count" invisible="not attempt_count"/>
+                <field name="attempt_log" invisible="not attempt_count"/>
+                <field name="media_state" invisible="not media_state"/>
+                <field name="attachment_id" invisible="not attachment_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

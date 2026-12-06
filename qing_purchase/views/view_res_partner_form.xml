@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_partner_form_purchase_history" model="ir.ui.view">
+        <field name="name">qing.res.partner.form.purchase.history</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="purchase.res_partner_view_purchase_buttons"/>
+        <field name="arch" type="xml">
+            <button name="%(purchase.act_res_partner_2_purchase_order)d" position="after">
+                <button name="action_qing_purchase_history" type="object"
+                        class="oe_stat_button" icon="format_list_bulleted" string="RFQ Details"
+                        groups="purchase.group_purchase_user"/>
+            </button>
+        </field>
+    </record>
+</odoo>

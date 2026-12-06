@@ -52,12 +52,18 @@ class ResUsers(models.Model):
         return auth_info
 
     @api.model
+    def _qing_login_log_types(self):
+        """Credential types recorded in the sign-in log; sign-in modules add their own."""
+        return {'password'}
+
+    @api.model
     def _qing_record_login(self, credential, user_id, failure_reason):
         """Record an interactive password sign-in in its own transaction.
 
         A failed attempt rolls the request back, so the log uses a separate cursor.
         """
-        if not request or credential.get('type') != 'password' or mommy_base_loaded(self.env):
+        if (not request or credential.get('type') not in self._qing_login_log_types()
+                or mommy_base_loaded(self.env)):
             return
         ip, country, city = request_ip_location(request)
         values = {

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_quotation_details_list" model="ir.ui.view">
+        <field name="name">qing.sale.order.line.quotation.details.list</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Quotation Details" create="0" edit="0" delete="0" type="object" action="action_qing_open_quotation_document"
+                  default_order="qing_quotation_document_date desc,id desc">
+                <field name="qing_quotation_document_date"/>
+                <field name="order_id"/>
+                <field name="order_partner_id"/>
+                <field name="product_id"/>
+                <field name="name" optional="hide"/>
+                <field name="product_uom_qty"/>
+                <field name="product_uom_id"/>
+                <field name="price_unit"/>
+                <field name="discount"/>
+                <field name="price_reduce_taxexcl" string="Discounted Untaxed Unit Price" widget="monetary"/>
+                <field name="currency_id" optional="show"/>
+                <field name="state" widget="badge" decoration-primary="state == 'sent'"
+                       decoration-success="state == 'sale'" decoration-info="state == 'draft'"/>
+                <button name="action_qing_open_quotation_document" type="object"
+                        string="Open Document" icon="open_in_new"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_quotation_details_search" model="ir.ui.view">
+        <field name="name">qing.sale.order.line.quotation.details.search</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Quotation Details">
+                <field name="product_id"/>
+                <field name="order_id"/>
+                <field name="order_partner_id"/>
+                <field name="currency_id"/>
+                <separator/>
+                <filter name="issued" string="Sent and Confirmed" domain="[('state', 'in', ['sent', 'sale'])]"/>
+                <filter name="drafts" string="Draft Quotations" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter name="document_date" string="Document Date"
+                        date="qing_quotation_document_date"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_quotation_details" model="ir.actions.act_window">
+        <field name="name">Quotation Details</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_quotation_details_list"/>
+        <field name="search_view_id" ref="view_quotation_details_search"/>
+        <field name="context">{}</field>
+        <field name="group_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+</odoo>

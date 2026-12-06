@@ -1,0 +1,700 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* qing_whatsapp_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "%(customer)s, please pay quotation %(order)s here: %(url)s"
+msgstr "%(customer)s，您可通过此链接支付报价单 %(order)s：%(url)s"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid ""
+"%(customer)s, quotation %(order)s: %(total)s. View your quotation: %(url)s"
+msgstr "%(customer)s，报价单 %(order)s 金额为 %(total)s。查看报价：%(url)s"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.constraint,message:qing_whatsapp_sale.constraint_res_partner_qing_whatsapp_cart_contact_unique
+msgid ""
+"A WhatsApp cart contact already exists for this number in this company."
+msgstr "该公司已为此号码建立 WhatsApp 购物车联系人。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/sale_order.py:0
+msgid "A cancelled quotation cannot be sent."
+msgstr "已取消的报价单不能发送。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "A cart item has no product code."
+msgstr "有一项购物车商品缺少商品编码。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "Assign a cart quotation salesperson on the WhatsApp account first."
+msgstr "请先在 WhatsApp 账号上指定购物车报价销售员。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,help:qing_whatsapp_sale.field_qing_whatsapp_account__cart_salesperson_id
+msgid ""
+"Assign a salesperson to create quotation drafts from this catalog. Leave "
+"empty to disable."
+msgstr "为此商品目录指定销售员后，收到购物车时将自动生成报价草稿。留空可停用。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields.selection,name:qing_whatsapp_sale.selection__qing_whatsapp_template_variable__component__body
+msgid "Body"
+msgstr "正文"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_account__cart_salesperson_id
+msgid "Cart Quotation Salesperson"
+msgstr "购物车报价销售员"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_account.py:0
+msgid "Choose an active WhatsApp operator with Sales access in this company."
+msgstr "请选择有本公司销售权限的在职 WhatsApp 操作员。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Choose an approved template with a document header for this quotation."
+msgstr "请为此报价单选择带文档页眉的已审核模板。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields.selection,name:qing_whatsapp_sale.selection__qing_whatsapp_template_variable__source__company
+msgid "Company name"
+msgstr "公司名称"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__component
+msgid "Component"
+msgstr "组件"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Configure a sales field mapping for every template placeholder."
+msgstr "请为每个模板占位符配置销售字段映射。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,name:qing_whatsapp_sale.model_res_partner
+msgid "Contact"
+msgstr "联系人"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,website_form_label:qing_whatsapp_sale.model_res_partner
+msgid "Create a Customer"
+msgstr "创建客户"
+
+#. module: qing_whatsapp_sale
+#: model:ir.module.module,description:base.module_qing_whatsapp_sale
+msgid ""
+"Create quotations from WhatsApp conversations and send quotation and order "
+"links."
+msgstr "从 WhatsApp 会话创建报价单，并发送报价单与订单链接。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields.selection,name:qing_whatsapp_sale.selection__qing_whatsapp_template_variable__source__currency
+msgid "Currency"
+msgstr "币种"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields.selection,name:qing_whatsapp_sale.selection__qing_whatsapp_template_variable__source__customer
+msgid "Customer name"
+msgstr "客户名称"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_sale_order__qing_whatsapp_bound
+msgid "Customer on WhatsApp"
+msgstr "客户已绑定 WhatsApp"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_account__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_commerce_event__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_compose__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_conversation__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_message__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_res_partner__display_name
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_sale_order__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.constraint,message:qing_whatsapp_sale.constraint_qing_whatsapp_template_variable_slot_unique
+msgid "Each placeholder needs one mapping."
+msgstr "每个占位符需要一个映射。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_account.py:0
+msgid "Enter the Meta catalog ID to enable cart quotations."
+msgstr "请填写 Meta 商品目录 ID，以启用购物车报价。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Generate the quotation preview before sending."
+msgstr "发送前请先生成报价单预览。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_account__id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_commerce_event__id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_compose__id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_conversation__id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_message__id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template__id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_res_partner__id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Include the quotation payment link or use an approved template."
+msgstr "请保留报价付款链接，或使用已获批准的模板。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "Invalid quantity for product %s."
+msgstr "商品 %s 的数量无效。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_conversation.py:0
+msgid "Link a customer contact before creating a quotation."
+msgstr "创建报价单前请先关联客户联系人。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "Link an active customer whose phone matches this conversation."
+msgstr "请关联一位已启用且电话号码与会话一致的客户。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "Link the correct customer to this conversation before retrying."
+msgstr "请先给会话关联正确客户，再重试。"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_conversation_form
+msgid "New quotation"
+msgstr "新建报价单"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "Only pending WhatsApp carts can be retried."
+msgstr "仅可重试待处理的 WhatsApp 购物车。"
+
+#. module: qing_whatsapp_sale
+#. odoo-javascript
+#: code:addons/qing_whatsapp_sale/static/src/js/header_labels.js:0
+msgid "Open chat"
+msgstr "打开对话"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields.selection,name:qing_whatsapp_sale.selection__qing_whatsapp_template_variable__source__portal_url
+msgid "Order portal URL"
+msgstr "订单门户链接"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__position
+msgid "Position"
+msgstr "位置"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "Product %s must match one active sellable SKU in this company."
+msgstr "商品 %s 必须唯一匹配本公司一项已启用的可销售商品。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_sale_order__qing_conversation_id
+msgid "Qing Conversation"
+msgstr "Qing 会话"
+
+#. module: qing_whatsapp_sale
+#: model:ir.module.module,shortdesc:base.module_qing_whatsapp_sale
+msgid "Qing WhatsApp Sales"
+msgstr "Qing WhatsApp 销售"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_res_partner__qing_whatsapp_cart_number
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_res_users__qing_whatsapp_cart_number
+msgid "Qing Whatsapp Cart Number"
+msgstr "WhatsApp 购物车号码"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_commerce_event__quotation_issue
+msgid "Quotation Issue"
+msgstr "报价异常"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields.selection,name:qing_whatsapp_sale.selection__qing_whatsapp_template_variable__source__order
+msgid "Quotation number"
+msgstr "报价单号"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_conversation_form
+msgid "Quotations"
+msgstr "报价单"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "Quotations from WhatsApp carts are turned off."
+msgstr "已关闭从 WhatsApp 购物车生成报价单。"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_compose_form
+msgid "Refresh preview"
+msgstr "刷新预览"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/sale_order.py:0
+msgid ""
+"Reply through the WhatsApp conversation linked to this quotation. It belongs"
+" to another customer or to an account you do not send from."
+msgstr "请通过此报价单已关联的 WhatsApp 会话回复。该会话属于其他客户，或所在账户不是由您负责发送。"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_whatsapp_commerce_event_form
+msgid "Retry Quotation"
+msgstr "重试生成报价"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_commerce_event__sale_order_id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_compose__sale_order_id
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_conversation__sale_order_ids
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_message__sale_order_id
+msgid "Sale Order"
+msgstr "销售单"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_compose__sale_payment_link
+msgid "Sale Payment Link"
+msgstr "报价付款链接"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_compose__sale_snapshot_at
+msgid "Sale Snapshot At"
+msgstr "销售快照时间"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_compose__sale_snapshot_hash
+msgid "Sale Snapshot Hash"
+msgstr "销售快照哈希"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,name:qing_whatsapp_sale.model_sale_order
+msgid "Sales Order"
+msgstr "销售订单"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_template_form
+msgid "Sales field mapping"
+msgstr "销售字段映射"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template__sale_variable_ids
+msgid "Sales variables"
+msgstr "销售变量"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Select a template for this account."
+msgstr "请选择此账号的模板。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Select an approved template with a quotation payment link."
+msgstr "请选择含报价付款链接的已获批准模板。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,name:qing_whatsapp_sale.model_qing_whatsapp_compose
+msgid "Send WhatsApp Message"
+msgstr "发送 WhatsApp 消息"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_sale_order_form
+msgid "Send WhatsApp payment link"
+msgstr "通过 WhatsApp 发送付款链接"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_sale_order_form
+msgid "Send WhatsApp quotation"
+msgstr "通过 WhatsApp 发送报价"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/sale_order.py:0
+msgid "Send a WhatsApp quotation first."
+msgstr "请先通过 WhatsApp 发送报价单。"
+
+#. module: qing_whatsapp_sale
+#. odoo-javascript
+#: code:addons/qing_whatsapp_sale/static/src/js/header_labels.js:0
+msgid "Send payment link"
+msgstr "发送付款链接"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/sale_order.py:0
+msgid "Send payment link by WhatsApp"
+msgstr "通过 WhatsApp 发送付款链接"
+
+#. module: qing_whatsapp_sale
+#. odoo-javascript
+#: code:addons/qing_whatsapp_sale/static/src/js/header_labels.js:0
+msgid "Send quotation"
+msgstr "发送报价"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/sale_order.py:0
+msgid "Send quotation by WhatsApp"
+msgstr "通过 WhatsApp 发送报价"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Send the quotation as a PDF or an approved document template."
+msgstr "请以 PDF 或已审核的文档模板发送报价单。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__source
+msgid "Source"
+msgstr "来源"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_template_variable__template_id
+msgid "Template"
+msgstr "模板"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields.selection,name:qing_whatsapp_sale.selection__qing_whatsapp_template_variable__component__header
+msgid "Text header"
+msgstr "文本页眉"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "The account needs an active cart quotation salesperson."
+msgstr "该账号需要指定一位有效的购物车报价销售员。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "The cart contains an invalid item."
+msgstr "购物车里有一项商品无效。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "The cart contains no products."
+msgstr "购物车没有商品。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "The cart currency differs from the customer’s quotation currency."
+msgstr "购物车币种与客户报价币种不一致。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "The cart does not belong to the catalog configured for this account."
+msgstr "购物车来自其他商品目录，请核对账号的目录设置。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "The cart exceeds 99 units for product %s."
+msgstr "购物车中商品 %s 的数量超过 99 件。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,help:qing_whatsapp_sale.field_sale_order__qing_whatsapp_bound
+msgid ""
+"The customer is linked to a WhatsApp conversation you can send this "
+"quotation through."
+msgstr "客户已关联到您可发送的 WhatsApp 会话，可通过该会话发送此报价单。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "The quotation changed. Refresh the PDF and review it before sending."
+msgstr "报价单已变更，请刷新 PDF 并核对后再发送。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_message.py:0
+msgid "The quotation company or recipient changed. Queue a new message."
+msgstr "报价单的公司或收件人已变更，请重新排队发送。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/sale_order.py:0
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid ""
+"The quotation must be sent through a WhatsApp conversation linked to its "
+"customer."
+msgstr "报价单只能通过已关联该客户的 WhatsApp 会话发送。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "The selected conversation does not match the quotation recipient."
+msgstr "所选会话与报价单收件人不一致。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid "This cart is already being processed. Try again shortly."
+msgstr "购物车正在处理，请稍后重试。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_commerce_event.py:0
+msgid ""
+"This customer hides their phone number. Link a customer to the conversation "
+"first."
+msgstr "该客户隐藏了电话号码，请先为会话关联客户。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/sale_order.py:0
+msgid ""
+"This customer is not linked to a WhatsApp conversation you can send from. "
+"Start a WhatsApp chat from the button next to their phone number, or link "
+"the contact in the conversation."
+msgstr ""
+"该客户尚未绑定您可发送的 WhatsApp 会话。请先点联系人电话旁的 WhatsApp 按钮发起会话，或在 WhatsApp 会话中关联该联系人。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/sale_order.py:0
+msgid "This quotation does not currently require an online payment."
+msgstr "此报价单当前无需在线付款。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid ""
+"This template maps fields that only automatic order updates can fill. Choose"
+" another template."
+msgstr "此模板映射了只有自动订单通知才能填写的字段，请选择其他模板。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields.selection,name:qing_whatsapp_sale.selection__qing_whatsapp_template_variable__source__total
+msgid "Total amount"
+msgstr "总金额"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Use Refresh quotation to replace the generated PDF."
+msgstr "请使用“刷新报价单”替换已生成的 PDF。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/whatsapp_template_variable.py:0
+msgid "Use a positive placeholder number; text headers have one placeholder."
+msgstr "占位符编号须为正数；文本页眉只有一个占位符。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,name:qing_whatsapp_sale.model_qing_whatsapp_account
+msgid "WhatsApp Account"
+msgstr "WhatsApp 账户"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,name:qing_whatsapp_sale.model_qing_whatsapp_commerce_event
+msgid "WhatsApp Commerce Event"
+msgstr "WhatsApp 商城事件"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,name:qing_whatsapp_sale.model_qing_whatsapp_conversation
+msgid "WhatsApp Conversation"
+msgstr "WhatsApp 客户会话"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,name:qing_whatsapp_sale.model_qing_whatsapp_message
+msgid "WhatsApp Message"
+msgstr "WhatsApp 消息"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,name:qing_whatsapp_sale.model_qing_whatsapp_template_variable
+msgid "WhatsApp Sales Template Variable"
+msgstr "WhatsApp 销售模板变量"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model,name:qing_whatsapp_sale.model_qing_whatsapp_template
+msgid "WhatsApp Template"
+msgstr "WhatsApp 模板"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_sale_order_form
+msgid "WhatsApp chat"
+msgstr "WhatsApp 对话"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/sale_order.py:0
+msgid "WhatsApp operator access is required."
+msgstr "需要 WhatsApp 操作员权限。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "WhatsApp payment link queued for %s."
+msgstr "发给 %s 的 WhatsApp 付款链接已加入发送队列。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "WhatsApp quotation queued for %s."
+msgstr "发给 %s 的 WhatsApp 报价已加入发送队列。"
+
+#. module: qing_whatsapp_sale
+#: model:ir.module.module,summary:base.module_qing_whatsapp_sale
+msgid "通过 WhatsApp 发送报价单与订单链接"
+msgstr "通过 WhatsApp 发送报价单与订单链接"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_account_move_form_whatsapp
+msgid "Send via WhatsApp"
+msgstr "通过 WhatsApp 发送"
+
+#. module: qing_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:qing_whatsapp_sale.view_compose_form
+msgid "Preview Invoice PDF"
+msgstr "预览发票 PDF"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields,field_description:qing_whatsapp_sale.field_qing_whatsapp_compose__invoice_id
+msgid "Customer Invoice"
+msgstr "客户发票"
+
+#. module: qing_whatsapp_sale
+#: model:ir.model.fields.selection,name:qing_whatsapp_sale.selection__qing_whatsapp_template_variable__source__customer_company
+msgid "Customer Company Name"
+msgstr "客户公司名称"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/account_move.py:0
+msgid "Send Invoice via WhatsApp"
+msgstr "通过 WhatsApp 发送发票"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/account_move.py:0
+msgid "Only posted customer invoices can be sent by WhatsApp."
+msgstr "只有已过账的客户发票可以通过 WhatsApp 发送。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/account_move.py:0
+msgid ""
+"The invoice customer or WhatsApp conversation changed. Open a new preview."
+msgstr "发票客户或 WhatsApp 会话已变更，请重新打开发票发送窗口。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/models/account_move.py:0
+msgid ""
+"Link this customer to a WhatsApp conversation you can send from before "
+"sending the invoice."
+msgstr "请先将该客户关联到您有权发送消息的 WhatsApp 会话。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "The selected conversation does not match the invoice recipient."
+msgstr "所选 WhatsApp 会话与发票收件人不一致。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Please find invoice %s attached."
+msgstr "请查收随附的发票 %s。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "The invoice or its PDF changed. Open a new preview before sending."
+msgstr "发票或 PDF 已变更，请重新打开发票发送窗口并核对。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Send the invoice as a PDF or an approved document template."
+msgstr "请选择文档或已获批的文档模板来发送发票。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Choose an approved template with a document header for this invoice."
+msgstr "请选择带文档页眉的已获批模板来发送这张发票。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Generate the invoice PDF from the invoice before sending."
+msgstr "请从发票发起发送，由系统生成发票 PDF。"
+
+#. module: qing_whatsapp_sale
+#. odoo-python
+#: code:addons/qing_whatsapp_sale/wizard/whatsapp_compose.py:0
+msgid "Open the invoice preview to replace its PDF."
+msgstr "请重新打开预览以更新发票 PDF。"

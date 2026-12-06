@@ -40,7 +40,7 @@
             </button>
         </xpath>
         <xpath expr="//nav[hasclass('o_main_navbar')]" position="after">
-            <aside t-if="!this.ui.isSmall" class="o_qing_sidebar" aria-label="Application navigation">
+            <aside t-if="!this.ui.isSmall" class="o_qing_sidebar" t-att-class="{'o_qing_sidebar--collapsed': this.qingSidebarCollapsed}" aria-label="Application navigation">
                 <div class="o_qing_sidebar__brand">
                     <!-- The company name heads the sidebar and folds it; the top-bar
                          launcher button opens applications. -->

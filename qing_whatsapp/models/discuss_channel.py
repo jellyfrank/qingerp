@@ -3,11 +3,17 @@ import re
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
-from odoo.tools import html2plaintext
+from odoo.tools import file_open, html2plaintext
+from odoo.tools.binary import BinaryBytes
 
 
 class DiscussChannel(models.Model):
     _inherit = 'discuss.channel'
+
+    @api.model
+    def _qing_whatsapp_avatar(self):
+        with file_open('qing_whatsapp/static/description/images/whatsapp-logo.png', 'rb') as icon_file:
+            return BinaryBytes(icon_file.read())
 
     def _qing_post_message(self, message):
         """Private transport mirror; never use a client-controlled context bypass."""
@@ -24,7 +30,7 @@ class DiscussChannel(models.Model):
         elif message.direction == 'out' and message.kind in ('document', 'image', 'video', 'audio'):
             body = message.payload.get(message.kind, {}).get('caption') or message.attachment_id.name or message.kind
         if message.direction == 'in' and not author:
-            body = '%s: %s' % (message.conversation_id.number, body)
+            body = '%s: %s' % (message.conversation_id.number or message.conversation_id.name, body)
         return super(DiscussChannel, self.sudo()).message_post(
             body=escape(body), message_type='comment', subtype_xmlid='mail.mt_comment',
             author_id=author.id or False, attachment_ids=message.attachment_id.ids)

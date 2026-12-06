@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: qing_base
+#: model:ir.ui.menu,name:base.menu_management
+#: model:ir.ui.menu,name:qing_base.menu_that_does_not_exist
+msgid "Apps"
+msgstr "应用（测试更正）"

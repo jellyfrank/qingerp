@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_message_list" model="ir.ui.view">
+        <field name="name">qing.wechat.message.list</field>
+        <field name="model">qing.wechat.message</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state == 'failed'" decoration-muted="direction == 'out'">
+                <field name="message_time"/>
+                <field name="follower_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="direction"/>
+                <field name="msg_type"/>
+                <field name="event" optional="hide"/>
+                <field name="content"/>
+                <field name="reply_rule_id" optional="hide"/>
+                <field name="state" optional="hide"/>
+                <field name="account_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_qing_wechat_message_search" model="ir.ui.view">
+        <field name="name">qing.wechat.message.search</field>
+        <field name="model">qing.wechat.message</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="content"/>
+                <field name="follower_id"/>
+                <field name="partner_id"/>
+                <filter name="received" string="Received" domain="[('direction', '=', 'in')]"/>
+                <filter name="sent" string="Sent" domain="[('direction', '=', 'out')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter name="not_event" string="Messages only" domain="[('msg_type', '!=', 'event')]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'msg_type'}"/>
+                    <filter name="group_follower" string="Follower" context="{'group_by': 'follower_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -48,6 +48,16 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//group[@name='order_details']/field[@name='currency_id']" position="after">
+                <field name="company_id" invisible="1" groups="!base.group_multi_company"/>
+            </xpath>
+            <xpath expr="//list[@name='sol_list']/column[@name='price_unit']" position="after">
+                <widget name="qing_quotation_history" invisible="display_type"
+                        groups="sales_team.group_sale_salesman"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/kanban/templates//main" position="inside">
+                <widget name="qing_quotation_history" groups="sales_team.group_sale_salesman"/>
+            </xpath>
             <xpath expr="//page[@name='other_information']//group[@name='sales_person']" position="inside">
                 <field name="qing_payment_status" widget="badge" readonly="1"/>
                 <field name="qing_received_amount" readonly="1"/>

@@ -336,6 +336,8 @@ label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
   min-height: 68px;
 }
 .order-detail { display: grid; gap: 14px; padding-bottom: 16px; }
+/* A linked order has no View button: its total takes the last column. */
+.order-head { grid-template-columns: minmax(0, 1fr) auto; }
 .order-main { display: grid; gap: 4px; min-width: 0; }
 .order-row strong { font-size: 18px; }
 .order-main small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
@@ -365,6 +367,7 @@ label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
 .facts dt:nth-last-of-type(1), .facts dd:nth-last-of-type(1) { border-bottom: 0; }
 .card { display: grid; gap: 10px; padding: 16px; }
 .card-title { margin: 0; font-size: 13px; color: var(--muted); }
+.whatsapp .van-button { justify-self: start; }
 .card > strong { font-size: 17px; }
 .pill {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;

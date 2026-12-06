@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_reply_rule_list" model="ir.ui.view">
+        <field name="name">qing.wechat.reply.rule.list</field>
+        <field name="model">qing.wechat.reply.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="trigger"/>
+                <field name="keyword"/>
+                <field name="match_mode" optional="show"/>
+                <field name="reply_text"/>
+                <field name="account_id" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+</odoo>

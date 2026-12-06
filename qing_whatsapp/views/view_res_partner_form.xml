@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<odoo>
+    <record id="view_res_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.qing.whatsapp</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <!-- Apps order their contact buttons by view priority (CRM 1, Sales 3, Invoicing 5, ...) and the
+             form folds the last ones into the More menu. This button comes second: it is the only way
+             to reach a customer who hides their phone number. -->
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" type="object" name="action_qing_whatsapp" icon="oi_whatsapp"
+                        groups="qing_whatsapp.group_user" invisible="not qing_whatsapp_conversation_count">
+                    <field name="qing_whatsapp_conversation_count" widget="statinfo" string="WhatsApp"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

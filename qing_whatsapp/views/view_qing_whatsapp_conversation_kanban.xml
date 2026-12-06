@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<odoo>
+    <record id="view_qing_whatsapp_conversation_kanban" model="ir.ui.view">
+        <field name="name">qing.whatsapp.conversation.kanban</field>
+        <field name="model">qing.whatsapp.conversation</field>
+        <field name="arch" type="xml">
+            <kanban create="0" class="o_qing_whatsapp_conversation_kanban">
+                <field name="window_open"/>
+                <templates>
+                    <t t-name="card" class="flex-row gap-3">
+                        <aside class="o_qing_whatsapp_kanban_avatar flex-shrink-0">
+                            <t t-if="record.partner_id.raw_value">
+                                <field name="partner_id" widget="image" class="m-0"
+                                       options="{'preview_image': 'avatar_128', 'img_class': 'rounded border object-fit-cover'}"/>
+                            </t>
+                            <span t-else="" class="o_qing_whatsapp_kanban_placeholder rounded border">
+                                <i class="oi oi-filled" data-icon="oi_whatsapp" role="img" title="WhatsApp"/>
+                            </span>
+                        </aside>
+                        <main class="min-w-0 gap-1">
+                            <div class="d-flex align-items-start gap-2">
+                                <div class="flex-grow-1 min-w-0 fw-bold text-truncate">
+                                    <field name="partner_id" invisible="not partner_id"/>
+                                    <field name="name" invisible="partner_id"/>
+                                </div>
+                                <field name="state" widget="badge"
+                                       decoration-success="state == 'open'" decoration-muted="state == 'closed'"/>
+                            </div>
+                            <div class="text-muted text-truncate" invisible="not number">
+                                <i class="oi oi-fw oi-filled me-1" data-icon="phone" title="Number"/>
+                                <field name="number"/>
+                            </div>
+                            <div class="text-muted small text-truncate"><field name="account_id"/></div>
+                            <footer class="align-items-center pt-1">
+                                <span t-if="record.window_open.raw_value" class="small text-success"
+                                      title="The customer wrote in the last 24 hours, so you can reply freely.">Can reply</span>
+                                <span t-else="" class="small text-muted"
+                                      title="Until the customer writes again, WhatsApp only delivers an approved template.">Template only</span>
+                                <field name="owner_id" widget="many2one_avatar_user" class="ms-auto"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

@@ -8,3 +8,5 @@ from . import whatsapp_event
 from . import whatsapp_commerce_event
 from . import discuss_channel
 from . import discuss_channel_member
+from . import ir_http
+from . import res_partner

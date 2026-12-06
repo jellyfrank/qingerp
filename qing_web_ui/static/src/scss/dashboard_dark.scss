@@ -45,3 +45,32 @@
         }
     }
 }
+
+// The native purchase dashboard paints its cards with Bootstrap's light fills
+// (*-subtle, bg-200) and *-emphasis text, compiled for light mode. In Qing dark
+// the state cards glared and the KPI cards (OTD, days to order) were light text
+// on a light fill. Tint the theme surface per state instead; the glass theme
+// has its own rules for the same cards.
+.o_qing_web_ui.o_qing_ui--dark:not(.o_qing_glass) .o_purchase_dashboard {
+    color: var(--o-qing-text);
+
+    .purchase-dashboard-card {
+        --qing-purchase-tone: var(--o-qing-text-soft);
+        --qing-purchase-fill: var(--o-qing-surface-weak);
+        background-color: var(--qing-purchase-fill) !important;
+        color: color-mix(in srgb, var(--qing-purchase-tone) 55%, var(--o-qing-text)) !important;
+        border: 1px solid color-mix(in srgb, var(--qing-purchase-tone) 22%, var(--o-qing-border)) !important;
+        font-variant-numeric: tabular-nums;
+
+        &.bg-info-subtle { --qing-purchase-tone: var(--o-qing-info-text); }
+        &:is(.bg-warning-subtle, .btn-warning) { --qing-purchase-tone: var(--o-qing-warning); }
+        &.bg-danger-subtle { --qing-purchase-tone: var(--o-qing-danger); }
+        &:is(.bg-info-subtle, .bg-warning-subtle, .btn-warning, .bg-danger-subtle) {
+            --qing-purchase-fill: color-mix(in srgb, var(--qing-purchase-tone) 14%, var(--o-qing-surface));
+        }
+
+        &.btn:is(:hover, :focus-visible) {
+            --qing-purchase-fill: color-mix(in srgb, var(--qing-purchase-tone) 24%, var(--o-qing-surface));
+        }
+    }
+}

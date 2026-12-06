@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_wechat_message_form" model="ir.ui.view">
+        <field name="name">qing.wechat.message.form</field>
+        <field name="model">qing.wechat.message</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="follower_id"/>
+                            <field name="partner_id"/>
+                            <field name="direction"/>
+                            <field name="msg_type"/>
+                            <field name="message_time"/>
+                        </group>
+                        <group>
+                            <field name="event" invisible="not event"/>
+                            <field name="event_key" invisible="not event_key"/>
+                            <field name="media_uid" invisible="not media_uid"/>
+                            <field name="reply_rule_id" invisible="not reply_rule_id"/>
+                            <field name="author_id" invisible="not author_id"/>
+                            <field name="state"/>
+                            <field name="error" invisible="not error"/>
+                        </group>
+                    </group>
+                    <field name="content"/>
+                    <group groups="qing_wechat.group_manager" string="Raw callback" invisible="direction != 'in'">
+                        <field name="payload" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

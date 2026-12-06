@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="qing_base.PriceHistoryWidget">
+        <a t-if="this.canOpen" class="oi oi-fw cursor-pointer text-primary p-1" data-icon="history"
+           role="button" tabindex="0" t-att-aria-label="this.label" t-att-data-tooltip="this.label"
+           t-on-click.stop.prevent="this.open" t-on-keydown="this.onKeydown"/>
+    </t>
+
+    <t t-name="qing_base.PriceHistoryDialog">
+        <Dialog title="this.props.title" size="'lg'">
+            <div class="o_qing_quotation_history">
+                <p class="mb-2 fw-semibold">
+                    <t t-esc="this.props.history.product"/> · <t t-esc="this.props.history.currency"/>
+                </p>
+                <p t-if="!this.props.history.rows.length" class="text-muted mb-0" t-esc="this.props.emptyMessage"/>
+                <t t-else="">
+                    <t t-if="this.points.length">
+                        <h6 t-esc="this.chartLabel"/>
+                        <div class="position-relative mb-3" style="height: 12rem">
+                            <canvas t-ref="this.chart.ref" role="img" t-att-aria-label="this.chartLabel"/>
+                        </div>
+                    </t>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Document</th>
+                                    <th scope="col">Document Date</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col" class="text-end">Quantity</th>
+                                    <th scope="col">Unit</th>
+                                    <th scope="col" class="text-end">Unit Price</th>
+                                    <th scope="col" class="text-end">Discount</th>
+                                    <th scope="col" class="text-end">Comparable Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="this.props.history.rows" t-as="row" t-key="row.id">
+                                    <td>
+                                        <div class="d-inline-flex align-items-center gap-2">
+                                            <button type="button" class="btn btn-link p-0"
+                                                    t-on-click="() => this.openDocument(row.order_id)" t-esc="row.document"/>
+                                            <button type="button" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center p-1"
+                                                    t-att-aria-label="this.openDocumentLabel + ' ' + row.document"
+                                                    t-att-data-tooltip="this.openDocumentLabel"
+                                                    t-on-click="() => this.openDocumentInNewTab(row.order_id)">
+                                                <i class="oi" data-icon="open_in_new" aria-hidden="true"/>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td t-esc="this.date(row.date)"/>
+                                    <td t-esc="row.status"/>
+                                    <td class="text-end" t-esc="this.number(row.quantity)"/>
+                                    <td t-esc="row.unit"/>
+                                    <td class="text-end" t-esc="this.price(row.price_unit)"/>
+                                    <td class="text-end"><t t-esc="this.number(row.discount)"/>%</td>
+                                    <td class="text-end" t-esc="row.comparable_price === null ? '—' : this.price(row.comparable_price)"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p t-if="this.props.history.has_more" class="text-muted small mb-0">Showing the 50 most recent lines.</p>
+                </t>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
