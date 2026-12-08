@@ -82,6 +82,8 @@ const appIcons = {
     "qing_wework.menu_qing_wework_root": "chat",
     "qing_whatsapp.menu_root": "whatsapp",
     "qing_wechat.menu_root": "wechatOfficial",
+    // A cloud with a heartbeat: the hosted service that QingERP installs report to.
+    "qingerp_service_center.menu_service_center": "onlineService",
     "qing_stock_barcode.menu_scan_root": "barcode",
     "qing_display.menu_qing_display": "display",
     "qing_display_pro.menu_display_pro": "display",
@@ -393,5 +395,5 @@ for (const [id, icon] of Object.entries({ ...appIcons, ...sectionIcons, ...techn
 
 export function menuIconHref(menu) {
     const icon = menuIcons.get(menu.xmlid || "", "paper");
-    return `/qing_web_ui/static/src/icons/menu.svg?v=19#${icon}`;
+    return `/qing_web_ui/static/src/icons/menu.svg?v=20#${icon}`;
 }

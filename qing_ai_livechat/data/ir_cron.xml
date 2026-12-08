@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_qing_ai_livechat_answer" model="ir.cron">
+        <field name="name">Qing AI: Answer Live Chat Visitors</field>
+        <field name="model_id" ref="model_qing_ai_livechat_answer"/>
+        <field name="state">code</field>
+        <field name="code">model._process_pending()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_qing_ai_livechat_answer_2" model="ir.cron">
+        <field name="name">Qing AI: Answer Live Chat Visitors (2)</field>
+        <field name="model_id" ref="model_qing_ai_livechat_answer"/>
+        <field name="state">code</field>
+        <field name="code">model._process_pending()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_qing_ai_livechat_answer_3" model="ir.cron">
+        <field name="name">Qing AI: Answer Live Chat Visitors (3)</field>
+        <field name="model_id" ref="model_qing_ai_livechat_answer"/>
+        <field name="state">code</field>
+        <field name="code">model._process_pending()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_qing_ai_livechat_answer_4" model="ir.cron">
+        <field name="name">Qing AI: Answer Live Chat Visitors (4)</field>
+        <field name="model_id" ref="model_qing_ai_livechat_answer"/>
+        <field name="state">code</field>
+        <field name="code">model._process_pending()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

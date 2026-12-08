@@ -771,14 +771,16 @@ class QingAiConversation(models.Model):
 
     def _business_user_prompt(self, text, context_prompt):
         """Per-request data: time, record context, knowledge, transcript and the request."""
-        knowledge_sources = json.dumps(
-            self._ask_context(context_prompt).get('knowledge_sources') or [], ensure_ascii=False,
-        )[:6000]
+        request_context = self._ask_context(context_prompt)
+        knowledge_sources = json.dumps(request_context.get('knowledge_sources') or [], ensure_ascii=False)[:6000]
+        record_context = request_context.get('record_context')
+        if record_context is None:
+            record_context = self._context_excerpt()
         return (
             'Current UTC time: ' + str(fields.Datetime.now())
             + '\nUser timezone: ' + (self.env.context.get('tz') or self.env.user.tz or 'UTC')
             + '\nCurrent local date: ' + str(fields.Date.context_today(self))
-            + '\nRecord context: ' + (self._context_excerpt() or 'none')
+            + '\nRecord context: ' + (record_context or 'none')
             + '\nKnowledge sources: ' + knowledge_sources
             + '\nConversation so far, oldest first. Use it to resolve references such as "continue" or '
               '"use the defaults". Earlier query IDs may be reused for follow-up actions, but assistant '

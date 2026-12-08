@@ -3,7 +3,7 @@
     "name": "Qing Web UI",
     "summary": "Odoo 20.0 backend theme for a modern Qing-style workflow shell.",
     "description": 'Provide QingERP navigation, app menus and backend styling, with account-based appearance preferences and mobile layouts.',
-    "version": '20.0.1.0.152',
+    "version": '20.0.1.0.155',
     "category": "Web",
     "author": "Qingdao Ohm Network Technology Co., Ltd.",
     "website": "https://www.qingsolution.com",
@@ -15,6 +15,7 @@
     "data": [
         "views/assets.xml",
         "views/view_ir_module_module_action.xml",
+        "views/menu_apps.xml",
     ],
     "assets": {
         "web.assets_backend": [
@@ -59,6 +60,7 @@
             "qing_web_ui/static/src/js/qing_menu_icons_wework.js",
             "qing_web_ui/static/src/js/qing_menu_icons_whatsapp.js",
             "qing_web_ui/static/src/js/qing_menu_icons_wechat.js",
+            "qing_web_ui/static/src/js/qing_menu_icons_service.js",
             "qing_web_ui/static/src/js/qing_sidebar_motion.js",
             "qing_web_ui/static/src/js/qing_web_ui_navbar.js",
             "qing_web_ui/static/src/js/qing_debug_shortcut.js",

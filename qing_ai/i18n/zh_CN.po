@@ -1926,6 +1926,7 @@ msgstr "青云 AI 所有者"
 #. module: qing_ai
 #. odoo-javascript
 #: code:addons/qing_ai/static/src/xml/ai_systray.xml:0
+#: code:addons/qing_ai/static/src/xml/daily_assistant.xml:0
 msgid "Qing Assistant"
 msgstr "小青"
 
@@ -3189,3 +3190,9 @@ msgstr ""
 #: code:addons/qing_ai/models/qing_ai_tool.py:0
 msgid "review_state"
 msgstr ""
+
+#. module: qing_ai
+#. odoo-javascript
+#: code:addons/qing_ai/static/src/xml/daily_assistant.xml:0
+msgid "Close"
+msgstr "关闭"

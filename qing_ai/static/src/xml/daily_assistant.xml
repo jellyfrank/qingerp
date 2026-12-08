@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="qing_ai.DailyAssistant">
-        <div t-attf-class="o_qing_ai_assistant d-flex {{ this.compact ? 'o_qing_ai_assistant--compact' : 'h-100' }}"
+        <div t-attf-class="o_qing_ai_assistant d-flex {{ this.compact ? 'o_qing_ai_assistant--compact' : 'h-100' }} {{ this.props.conversationId ? 'o_qing_ai_assistant--record' : '' }}"
              t-att-role="this.compact ? 'dialog' : null" aria-label="Qing AI">
             <section t-if="this.compact &amp;&amp; this.state.view === 'list'"
                      class="o_qing_ai_compact_list d-flex flex-column flex-grow-1">
@@ -76,13 +76,15 @@
                   class="o_qing_ai_main d-flex flex-column flex-grow-1">
                 <header class="border-bottom p-3">
                     <div t-if="this.compact" class="o_qing_ai_compact_chat_header d-flex align-items-center gap-2">
-                        <button type="button" class="btn btn-light btn-sm" aria-label="Back to AI conversations"
+                        <button t-if="!this.props.conversationId" type="button" class="btn btn-light btn-sm" aria-label="Back to AI conversations"
                                 t-on-click="() => this.backToList()" t-att-disabled="this.state.busy">←</button>
                         <img t-if="this.state.conversation?.agent_avatar_url" class="o_qing_ai_agent_avatar"
                              t-att-src="this.state.conversation.agent_avatar_url" alt=""/>
                         <strong class="text-truncate flex-grow-1" t-esc="this.state.conversation?.name || 'Qing AI'"/>
                         <button type="button" class="btn btn-light btn-sm" title="Open full assistant"
                                 aria-label="Open full assistant" t-on-click="() => this.openFullAssistant()">↗</button>
+                        <button t-if="this.props.onClose" type="button" class="btn-close"
+                                aria-label="Close" t-on-click="this.props.onClose"/>
                     </div>
                     <div t-else="" class="d-flex align-items-center gap-2 mb-1">
                         <img t-if="this.state.conversation?.agent_avatar_url" class="o_qing_ai_agent_avatar"
@@ -113,7 +115,10 @@
                             <div class="o_qing_ai_message mb-3" t-att-class="message.role === 'user' ? 'o_qing_ai_user' : 'o_qing_ai_reply'">
                                 <div class="small fw-semibold mb-1" t-if="message.role === 'user'">You</div>
                                 <div class="small fw-semibold mb-1" t-elif="message.role === 'error'">Request error</div>
-                                <div class="small fw-semibold mb-1" t-else="">Qing AI</div>
+                                <div class="small fw-semibold mb-1" t-else="">
+                                    <t t-if="this.props.conversationId">Qing Assistant</t>
+                                    <t t-else="">Qing AI</t>
+                                </div>
                                 <div t-if="message.content_html"
                                      class="o_qing_ai_markdown" t-out="this.messageHtml(message)"/>
                                 <div t-else="" class="o_qing_ai_text" t-esc="message.content"/>
@@ -213,7 +218,7 @@
                                     </t>
                                 </select>
                             </label>
-                            <button t-if="this.state.conversation?.agent_id" type="button"
+                            <button t-if="this.state.conversation?.agent_id &amp;&amp; !this.props.conversationId" type="button"
                                     class="btn btn-outline-secondary btn-sm align-self-end"
                                     t-att-disabled="this.state.busy"
                                     t-on-click="() => this.openAgentInDiscuss()">

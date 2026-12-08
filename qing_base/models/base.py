@@ -26,6 +26,7 @@ EXCLUDED_AUDIT_MODELS = frozenset({
     'ir.module.module',
     'mail.followers',
     'mail.notification',
+    'mail.presence',
     'qing.audit.log',
     'qing.access.event',
     'qing.access.request',
@@ -354,7 +355,7 @@ class Base(models.AbstractModel):
         if not entries:
             return
         session_uid, source = self._qing_audit_actor()
-        company_id = self.env.company.id
+        company_id = self.env.company.id or None
         columns = (
             'model_name, record_id, operation, user_id, session_user_id, '
             'source, is_sudo, company_id, field_names, changes'

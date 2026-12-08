@@ -4,11 +4,14 @@
         <div class="o_qing_ai_systray d-flex align-items-center">
             <button type="button" class="o_qing_ai_trigger" title="Qing Assistant" aria-label="Chat with Qing Assistant"
                     t-on-click="() => this.openChat()">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19"
+                <!-- A smiling assistant face; the spark at its corner, in the accent color, marks it as AI. -->
+                <svg class="o_qing_ai_icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19"
                      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                      stroke-linejoin="round" aria-hidden="true">
-                    <path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/>
-                    <path d="m19 17 .7 2.3L22 20l-2.3.7L19 23l-.7-2.3L16 20l2.3-.7L19 17Z"/>
+                    <path d="M12 8H7.5a5 5 0 0 0-5 5v3a5 5 0 0 0 5 5h5a5 5 0 0 0 5-5v-2.2"/>
+                    <path d="M7.5 13.2v1.8M12.5 13.2v1.8"/>
+                    <path d="M8.2 17.6q1.8 1.2 3.6 0"/>
+                    <path class="o_qing_ai_spark" d="M18.6 1.6Q19.1 4.9 22.4 5.4Q19.1 5.9 18.6 9.2Q18.1 5.9 14.8 5.4Q18.1 4.9 18.6 1.6Z"/>
                 </svg>
             </button>
         </div>

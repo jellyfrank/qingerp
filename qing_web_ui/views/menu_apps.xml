@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="base.menu_apps" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="base.menu_administration"/>
+        <field name="sequence">1</field>
+        <field name="group_ids" eval="[Command.set([ref('base.group_system')])]"/>
+    </record>
+    <!-- Retain the former root as a fallback parent for related add-on menus. -->
+    <record id="base.menu_management" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="base.menu_apps"/>
+    </record>
+    <record id="base.menu_third_party" model="ir.ui.menu" forcecreate="0">
+        <field name="group_ids" eval="[Command.set([ref('base.group_no_one')])]"/>
+    </record>
+    <record id="base.menu_view_base_module_update" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="base.menu_apps"/>
+        <field name="group_ids" eval="[Command.set([ref('base.group_system')])]"/>
+    </record>
+    <record id="base.menu_view_base_module_upgrade" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="base.menu_apps"/>
+    </record>
+    <record id="base_import_module.menu_view_base_module_import" model="ir.ui.menu" forcecreate="0">
+        <field name="parent_id" ref="base.menu_apps"/>
+    </record>
+</odoo>

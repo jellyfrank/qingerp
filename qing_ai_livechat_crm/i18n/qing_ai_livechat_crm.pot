@@ -1,0 +1,79 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* qing_ai_livechat_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 02:57+0000\n"
+"PO-Revision-Date: 2026-12-07 02:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: qing_ai_livechat_crm
+#: model:ir.module.module,summary:base.module_qing_ai_livechat_crm
+msgid "Create leads from contact details left with the AI live chat agent"
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#: model:ir.model,name:qing_ai_livechat_crm.model_discuss_channel
+msgid "Discussion Channel"
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#: model:ir.model.fields,field_description:qing_ai_livechat_crm.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:qing_ai_livechat_crm.field_qing_ai_agent__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#: model:ir.model.fields,field_description:qing_ai_livechat_crm.field_discuss_channel__id
+#: model:ir.model.fields,field_description:qing_ai_livechat_crm.field_qing_ai_agent__id
+msgid "ID"
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#: model:ir.model.fields,field_description:qing_ai_livechat_crm.field_qing_ai_agent__livechat_crm_team_id
+msgid "Lead Sales Team"
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#: model:ir.model,name:qing_ai_livechat_crm.model_qing_ai_agent
+msgid "Qing AI Agent"
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#: model:ir.module.module,shortdesc:base.module_qing_ai_livechat_crm
+msgid "Qing AI Website Live Chat CRM"
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#: model:ir.model.fields,help:qing_ai_livechat_crm.field_qing_ai_agent__livechat_crm_team_id
+msgid ""
+"Sales team of leads created from contact details visitors leave with this "
+"agent."
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#. odoo-python
+#: code:addons/qing_ai_livechat_crm/models/discuss_channel.py:0
+msgid "Website chat: %s"
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#: model:ir.module.module,description:base.module_qing_ai_livechat_crm
+msgid ""
+"When no operator is online, contact details a visitor leaves with the AI "
+"agent become a CRM lead with the chat transcript."
+msgstr ""
+
+#. module: qing_ai_livechat_crm
+#. odoo-python
+#: code:addons/qing_ai_livechat_crm/models/discuss_channel.py:0
+msgid "livechat discussion"
+msgstr ""

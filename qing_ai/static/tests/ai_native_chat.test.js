@@ -80,6 +80,15 @@ test("the navbar AI button opens the existing chat with the assistant bot", asyn
     expect(chats).toEqual([channelId]);
 });
 
+test("the navbar AI button shows the assistant face with an accent spark", async () => {
+    await startServer();
+    await start();
+    expect(".o_qing_ai_trigger svg.o_qing_ai_icon").toHaveCount(1);
+    expect(".o_qing_ai_trigger svg path").toHaveCount(4);
+    expect(".o_qing_ai_trigger .o_qing_ai_spark").toHaveCount(1);
+    expect(".o_qing_ai_trigger").toHaveAttribute("aria-label", "Chat with Qing Assistant");
+});
+
 test("the navbar AI button creates the bot chat when it does not exist yet", async () => {
     const pyEnv = await startServer();
     await start();

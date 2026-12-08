@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_ai_livechat_try_form" model="ir.ui.view">
+        <field name="name">qing.ai.livechat.try.form</field>
+        <field name="model">qing.ai.livechat.try</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="agent_id" options="{'no_create': True}"/>
+                    <field name="public_space_names"/>
+                    <field name="question" placeholder="e.g. How long does delivery take?"/>
+                </group>
+                <group invisible="not outcome">
+                    <field name="outcome"/>
+                    <field name="answer"/>
+                    <field name="sources"/>
+                </group>
+                <footer>
+                    <button name="action_try" type="object" string="Try" class="btn-primary"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_qing_ai_livechat_try" model="ir.actions.act_window">
+        <field name="name">Try AI Answers</field>
+        <field name="res_model">qing.ai.livechat.try</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

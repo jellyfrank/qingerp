@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_ai_livechat_answer_list" model="ir.ui.view">
+        <field name="name">qing.ai.livechat.answer.list</field>
+        <field name="model">qing.ai.livechat.answer</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date" string="Time"/>
+                <field name="agent_id"/>
+                <field name="channel_id"/>
+                <field name="question"/>
+                <field name="outcome" decoration-success="outcome == 'answered'"
+                       decoration-warning="outcome in ('refused', 'limited')" decoration-danger="outcome == 'error'"/>
+                <field name="source_titles" optional="hide"/>
+                <field name="model_called" optional="hide"/>
+                <field name="input_tokens" optional="hide" sum="Total"/>
+                <field name="output_tokens" optional="hide" sum="Total"/>
+                <field name="state" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_qing_ai_livechat_answer_form" model="ir.ui.view">
+        <field name="name">qing.ai.livechat.answer.form</field>
+        <field name="model">qing.ai.livechat.answer</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date" string="Time"/>
+                            <field name="agent_id"/>
+                            <field name="channel_id"/>
+                            <field name="outcome"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="model_name"/>
+                            <field name="input_tokens"/>
+                            <field name="output_tokens"/>
+                            <field name="error" invisible="not error"/>
+                        </group>
+                    </group>
+                    <group string="Timing and usage">
+                        <field name="started_at"/>
+                        <field name="provider_started_at"/>
+                        <field name="provider_completed_at"/>
+                        <field name="completed_at"/>
+                        <field name="provider_usage"/>
+                    </group>
+                    <group>
+                        <field name="question"/>
+                        <field name="source_titles"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_qing_ai_livechat_answer_search" model="ir.ui.view">
+        <field name="name">qing.ai.livechat.answer.search</field>
+        <field name="model">qing.ai.livechat.answer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="question"/>
+                <field name="agent_id"/>
+                <filter name="refused" string="No Source Found" domain="[('outcome', '=', 'refused')]"/>
+                <filter name="handoff" string="Handed Over" domain="[('outcome', '=', 'handoff')]"/>
+                <filter name="error" string="Errors" domain="[('outcome', '=', 'error')]"/>
+                <separator/>
+                <filter name="today" string="Today" domain="[('create_date', '&gt;=', 'today')]"/>
+                <group>
+                    <filter name="group_outcome" string="Outcome" context="{'group_by': 'outcome'}"/>
+                    <filter name="group_agent" string="AI Agent" context="{'group_by': 'agent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_qing_ai_livechat_answer" model="ir.actions.act_window">
+        <field name="name">AI Answers</field>
+        <field name="res_model">qing.ai.livechat.answer</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No AI answer yet.</p>
+            <p>Select an AI agent on a live chat rule. Questions without a public source show up here as
+                "No Source Found" so you can add the missing article.</p>
+        </field>
+    </record>
+</odoo>

@@ -20,4 +20,15 @@
         outline: 2px solid var(--o-qing-accent, #0d6b68);
         outline-offset: 2px;
     }
+
+    .o_qing_ai_spark {
+        fill: var(--o-qing-accent, #0d6b68);
+        stroke: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .o_main_navbar .o_menu_systray .o_qing_ai_trigger .o_qing_ai_spark {
+        fill: currentColor;
+    }
 }

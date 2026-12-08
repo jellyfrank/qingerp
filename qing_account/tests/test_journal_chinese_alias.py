@@ -52,6 +52,10 @@ class TestJournalChineseAliases(AccountTestInvoicingCommon):
         self.assertTrue(journal.alias_name.startswith('qing-cash-explicit'))
 
     def test_disabled_alias_remains_disabled(self):
+        self.env['mail.alias'].create({
+            'alias_model_id': self.env['ir.model']._get_id('account.journal'),
+            'alias_name': False,
+        })
         journal = self.Journal.create(self._cash_values('不使用邮件收款', alias_name=False))
         self.assertFalse(journal.alias_name)
 

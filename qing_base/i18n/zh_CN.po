@@ -1689,3 +1689,29 @@ msgstr "WhatsApp 集成"
 #: model_terms:ir.ui.view,arch_db:qing_base.view_res_config_settings_form_integrations
 msgid "Manage WhatsApp accounts, message templates, and customer conversations."
 msgstr "管理 WhatsApp 账号、消息模板和客户会话。"
+
+#. module: qing_base
+#: model:ir.model.fields,field_description:qing_base.field_res_config_settings__module_qing_delivery_17track
+#: model_terms:ir.ui.view,arch_db:qing_base.view_res_config_settings_form_track17
+msgid "17TRACK Shipment Tracking"
+msgstr "17TRACK 物流跟踪"
+
+#. module: qing_base
+#: model_terms:ir.ui.view,arch_db:qing_base.view_res_config_settings_form_track17
+msgid "Follow existing tracking numbers. After installation, configure the API key under Inventory settings."
+msgstr "跟踪已有运单。安装后，请在库存设置中配置 API 密钥。"
+
+#. module: qing_base
+#: model_terms:ir.ui.view,arch_db:qing_base.view_res_config_settings_form_track17
+msgid "Update the Apps list before installing 17TRACK."
+msgstr "安装 17TRACK 前，请先更新应用程序列表。"
+
+#. module: qing_base
+#: model_terms:ir.ui.view,arch_db:qing_base.view_res_config_settings_form_track17
+msgid "The QingERP 17TRACK module is unavailable on this server."
+msgstr "当前服务器上没有可安装的 QingERP 17TRACK 模块。"
+
+#. module: qing_base
+#: model_terms:ir.ui.view,arch_db:qing_base.view_res_config_settings_form_track17
+msgid "The legacy 17TRACK connector is installed. Manage it under Ohm settings."
+msgstr "当前已安装旧版 17TRACK 连接器，请在「欧姆」设置中管理。"

@@ -16,26 +16,155 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: qing_ai_knowledge
-#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_agent__current_company
-#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_conversation__current_company
-msgid "Current Company"
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_space__qing_ai_public
+msgid "AI Public Answers"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields.selection,name:qing_ai_knowledge.selection__qing_knowledge_event__kind__ai_public_off
+msgid "AI public answers disabled"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields.selection,name:qing_ai_knowledge.selection__qing_knowledge_event__kind__ai_public_on
+msgid "AI public answers enabled"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.ui.view,arch_db:qing_ai_knowledge.view_knowledge_space_qing_ai_public_list
+msgid "Allow Public Answers"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.constraint,message:qing_ai_knowledge.constraint_qing_ai_knowledge_article_option_article_unique
+msgid "An article can have only one public answer option."
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__article_id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__article_id
+msgid "Article"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.ui.view,arch_db:qing_ai_knowledge.view_knowledge_space_qing_ai_public_list
+msgid "Articles"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__questions
+msgid "Common Questions"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__company_id
+msgid "Company"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__content
+msgid "Content"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__create_uid
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__create_date
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__create_date
+msgid "Created on"
 msgstr ""
 
 #. module: qing_ai_knowledge
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_agent__display_name
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_conversation__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_article__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_event__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_space__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__heading
+msgid "Heading"
 msgstr ""
 
 #. module: qing_ai_knowledge
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_agent__id
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_conversation__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_article__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_event__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_space__id
 msgid "ID"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_event__kind
+msgid "Kind"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_knowledge_article
+msgid "Knowledge Article"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_knowledge_event
+msgid "Knowledge Change Event"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_knowledge_space
+msgid "Knowledge Space"
 msgstr ""
 
 #. module: qing_ai_knowledge
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_agent__knowledge_space_ids
 msgid "Knowledge Spaces"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__write_uid
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__write_date
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.module.module,description:base.module_qing_ai_knowledge
+msgid ""
+"Let Qing AI retrieve published knowledge articles within the current user’s "
+"access rights, and answer outside visitors only from spaces an administrator"
+" opened for public answers."
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.actions.act_window,help:qing_ai_knowledge.action_knowledge_space_qing_ai_public
+msgid "No knowledge space yet."
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__exclude
+msgid "Not for Public Answers"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,help:qing_ai_knowledge.field_qing_ai_knowledge_article_option__questions
+msgid ""
+"One question per line, in the words visitors use. They help match visitor "
+"questions to this article."
 msgstr ""
 
 #. module: qing_ai_knowledge
@@ -46,8 +175,52 @@ msgid ""
 msgstr ""
 
 #. module: qing_ai_knowledge
+#. odoo-python
+#: code:addons/qing_ai_knowledge/models/knowledge_space.py:0
+msgid "Only system administrators can manage public AI articles."
+msgstr ""
+
+#. module: qing_ai_knowledge
+#. odoo-python
+#: code:addons/qing_ai_knowledge/models/knowledge_space.py:0
+msgid "Only system administrators can open spaces for public AI answers."
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.ui.view,arch_db:qing_ai_knowledge.view_knowledge_space_qing_ai_public_list
+msgid ""
+"Outside visitors may receive answers based on the published articles of this"
+" space. Continue?"
+msgstr ""
+
+#. module: qing_ai_knowledge
 #: model:ir.module.module,summary:base.module_qing_ai_knowledge
 msgid "Permission-aware published knowledge retrieval for Qing AI agents"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,help:qing_ai_knowledge.field_qing_ai_knowledge_article_option__exclude
+msgid ""
+"Public AI assistants never use this article, even when its space is open."
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,help:qing_ai_knowledge.field_qing_knowledge_space__qing_ai_public
+msgid ""
+"Public AI assistants, such as the website live chat, may answer outside "
+"visitors from the published articles of this space."
+msgstr ""
+
+#. module: qing_ai_knowledge
+#. odoo-python
+#: code:addons/qing_ai_knowledge/models/knowledge_space.py:0
+msgid "Public Articles"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.actions.act_window,name:qing_ai_knowledge.action_knowledge_space_qing_ai_public
+#: model:ir.ui.menu,name:qing_ai_knowledge.menu_qing_ai_knowledge_public
+msgid "Public Knowledge Spaces"
 msgstr ""
 
 #. module: qing_ai_knowledge
@@ -63,4 +236,58 @@ msgstr ""
 #. module: qing_ai_knowledge
 #: model:ir.module.module,shortdesc:base.module_qing_ai_knowledge
 msgid "Qing AI Knowledge"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_ai_knowledge_chunk
+msgid "Qing AI Knowledge Chunk"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_ai_knowledge_article_option
+msgid "Qing AI Public Article Option"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__revision_id
+msgid "Revision"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__space_id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__space_id
+msgid "Space"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.actions.act_window,help:qing_ai_knowledge.action_knowledge_space_qing_ai_public
+msgid ""
+"Spaces are closed to public AI answers by default. Only spaces you manage "
+"are listed."
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.ui.view,arch_db:qing_ai_knowledge.view_knowledge_space_qing_ai_public_list
+msgid "Stop Public Answers"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__terms
+msgid "Terms"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__title
+msgid "Title"
+msgstr ""
+
+#. module: qing_ai_knowledge
+#. odoo-python
+#: code:addons/qing_ai_knowledge/models/knowledge_space.py:0
+msgid "id"
 msgstr ""

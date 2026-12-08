@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_qing_ai_knowledge_article_option_list" model="ir.ui.view">
+        <field name="name">qing.ai.knowledge.article.option.list</field>
+        <field name="model">qing.ai.knowledge.article.option</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0">
+                <field name="title"/>
+                <field name="space_id" readonly="1"/>
+                <field name="exclude"/>
+                <field name="questions"/>
+            </list>
+        </field>
+    </record>
+</odoo>

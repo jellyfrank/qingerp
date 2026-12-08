@@ -12,27 +12,156 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: qing_ai_knowledge
-#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_agent__current_company
-#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_conversation__current_company
-msgid "Current Company"
-msgstr "当前公司"
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_space__qing_ai_public
+msgid "AI Public Answers"
+msgstr "允许 AI 对外回答"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields.selection,name:qing_ai_knowledge.selection__qing_knowledge_event__kind__ai_public_off
+msgid "AI public answers disabled"
+msgstr "已关闭 AI 对外回答"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields.selection,name:qing_ai_knowledge.selection__qing_knowledge_event__kind__ai_public_on
+msgid "AI public answers enabled"
+msgstr "已开启 AI 对外回答"
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.ui.view,arch_db:qing_ai_knowledge.view_knowledge_space_qing_ai_public_list
+msgid "Allow Public Answers"
+msgstr "允许对外回答"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.constraint,message:qing_ai_knowledge.constraint_qing_ai_knowledge_article_option_article_unique
+msgid "An article can have only one public answer option."
+msgstr "每篇文章只能有一条对外回答设置。"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__article_id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__article_id
+msgid "Article"
+msgstr "文章"
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.ui.view,arch_db:qing_ai_knowledge.view_knowledge_space_qing_ai_public_list
+msgid "Articles"
+msgstr "文章"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__questions
+msgid "Common Questions"
+msgstr "常见问法"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__content
+msgid "Content"
+msgstr "内容"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__create_uid
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__create_date
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__create_date
+msgid "Created on"
+msgstr "创建时间"
 
 #. module: qing_ai_knowledge
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_agent__display_name
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_conversation__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_article__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_event__display_name
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_space__display_name
 msgid "Display Name"
 msgstr "显示名称"
 
 #. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__heading
+msgid "Heading"
+msgstr "标题路径"
+
+#. module: qing_ai_knowledge
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_agent__id
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_conversation__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_article__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_event__id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_space__id
 msgid "ID"
 msgstr "ID"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_knowledge_event__kind
+msgid "Kind"
+msgstr "类型"
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_knowledge_article
+msgid "Knowledge Article"
+msgstr "知识文章"
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_knowledge_event
+msgid "Knowledge Change Event"
+msgstr "知识变更事件"
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_knowledge_space
+msgid "Knowledge Space"
+msgstr "知识空间"
 
 #. module: qing_ai_knowledge
 #: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_agent__knowledge_space_ids
 msgid "Knowledge Spaces"
 msgstr "知识空间"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__write_uid
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__write_date
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: qing_ai_knowledge
+#: model:ir.module.module,description:base.module_qing_ai_knowledge
+msgid ""
+"Let Qing AI retrieve published knowledge articles within the current user’s "
+"access rights, and answer outside visitors only from spaces an administrator"
+" opened for public answers."
+msgstr "让青云 AI 在当前用户权限内检索已发布的知识文章；对外部访客只依据管理员开启了对外回答的空间作答。"
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.actions.act_window,help:qing_ai_knowledge.action_knowledge_space_qing_ai_public
+msgid "No knowledge space yet."
+msgstr "还没有知识空间。"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__exclude
+msgid "Not for Public Answers"
+msgstr "不对外"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,help:qing_ai_knowledge.field_qing_ai_knowledge_article_option__questions
+msgid ""
+"One question per line, in the words visitors use. They help match visitor "
+"questions to this article."
+msgstr "每行一个问题，用访客常用的说法，帮助把访客的提问匹配到这篇文章。"
 
 #. module: qing_ai_knowledge
 #: model:ir.model.fields,help:qing_ai_knowledge.field_qing_ai_agent__knowledge_space_ids
@@ -42,9 +171,53 @@ msgid ""
 msgstr "仅向供应商发送当前用户有权阅读的已发布文章。"
 
 #. module: qing_ai_knowledge
+#. odoo-python
+#: code:addons/qing_ai_knowledge/models/knowledge_space.py:0
+msgid "Only system administrators can manage public AI articles."
+msgstr "只有系统管理员可以管理对外回答的文章。"
+
+#. module: qing_ai_knowledge
+#. odoo-python
+#: code:addons/qing_ai_knowledge/models/knowledge_space.py:0
+msgid "Only system administrators can open spaces for public AI answers."
+msgstr "只有系统管理员可以开启知识空间的 AI 对外回答。"
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.ui.view,arch_db:qing_ai_knowledge.view_knowledge_space_qing_ai_public_list
+msgid ""
+"Outside visitors may receive answers based on the published articles of this"
+" space. Continue?"
+msgstr "网站访客将可以收到依据本空间已发布文章生成的回答。确定开启吗？"
+
+#. module: qing_ai_knowledge
 #: model:ir.module.module,summary:base.module_qing_ai_knowledge
 msgid "Permission-aware published knowledge retrieval for Qing AI agents"
 msgstr "为青云 AI 智能体提供遵守权限的已发布知识检索"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,help:qing_ai_knowledge.field_qing_ai_knowledge_article_option__exclude
+msgid ""
+"Public AI assistants never use this article, even when its space is open."
+msgstr "即使所在空间已开启对外回答，对外 AI 助手也不会使用这篇文章。"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,help:qing_ai_knowledge.field_qing_knowledge_space__qing_ai_public
+msgid ""
+"Public AI assistants, such as the website live chat, may answer outside "
+"visitors from the published articles of this space."
+msgstr "网站在线聊天等对外 AI 助手可以依据本空间已发布的文章回答外部访客。"
+
+#. module: qing_ai_knowledge
+#. odoo-python
+#: code:addons/qing_ai_knowledge/models/knowledge_space.py:0
+msgid "Public Articles"
+msgstr "对外文章"
+
+#. module: qing_ai_knowledge
+#: model:ir.actions.act_window,name:qing_ai_knowledge.action_knowledge_space_qing_ai_public
+#: model:ir.ui.menu,name:qing_ai_knowledge.menu_qing_ai_knowledge_public
+msgid "Public Knowledge Spaces"
+msgstr "对外知识空间"
 
 #. module: qing_ai_knowledge
 #: model:ir.model,name:qing_ai_knowledge.model_qing_ai_agent
@@ -60,3 +233,57 @@ msgstr "青云 AI 会话"
 #: model:ir.module.module,shortdesc:base.module_qing_ai_knowledge
 msgid "Qing AI Knowledge"
 msgstr "青云 AI 知识库"
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_ai_knowledge_chunk
+msgid "Qing AI Knowledge Chunk"
+msgstr "青云 AI 知识片段"
+
+#. module: qing_ai_knowledge
+#: model:ir.model,name:qing_ai_knowledge.model_qing_ai_knowledge_article_option
+msgid "Qing AI Public Article Option"
+msgstr "青云 AI 对外文章设置"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__revision_id
+msgid "Revision"
+msgstr "修订版本"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__sequence
+msgid "Sequence"
+msgstr "序号"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__space_id
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__space_id
+msgid "Space"
+msgstr "空间"
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.actions.act_window,help:qing_ai_knowledge.action_knowledge_space_qing_ai_public
+msgid ""
+"Spaces are closed to public AI answers by default. Only spaces you manage "
+"are listed."
+msgstr "知识空间默认不允许 AI 对外回答。这里只列出由你管理的空间。"
+
+#. module: qing_ai_knowledge
+#: model_terms:ir.ui.view,arch_db:qing_ai_knowledge.view_knowledge_space_qing_ai_public_list
+msgid "Stop Public Answers"
+msgstr "停止对外回答"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_chunk__terms
+msgid "Terms"
+msgstr "检索词"
+
+#. module: qing_ai_knowledge
+#: model:ir.model.fields,field_description:qing_ai_knowledge.field_qing_ai_knowledge_article_option__title
+msgid "Title"
+msgstr "标题"
+
+#. module: qing_ai_knowledge
+#. odoo-python
+#: code:addons/qing_ai_knowledge/models/knowledge_space.py:0
+msgid "id"
+msgstr "ID"

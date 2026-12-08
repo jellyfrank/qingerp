@@ -1,7 +1,7 @@
 {
     'name': 'Qing Base',
     'summary': 'Shared foundation for Qing business modules',
-    'version': '20.0.1.93',
+    'version': '20.0.1.96',
     'category': 'Hidden',
     'author': 'Qingdao Ohm Network Technology Co., Ltd.',
     'website': 'https://www.qingsolution.com/',
@@ -16,6 +16,7 @@
         'data/ir_cron_data.xml',
         'views/view_qing_login_log.xml',
         'views/view_res_config_settings_form.xml',
+        'wizard/view_res_config_settings_form.xml',
         'views/view_qing_audit_log.xml',
         'views/view_ir_actions_report_form.xml',
         'views/login_scene_templates.xml',

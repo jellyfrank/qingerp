@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="im_livechat_channel_rule_view_form_qing_ai" model="ir.ui.view">
+        <field name="name">im_livechat.channel.rule.form.qing.ai</field>
+        <field name="model">im_livechat.channel.rule</field>
+        <field name="inherit_id" ref="im_livechat.im_livechat_channel_rule_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='chatbot_enabled_condition']" position="before">
+                <field name="qing_ai_agent_id" invisible="action == 'hide_button' or chatbot_script_id"
+                       options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='chatbot_script_id']/.." position="attributes">
+                <attribute name="invisible">action == 'hide_button' or qing_ai_agent_id</attribute>
+            </xpath>
+            <xpath expr="//label[@for='chatbot_script_id']" position="attributes">
+                <attribute name="invisible">action == 'hide_button' or qing_ai_agent_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='chatbot_enabled_condition']" position="attributes">
+                <attribute name="invisible">not chatbot_script_id and not qing_ai_agent_id</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="im_livechat_channel_rule_view_tree_qing_ai" model="ir.ui.view">
+        <field name="name">im_livechat.channel.rule.list.qing.ai</field>
+        <field name="model">im_livechat.channel.rule</field>
+        <field name="inherit_id" ref="im_livechat.im_livechat_channel_rule_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="chatbot_script_id" position="after">
+                <field name="qing_ai_agent_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

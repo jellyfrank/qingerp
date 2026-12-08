@@ -584,7 +584,11 @@ class QingAiConversation(models.Model):
             try:
                 payload = self._context_payload()
                 context_fields = [
-                    {'name': name, 'value': value}
+                    {
+                        'name': name,
+                        'value': '\n'.join(json.dumps(item, ensure_ascii=False) for item in value)
+                        if isinstance(value, list) else value,
+                    }
                     for name, value in (payload or {}).get('fields', {}).items()
                 ]
                 context_unavailable = not bool(payload)

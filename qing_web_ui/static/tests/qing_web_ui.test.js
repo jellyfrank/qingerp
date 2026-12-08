@@ -42,25 +42,25 @@ test("invoice interface menus use dedicated icons", () => {
 
 test("the finance app has its own account-book icon, apart from invoice menus", () => {
     expect(menuIconHref({ xmlid: "account.menu_finance" })).toBe(
-        "/qing_web_ui/static/src/icons/menu.svg?v=19#finance"
+        "/qing_web_ui/static/src/icons/menu.svg?v=20#finance"
     );
     expect(menuIconHref({ xmlid: "account.menu_action_move_out_invoice_type" })).toBe(
-        "/qing_web_ui/static/src/icons/menu.svg?v=19#invoice"
+        "/qing_web_ui/static/src/icons/menu.svg?v=20#invoice"
     );
 });
 
 test("the sales app has its own price-tag icon, apart from sales reporting", () => {
     expect(menuIconHref({ xmlid: "sale.sale_menu_root" })).toBe(
-        "/qing_web_ui/static/src/icons/menu.svg?v=19#sales"
+        "/qing_web_ui/static/src/icons/menu.svg?v=20#sales"
     );
     expect(menuIconHref({ xmlid: "sale.menu_reporting_sales" })).toBe(
-        "/qing_web_ui/static/src/icons/menu.svg?v=19#chart"
+        "/qing_web_ui/static/src/icons/menu.svg?v=20#chart"
     );
 });
 
 test("WeChat Official Account has its own app icon and distinct sidebar icons", () => {
     expect(menuIconHref({ xmlid: "qing_wechat.menu_root" })).toBe(
-        "/qing_web_ui/static/src/icons/menu.svg?v=19#wechatOfficial"
+        "/qing_web_ui/static/src/icons/menu.svg?v=20#wechatOfficial"
     );
     const icons = [
         "qing_wechat.menu_conversations",
@@ -84,6 +84,26 @@ test("WeChat Official Account has its own app icon and distinct sidebar icons", 
         "chat", "followers", "messageStatus", "link", "scenario", "settings",
         "autoReply", "phoneMenu", "messageTemplate", "templatePaused", "key",
         "tags", "folders", "article", "megaphone", "media",
+    ]);
+    expect(new Set(icons).size).toBe(icons.length);
+});
+
+test("QingERP online services have their own app icon and distinct sidebar icons", () => {
+    expect(menuIconHref({ xmlid: "qingerp_service_center.menu_service_center" })).toBe(
+        "/qing_web_ui/static/src/icons/menu.svg?v=20#onlineService"
+    );
+    const icons = [
+        "qingerp_service_center.menu_service_installations",
+        "qingerp_service_center.menu_service_instances",
+        "qingerp_service_center.menu_service_organizations",
+        "qingerp_service_center.menu_service_subscriptions",
+        "qingerp_service_center.menu_service_catalog",
+        "qingerp_service_center.menu_service_usage",
+        "qingerp_fapiao_service.menu_qingerp_fapiao_service_clients",
+    ].map((xmlid) => menuIconHref({ xmlid }).split("#")[1]);
+    expect(icons).toEqual([
+        "installStats", "serverInstance", "organization", "subscription",
+        "serviceCatalog", "usageMeter", "approval",
     ]);
     expect(new Set(icons).size).toBe(icons.length);
 });

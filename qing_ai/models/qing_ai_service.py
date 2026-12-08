@@ -162,7 +162,7 @@ class QingAiService(models.AbstractModel):
             # Some compatible models reject structured output or streaming; the JSON contract
             # in the instructions still applies, so retry once with the plain request.
             # Native tool rejections are left to the caller, which switches protocols.
-            if tools or not (json_mode or on_delta) or error.status not in (400, 422):
+            if tools or self.env.context.get('qing_ai_livechat_request') or not (json_mode or on_delta) or error.status not in (400, 422):
                 raise
             _logger.info('Qing AI %s rejected JSON mode or streaming (HTTP %s); retrying without them.',
                          provider, error.status)
@@ -296,24 +296,27 @@ class QingAiService(models.AbstractModel):
         if stream:
             headers['Accept'] = 'text/event-stream'
         headers[key_header] = f'Bearer {api_key}' if key_header == 'Authorization' else api_key
-        for attempt in range(MAX_RETRIES + 1):
+        is_livechat = self.env.context.get('qing_ai_livechat_request') is True
+        timeout = (2, 6) if is_livechat else REQUEST_TIMEOUT
+        max_retries = 0 if is_livechat else MAX_RETRIES
+        for attempt in range(max_retries + 1):
             try:
                 response = requests.post(
-                    url, json=payload, headers=headers, timeout=REQUEST_TIMEOUT,
+                    url, json=payload, headers=headers, timeout=timeout,
                     allow_redirects=False, stream=stream,
                 )
             except requests.ConnectionError as exc:
                 # Includes connect timeouts: the provider never accepted the request.
-                if attempt < MAX_RETRIES:
+                if attempt < max_retries:
                     _logger.warning('Qing AI provider %s unreachable; retrying (%s/%s).',
-                                    hostname, attempt + 1, MAX_RETRIES)
+                                    hostname, attempt + 1, max_retries)
                     time.sleep(min(2 ** attempt, MAX_RETRY_DELAY_SECONDS))
                     continue
                 raise UserError(self.env._('The AI provider could not be reached.')) from exc
             except requests.Timeout as exc:
                 raise UserError(self.env._(
                     'The AI provider did not answer within %(seconds)s seconds. Please try again.',
-                    seconds=REQUEST_TIMEOUT[1],
+                    seconds=timeout[1],
                 )) from exc
             except requests.RequestException as exc:
                 raise UserError(self.env._('The AI provider could not be reached.')) from exc
@@ -324,12 +327,12 @@ class QingAiService(models.AbstractModel):
             request_id = self._provider_request_id(response)
             if stream and hasattr(response, 'close'):
                 response.close()
-            if status in RETRY_STATUSES and code not in PERMANENT_ERROR_CODES and attempt < MAX_RETRIES:
+            if status in RETRY_STATUSES and code not in PERMANENT_ERROR_CODES and attempt < max_retries:
                 delay = self._retry_delay(response, attempt)
                 _logger.warning(
                     'Qing AI provider %s returned HTTP %s (code=%s, request_id=%s); '
                     'retrying in %ss (%s/%s).',
-                    hostname, status, code or '-', request_id or '-', delay, attempt + 1, MAX_RETRIES,
+                    hostname, status, code or '-', request_id or '-', delay, attempt + 1, max_retries,
                 )
                 time.sleep(delay)
                 continue

@@ -330,3 +330,30 @@
 @keyframes o_qing_ai_caret {
     to { visibility: hidden; }
 }
+
+.o_qing_ai_assistant--record {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: $zindex-fixed;
+    width: 420px;
+    max-width: calc(100vw - 2rem);
+    height: 620px;
+    max-height: calc(100dvh - var(--o-navbar-height, 46px) - 2rem);
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid $o-border-color;
+    border-radius: 12px;
+    background: $o-view-background-color;
+    box-shadow: $box-shadow-lg;
+
+    .o_qing_ai_main,
+    .o_qing_ai_messages {
+        min-height: 0;
+    }
+
+    details dl {
+        max-height: 10rem;
+        overflow: auto;
+    }
+}

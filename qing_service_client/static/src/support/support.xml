@@ -1,0 +1,96 @@
+<templates xml:space="preserve">
+    <t t-name="qing_service_client.ErrorDialogSupport" t-inherit="web.ErrorDialog" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='footer']/button" position="after">
+            <button t-if="this.canReportTechnicalError" class="btn btn-secondary" t-on-click="this.reportTechnicalError">Request Online Support</button>
+        </xpath>
+    </t>
+    <t t-name="qing_service_client.SupportReport">
+        <Dialog title.translate="Request Online Support" size="'lg'">
+            <div t-if="this.state.receipt" class="alert alert-success" role="status">
+                Ticket received: <strong t-out="this.state.receipt.number"/>
+                <p t-if="this.state.receipt.reply_deadline" class="mb-0">
+                    First human reply due <span t-out="this.dateLabel(this.state.receipt.reply_deadline)"/>
+                </p>
+            </div>
+            <div t-else="">
+                <p>Review what will be sent to the QingERP service center. Remove any private information before sending.</p>
+                <div t-if="this.state.error" role="alert" class="alert alert-warning">Could not confirm receipt. Your report is still here. Retry or copy the text to keep it.</div>
+                <label for="qing_support_description" class="form-label">What happened?</label>
+                <textarea id="qing_support_description" class="form-control mb-3" rows="3" maxlength="2000" t-att-value="this.state.description" t-on-input="(ev) => this.state.description = ev.target.value" t-att-disabled="this.state.busy"/>
+                <label for="qing_support_contact" class="form-label">Contact email</label>
+                <input id="qing_support_contact" type="email" class="form-control mb-3" maxlength="254" t-att-value="this.state.contact" t-on-input="(ev) => this.state.contact = ev.target.value" t-att-disabled="this.state.busy"/>
+                <label for="qing_support_diagnostic" class="form-label">Diagnostic text</label>
+                <textarea id="qing_support_diagnostic" class="form-control font-monospace" rows="6" maxlength="12000" t-att-value="this.state.diagnostic" t-on-input="(ev) => this.state.diagnostic = ev.target.value" t-att-disabled="this.state.busy"/>
+                <div class="form-check mt-3" t-if="this.versionLabel">
+                    <input id="qing_support_version" type="checkbox" class="form-check-input"
+                           t-att-checked="this.state.includeVersion" t-att-disabled="this.state.busy"
+                           t-on-change="(ev) => this.state.includeVersion = ev.target.checked"/>
+                    <label class="form-check-label" for="qing_support_version">
+                        Include version information <span class="text-muted ms-1" t-out="this.versionLabel"/>
+                    </label>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button t-if="!this.state.receipt" class="btn btn-primary" t-att-disabled="this.state.busy || !this.state.description.trim()" t-on-click="this.submit">Send report</button>
+                <button class="btn btn-secondary" t-att-disabled="this.state.busy" t-on-click="this.props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+    <t t-name="qing_service_client.MobileSupportMenu">
+        <button class="btn d-md-none" type="button" title="Technical Support" aria-label="Technical Support"
+                t-on-click="this.openTickets">
+            <i class="oi" data-icon="help" aria-hidden="true"/>
+        </button>
+    </t>
+    <t t-name="qing_service_client.SupportTickets">
+        <main class="container-fluid p-3 p-md-4 overflow-auto h-100">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+                <h1 class="h3 mb-0 me-auto">Technical Support</h1>
+                <button class="btn btn-primary" t-on-click="this.newTicket">New ticket</button>
+                <button class="btn btn-secondary" t-att-disabled="this.state.busy" t-on-click="() => this.state.details ? this.openTicket(this.state.details.number) : this.loadTickets()">Refresh</button>
+            </div>
+            <p t-if="this.state.error" class="alert alert-warning" role="alert" t-out="this.state.error"/>
+            <p t-if="this.state.busy" role="status">Loading…</p>
+            <t t-if="this.state.details">
+                <t t-set="ticket" t-value="this.state.details"/>
+                <button class="btn btn-link px-0" t-att-disabled="this.state.busy" t-on-click="this.closeTicket">Back to my tickets</button>
+                <h2 class="h4"><t t-out="ticket.number"/> · <t t-out="ticket.title"/></h2>
+                <p t-out="this.states[ticket.state]"/>
+                <p t-if="ticket.reply_deadline">First human reply due <span t-out="this.dateLabel(ticket.reply_deadline)"/></p>
+                <div class="text-prewrap mb-4" t-out="ticket.description"/>
+                <h3 class="h5">Public replies</h3>
+                <div t-foreach="ticket.replies" t-as="reply" t-key="reply_index" class="border-top pt-2">
+                    <strong t-if="reply.direction === 'support'">Support</strong>
+                    <strong t-else="">Customer</strong>
+                    <span class="text-muted ms-2" t-out="this.dateLabel(reply.date)"/>
+                    <p class="text-prewrap" t-out="reply.body"/>
+                </div>
+                <button t-if="ticket.after_id" class="btn btn-link" t-on-click="() => this.openTicket(ticket.number, true)">More replies</button>
+                <label for="qing_support_reply" class="form-label d-block">Add a reply</label>
+                <textarea id="qing_support_reply" class="form-control mb-2" rows="3" maxlength="2000" t-att-value="this.state.body" t-on-input="(ev) => this.state.body = ev.target.value" t-att-disabled="this.state.busy"/>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-primary" t-att-disabled="this.state.busy || !this.state.body.trim()" t-on-click="this.reply">Send reply</button>
+                    <button class="btn btn-outline-secondary" t-att-disabled="this.state.busy" t-on-click="this.portalCode">Get portal link code</button>
+                </div>
+                <div t-if="this.state.code" class="alert alert-info mt-3">
+                    Enter this code with the ticket number within 15 minutes.
+                    <strong class="d-block" t-out="this.state.code.code"/>
+                    <a t-att-href="this.state.code.url" target="_blank" rel="noopener noreferrer">Open service portal</a>
+                </div>
+            </t>
+            <t t-else="">
+                <h2 class="h5">My support tickets</h2>
+                <ul t-if="this.state.tickets.length" class="list-group">
+                    <li t-foreach="this.state.tickets" t-as="ticket" t-key="ticket.number" class="list-group-item d-flex flex-wrap align-items-center gap-2">
+                        <button class="btn btn-link text-start ps-0 me-auto" t-att-disabled="this.state.busy" t-on-click="() => this.openTicket(ticket.number)">
+                            <strong t-out="ticket.number"/> · <t t-out="ticket.title"/>
+                        </button>
+                        <span class="text-muted" t-out="this.states[ticket.state]"/>
+                    </li>
+                </ul>
+                <p t-elif="!this.state.busy and !this.state.error" class="text-muted">Your submitted tickets will appear here.</p>
+                <button t-if="this.state.cursor" class="btn btn-link" t-on-click="() => this.loadTickets(true)">More tickets</button>
+            </t>
+        </main>
+    </t>
+</templates>

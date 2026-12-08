@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_form_track17" model="ir.ui.view">
+        <field name="name">qing.base.res.config.settings.form.track17</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="qing_base.view_res_config_settings_form_integrations"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='qing_whatsapp_integration']" position="after">
+                <setting id="qing_delivery_17track_integration" string="17TRACK Shipment Tracking"
+                         help="Follow existing tracking numbers. After installation, configure the API key under Inventory settings.">
+                    <field name="module_qing_delivery_17track" readonly="qing_track17_install_status != 'available'"/>
+                    <field name="qing_track17_install_status" invisible="True"/>
+                    <div class="text-warning" invisible="qing_track17_install_status != 'unindexed'">
+                        Update the Apps list before installing 17TRACK.
+                    </div>
+                    <div class="text-warning" invisible="qing_track17_install_status not in ('missing', 'unavailable')">
+                        The QingERP 17TRACK module is unavailable on this server.
+                    </div>
+                    <div class="text-muted" invisible="qing_track17_install_status != 'legacy'">
+                        The legacy 17TRACK connector is installed. Manage it under Ohm settings.
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

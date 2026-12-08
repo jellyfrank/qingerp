@@ -1,0 +1,6 @@
+<odoo>
+    <record id="action_support_tickets" model="ir.actions.client">
+        <field name="name">Technical Support</field>
+        <field name="tag">qing_service_client.support_tickets</field>
+    </record>
+</odoo>

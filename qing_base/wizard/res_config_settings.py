@@ -5,6 +5,9 @@ from PIL import Image, UnidentifiedImageError
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
+from odoo.modules.module import get_manifest
+
+from ..tools import addon_status
 
 
 LOGIN_BACKGROUND_STYLES = [
@@ -44,6 +47,26 @@ class ResConfigSettings(models.TransientModel):
             except (ValueError, UnidentifiedImageError, OSError, Image.DecompressionBombError):
                 raise ValidationError(self.env._('Use a valid JPEG, PNG or WebP image.'))
 
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == 'form' and arch.xpath("//setting[@id='qing_delivery_17track_integration']"):
+            # The legacy view is optional on QingERP. Keep its controls for users of the legacy connector.
+            for setting in arch.xpath("//setting[@id='mommy_delivery_17track_integration']"):
+                invisible = setting.get('invisible', 'False')
+                setting.set('invisible', f"({invisible}) or qing_track17_install_status in ('available', 'installed')")
+        return arch, view
+
+    @api.model
+    def _qing_get_track17_install_status(self):
+        modules = self.env['ir.module.module']
+        legacy = modules._get('mommy_delivery_17track')
+        if legacy.state in ('installed', 'to upgrade', 'to remove'):
+            return 'legacy'
+        name = 'qing_delivery_17track'
+        return addon_status(get_manifest(name), modules._get(name).state)
+
+    module_qing_delivery_17track = fields.Boolean(string='17TRACK Shipment Tracking')
     qing_login_background_color = fields.Char(
         string='Background Color', default='#dfe9ee',
         config_parameter='qing_base.login_background_color',
@@ -54,12 +77,15 @@ class ResConfigSettings(models.TransientModel):
         config_parameter='qing_base.login_background_style', required=True,
     )
 
+    qing_track17_install_status = fields.Char(readonly=True)
+
     @api.model
     def get_values(self):
         values = super().get_values()
         attachment = self.env['qing.login.background']._attachment()
         if attachment:
             values['qing_login_background_image'] = attachment.raw
+        values['qing_track17_install_status'] = self._qing_get_track17_install_status()
         return values
 
     def set_values(self):

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_qing_ai_livechat_answer" name="AI Answers" parent="im_livechat.menu_reporting_livechat"
+              action="action_qing_ai_livechat_answer" sequence="40"/>
+    <menuitem id="menu_qing_ai_livechat_agent" name="AI Agents" parent="im_livechat.livechat_config"
+              action="action_qing_ai_agent_livechat" sequence="30" groups="base.group_system"/>
+    <menuitem id="menu_qing_ai_livechat_try" name="Try AI Answers" parent="im_livechat.livechat_config"
+              action="action_qing_ai_livechat_try" sequence="31"/>
+</odoo>

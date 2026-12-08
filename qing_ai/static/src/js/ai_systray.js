@@ -15,12 +15,20 @@ export class AiSystray extends Component {
     }
 
     async openChat() {
-        const assistant = this.store.odoobot;
-        if (this.opening || !assistant) {
+        if (this.opening) {
             return;
         }
         this.opening = true;
         try {
+            const recordChat = { open: null };
+            this.env.bus.trigger("QING_AI:OPEN_RECORD_CHAT", recordChat);
+            if (await recordChat.open?.()) {
+                return;
+            }
+            const assistant = this.store.odoobot;
+            if (!assistant) {
+                return;
+            }
             let chat = assistant.searchChat();
             if (!chat?.self_member_id?.is_pinned) {
                 // Same route as the native "chat with" action; it reuses the existing chat.

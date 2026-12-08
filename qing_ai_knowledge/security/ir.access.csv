@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_knowledge_chunk_system,Qing AI knowledge chunks,qing.ai.knowledge.chunk,base.group_system,r,"[('id', '=', False)]"
+access_knowledge_article_option_system,Qing AI public article options,qing.ai.knowledge.article.option,base.group_system,cru,"[('space_id', 'access', 'read')]"

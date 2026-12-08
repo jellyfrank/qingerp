@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_answer_livechat_user,Qing AI live chat answers,qing.ai.livechat.answer,im_livechat.im_livechat_group_manager,r,"[('company_id', 'in', company_ids)]"
+access_answer_system,Qing AI live chat answers admin,qing.ai.livechat.answer,base.group_system,rd,"[('company_id', 'in', company_ids)]"
+access_try_livechat_manager,Qing AI live chat try,qing.ai.livechat.try,im_livechat.im_livechat_group_manager,crud,

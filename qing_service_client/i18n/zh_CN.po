@@ -49,3 +49,218 @@ msgstr "同步税收分类编码需要有效的在线开票订阅。"
 #: model_terms:ir.ui.view,arch_db:qing_service_client.view_qing_service_instance_form
 msgid "QingERP sends basic installation statistics in the background: organization name, system URL, installed module counts, product version and a random instance identifier. Confirm and Register separately sends the tax ID and contact email to request online services. Online services require operator approval and an active subscription. The ERP remains usable without online service registration."
 msgstr "QingERP 会在后台上报基本安装统计信息：公司名称、系统网址、已安装模块数量、产品版本和随机实例标识。点击“确认并注册”后，才会另行提交税号和联系邮箱以申请在线服务。在线服务需要运营方审核和有效订阅；未注册在线服务仍可使用 ERP。"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Add a reply"
+msgstr "补充说明"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Back to my tickets"
+msgstr "返回我的工单"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Close"
+msgstr "关闭"
+
+#. module: qing_service_client
+#: model:ir.model.fields,field_description:qing_service_client.field_qing_service_instance__contact_email
+msgid "Contact Email"
+msgstr "联系邮箱"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Contact email"
+msgstr "联系邮箱"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid ""
+"Could not confirm receipt. Your report is still here. Retry or copy the text"
+" to keep it."
+msgstr "未能确认工单已接收。请重试，或复制文本留存。"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Customer"
+msgstr "客户"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Diagnostic text"
+msgstr "诊断信息"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Enter this code with the ticket number within 15 minutes."
+msgstr "请在 15 分钟内使用工单编号和关联码。"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "First human reply due"
+msgstr "首次人工答复截止时间"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Get portal link code"
+msgstr "获取门户关联码"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.js:0
+msgid "In progress"
+msgstr "处理中"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Loading…"
+msgstr "正在加载…"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "More replies"
+msgstr "更多回复"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "More tickets"
+msgstr "更多工单"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "My support tickets"
+msgstr "我的工单"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.js:0
+msgid "New"
+msgstr "新建"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "New ticket"
+msgstr "新建工单"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Open service portal"
+msgstr "打开服务门户"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Public replies"
+msgstr "公开回复"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Refresh"
+msgstr "刷新"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Request Online Support"
+msgstr "申请在线支持"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.js:0
+msgid "Resolved"
+msgstr "已解决"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid ""
+"Review what will be sent to the QingERP service center. Remove any private "
+"information before sending."
+msgstr "请核对将发送给 QingERP 服务中心的内容，并在发送前移除隐私信息。"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Send reply"
+msgstr "发送回复"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Send report"
+msgstr "提交工单"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Support"
+msgstr "客服"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.js:0
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+#: model:ir.actions.client,name:qing_service_client.action_support_tickets
+msgid "Technical Support"
+msgstr "技术支持"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.js:0
+msgid "Technical support could not complete the request. Try again."
+msgstr "技术支持暂时无法完成请求，请重试。"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Ticket received:"
+msgstr "工单已受理："
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.js:0
+msgid "Waiting for customer"
+msgstr "待客户补充"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "What happened?"
+msgstr "遇到了什么问题？"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Your submitted tickets will appear here."
+msgstr "你提交的工单会显示在这里。"
+
+#. module: qing_service_client
+#. odoo-javascript
+#: code:addons/qing_service_client/static/src/support/support.xml:0
+msgid "Include version information"
+msgstr "同时发送版本信息"
+
+#. module: qing_service_client
+#. odoo-python
+#: code:addons/qing_service_client/controllers/support.py:0
+msgid "You do not have access to this company."
+msgstr "你无权访问该公司。"

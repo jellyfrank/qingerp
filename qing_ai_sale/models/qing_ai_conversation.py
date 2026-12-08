@@ -3,10 +3,15 @@
 import hashlib
 import json
 import re
-from datetime import timedelta
+from datetime import date, timedelta
 
-from odoo import Command, fields, models
-from odoo.exceptions import AccessError, UserError
+from psycopg2.errors import UniqueViolation
+
+from odoo import Command, api, fields, models
+from odoo.exceptions import AccessError, ConcurrencyError, UserError
+
+from odoo.addons.qing_ai.models.discuss_channel import ASSISTANT_DATA_PARAM
+from odoo.addons.qing_ai.models.qing_ai_conversation import MAX_CONTEXT_FIELD_CHARS
 
 
 TOOL_DESCRIPTIONS = {
@@ -140,14 +145,69 @@ CUSTOMER_FIELD_LIMITS = {
     'city': 100, 'zip': 32, 'website': 254, 'comment': 2000,
 }
 QUERY_LIMIT = 10
+QUOTATION_STATES = ('draft', 'sent')
+QUOTATION_HEADER_FIELDS = (
+    'date_order', 'validity_date', 'payment_term_id', 'amount_untaxed', 'amount_tax', 'amount_total',
+)
+QUOTATION_LINE_FIELDS = (
+    'display_type', 'name', 'product_id', 'product_uom_qty', 'product_uom_id',
+    'price_unit', 'discount', 'price_subtotal', 'price_total',
+)
 
 
 def escape_markdown(value):
     return re.sub(r'([\\`*_{}\[\]()#+.!|>~-])', r'\\\1', str(value))
 
 
+def quotation_context_value(value):
+    if isinstance(value, tuple):
+        value = value[1]
+    if isinstance(value, date):
+        return value.isoformat()
+    return value[:MAX_CONTEXT_FIELD_CHARS] if isinstance(value, str) else value
+
+
 class QingAiConversation(models.Model):
     _inherit = 'qing.ai.conversation'
+
+    def _context_record(self):
+        if self.quotation_chat:
+            if self.context_model != 'sale.order':
+                raise UserError(self.env._('The AI record context is not supported.'))
+            if not self.env['ir.config_parameter'].sudo().get_bool(ASSISTANT_DATA_PARAM, True):
+                raise AccessError(self.env._('This AI conversation is not available in your current company.'))
+        return super()._context_record()
+
+    def _context_payload(self):
+        payload = super()._context_payload()
+        if not self.quotation_chat:
+            return payload
+        order = self.env['sale.order'].browse(payload['record_id'])
+        header_fields = [
+            name for name in QUOTATION_HEADER_FIELDS if order.has_field_access(order._fields[name], 'read')
+        ]
+        header = order.read(header_fields)[0]
+        payload['fields'].update({
+            name: quotation_context_value(header[name]) for name in header_fields
+        })
+
+        Line = self.env['sale.order.line']
+        line_fields = [
+            name for name in QUOTATION_LINE_FIELDS if Line.has_field_access(Line._fields[name], 'read')
+        ]
+        line_domain = [('order_id', '=', order.id)]
+        lines = Line.search_read(line_domain, line_fields, order='sequence, id')
+        payload['fields']['order_line'] = [
+            {name: quotation_context_value(line[name]) for name in line_fields}
+            for line in lines
+        ]
+        return payload
+
+    def _agent_role(self):
+        role = super()._agent_role()
+        if self.quotation_chat:
+            return 'You are Qing Assistant (小青). Treat the supplied quotation as the current record.\n' + role
+        return role
 
     def _allowed_sale_tools(self):
         if self.env.user.share:
@@ -629,3 +689,55 @@ class QingAiConversation(models.Model):
         # writes here before the outer handler catches an exception.
         with self.env.cr.savepoint():
             return self._confirm_business_operation(operation_id)
+
+    quotation_chat = fields.Boolean(readonly=True, copy=False)
+
+    _quotation_chat_unique = models.UniqueIndex(
+        '(owner_id, company_id, context_res_id) WHERE quotation_chat AND active',
+    )
+
+    @api.model
+    def assistant_open_for_quotation(self, order_id):
+        """Return the user's saved conversation for an accessible quotation."""
+        if not self.env.user._is_internal():
+            raise AccessError(self.env._('This AI conversation is not available in your current company.'))
+        if type(order_id) is not int or order_id <= 0:
+            raise UserError(self.env._('The AI record context is not supported.'))
+        if not self.env['ir.config_parameter'].sudo().get_bool(ASSISTANT_DATA_PARAM, True):
+            return False
+        company = self.env.company
+        order = self.env['sale.order'].browse(order_id).exists()
+        if not order:
+            raise UserError(self.env._('The AI record context is not available.'))
+        order.check_access('read')
+        if order.company_id != company:
+            raise AccessError(self.env._('The AI record belongs to another company.'))
+        if order.state not in QUOTATION_STATES:
+            return False
+
+        domain = [
+            ('owner_id', '=', self.env.uid), ('company_id', '=', company.id),
+            ('quotation_chat', '=', True), ('context_model', '=', 'sale.order'),
+            ('context_res_id', '=', order.id),
+        ]
+        conversation = self.search(domain, limit=1)
+        if conversation:
+            return conversation.id
+        try:
+            with self.env.cr.savepoint():
+                return self.create({
+                    'name': order.name[:120],
+                    'context_model': 'sale.order',
+                    'context_res_id': order.id,
+                    'quotation_chat': True,
+                }).id
+        except UniqueViolation as error:
+            if error.diag.constraint_name != self._table + '_quotation_chat_unique':
+                raise
+            # A fresh RPC snapshot can see the conversation created in the other tab.
+            raise ConcurrencyError("The quotation conversation was opened concurrently.") from error
+
+    def write(self, values):
+        if 'quotation_chat' in values:
+            raise AccessError(self.env._('The AI conversation ownership and context cannot be changed.'))
+        return super().write(values)

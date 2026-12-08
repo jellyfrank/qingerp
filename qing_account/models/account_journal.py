@@ -10,6 +10,13 @@ ALIAS_JOURNAL_TYPES = frozenset({'sale', 'purchase', 'bank', 'credit', 'cash'})
 class AccountJournal(models.Model):
     _inherit = 'account.journal'
 
+    @api.model
+    def _ensure_unique_alias(self, vals, company):
+        """Keep explicitly disabled aliases out of the uniqueness check."""
+        if not vals['alias_name']:
+            return False
+        return super()._ensure_unique_alias(vals, company)
+
     def _qing_bank_import_currency(self, bank_account=None):
         self.ensure_one()
         self.check_access('write')

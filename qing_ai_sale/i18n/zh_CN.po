@@ -709,3 +709,27 @@ msgstr "配置 AI 工具"
 #: model:ir.model.fields,field_description:qing_ai_sale.field_qing_ai_tool_builder__template
 msgid "Template"
 msgstr "模板"
+
+#. module: qing_ai_sale
+#. odoo-python
+#: code:addons/qing_ai_sale/models/qing_ai_conversation.py:0
+msgid "This AI conversation is not available in your current company."
+msgstr "当前公司无法访问此 AI 会话。"
+
+#. module: qing_ai_sale
+#. odoo-python
+#: code:addons/qing_ai_sale/models/qing_ai_conversation.py:0
+msgid "The AI record context is not supported."
+msgstr "此单据不支持 AI 上下文。"
+
+#. module: qing_ai_sale
+#. odoo-python
+#: code:addons/qing_ai_sale/models/qing_ai_conversation.py:0
+msgid "The AI record context is not available."
+msgstr "当前单据不可用。"
+
+#. module: qing_ai_sale
+#. odoo-python
+#: code:addons/qing_ai_sale/models/qing_ai_conversation.py:0
+msgid "The AI record belongs to another company."
+msgstr "此单据属于另一家公司。"

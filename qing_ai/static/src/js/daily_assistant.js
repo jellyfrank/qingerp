@@ -27,7 +27,7 @@ export class DailyAssistant extends Component {
         this.state = proxy({
             conversations: [],
             conversation: null,
-            view: this.compact ? "list" : "chat",
+            view: this.compact && !this.props.conversationId ? "list" : "chat",
             search: "",
             draft: "",
             image: null,
@@ -72,6 +72,10 @@ export class DailyAssistant extends Component {
 
     async load() {
         try {
+            if (this.props.conversationId) {
+                await this.open(this.props.conversationId);
+                return;
+            }
             this.state.conversations = await this.orm.call("qing.ai.conversation", "assistant_list", []);
             if (this.compact) {
                 return;

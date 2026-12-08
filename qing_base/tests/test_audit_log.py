@@ -88,6 +88,27 @@ class TestQingAuditLog(TransactionCase):
         ]
         self.assertFalse(self.env['qing.audit.log'].sudo().search(domain))
 
+    def test_mail_presence_lifecycle_is_not_audited(self):
+        user = self.env['res.users'].with_context(no_reset_password=True).create({
+            'name': 'Audit Presence User',
+            'login': 'audit_presence_user',
+        })
+        Presence = self.env['mail.presence']
+        Presence._update_presence(user)
+        self.assertEqual(user.presence_ids.status, 'online')
+        presence_id = user.presence_ids.id
+
+        Presence._update_presence(user, inactivity_period=1_000)
+        self.assertEqual(user.presence_ids.status, 'online')
+        Presence._update_presence(user, inactivity_period=3_600_000)
+        self.assertEqual(user.presence_ids.status, 'away')
+        user.presence_ids.unlink()
+
+        self.assertFalse(self.env['qing.audit.log'].sudo().search_count([
+            ('model_name', '=', 'mail.presence'),
+            ('record_id', '=', presence_id),
+        ]))
+
     def test_audit_can_be_disabled_globally(self):
         parameters = self.env['ir.config_parameter'].sudo()
         parameters.set_bool('qing_base.audit_enabled', False)
